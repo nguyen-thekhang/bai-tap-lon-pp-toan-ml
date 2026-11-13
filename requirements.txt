@@ -1,0 +1,15 @@
+# Thư viện dùng để cài đặt
+numpy>=1.26
+matplotlib>=3.8
+
+# Kiểm thử
+pytest>=8.0
+
+# Chỉ dùng làm oracle đối chiếu (KHÔNG dùng thay phần tự cài)
+scipy>=1.11
+sympy>=1.12
+scikit-learn>=1.4
+
+# Chương 5: quy hoạch tuyến tính / toàn phương
+# (có thể thay bằng scipy.optimize.linprog nếu cài cvxopt bị lỗi)
+cvxopt>=1.3

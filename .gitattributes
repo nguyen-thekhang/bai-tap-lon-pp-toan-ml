@@ -1,0 +1,5 @@
+# Giữ xuống dòng LF trên mọi máy (Windows/macOS/Linux) để diff gọn
+# và để flow/pilot_mutation_check.py khớp đúng đoạn mã nhiều dòng.
+* text=auto eol=lf
+*.png binary
+*.pdf binary

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlmath"
+version = "0.1.0"
+description = "Thư viện tự cài đặt các phương pháp toán cho Máy học (bài tập lớn)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[tool.setuptools]
+packages = ["mlmath"]
+
+[tool.pytest.ini_options]
+# Chạy toàn bộ test bằng MỘT lệnh:  pytest
+testpaths = ["chapters", "integration"]
+pythonpath = ["."]
+# importlib cho phép nhiều chương có file test trùng tên
+addopts = "-q --import-mode=importlib"
+markers = [
+    "slow: test chạy lâu (ví dụ Laplace n lớn, mô phỏng 10 000 mẫu)",
+]
