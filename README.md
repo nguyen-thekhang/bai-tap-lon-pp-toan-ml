@@ -76,6 +76,7 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
   - `ch1: implement inverse_gj with partial pivoting`
   - `ch1: fix sign error when swapping rows (see PROMPT_LOG Ch1-04)`
 - Mỗi lần dùng AI → ghi một mục vào `PROMPT_LOG.md` theo mẫu có sẵn.
+- Hướng dẫn thao tác chi tiết (nội bộ nhóm, xoá dòng này cùng thư mục khi nộp): [huong-dan/](huong-dan/README.md)
 
 ## 6. Tiến độ
 

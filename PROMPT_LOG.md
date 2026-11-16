@@ -36,6 +36,10 @@
 
 ---
 
+> Mỗi người thêm mục **ở cuối phần chương của mình** để tránh conflict khi merge.
+
+## Phần A – Pilot
+
 ### [Pilot-01] Sinh hàm `matmul` theo định nghĩa
 - Người thực hiện / công cụ: (dựng khung) / Claude Code – Claude Opus 5.5
 - Template: T1
@@ -60,6 +64,16 @@
 - Kết quả cuối: đúng ngay lần đầu
 - Bài học: test so với `np.matmul` không bắt được việc lén dùng `@`; cần test tĩnh bằng `ast`. Xem `flow/pilot.md` §1.1.
 
+## Chương 1
+
+## Chương 2
+
+## Chương 3
+
+## Chương 4
+
+## Chương 5
+
 ### [Ch5-01] Soạn 2 ví dụ vận tải cho bài tập lớn (từ slide 16)
 - Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
 - Template: T6 (kiểm tra / soạn đề có đáp án đối chiếu)
@@ -77,3 +91,7 @@
   Cách hiểu “2 bài VD” vẫn là suy đoán, cần giảng viên xác nhận.
 - Kết quả cuối: đề + đáp án trong `chapters/ch5_optimization/spec.md`; Quốc Trí làm phần mã và test theo flow
 - Bài học: với đề lấy từ ảnh, phải gửi ảnh rõ, và bắt AI tách bạch phần “đọc được” với phần “đoán”
+
+## Chương 6
+
+## Phần C
