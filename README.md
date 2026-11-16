@@ -4,15 +4,15 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 
 ## 1. Thành viên và tỷ lệ tham gia
 
-| Họ tên | MSSV | Phụ trách chính | Tỷ lệ tham gia (%) |
-|---|---|---|---|
-| | | Phần A, Chương 1 | |
-| | | Chương 2, 3 | |
-| | | Chương 4, 5 | |
-| | | Chương 6, Phần C | |
-| **Tổng** | | | **100%** |
+| Họ tên | MSSV | GitHub | Phụ trách chính | Tỷ lệ tham gia (%) |
+|---|---|---|---|---|
+| Khang (trưởng nhóm) | | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
+| Anh Hoàng | | `sklshiro12345-create` | Chương 2, Phần C2, báo cáo PDF | |
+| Quốc Trí | | | Chương 3, Chương 5 | |
+| Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6, video | |
+| **Tổng** | | | | **100%** |
 
-> Điểm cá nhân = điểm nhóm × tỷ lệ tham gia.
+> Điểm cá nhân = điểm nhóm × tỷ lệ tham gia. Chi tiết phân công và lịch: [phan-cong/](phan-cong/README.md).
 
 ## 2. Khai báo công cụ AI (bắt buộc)
 

@@ -13,7 +13,7 @@
 | Ch2 | | | | | | |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
-| Ch5 | | | | | | |
+| Ch5 | 1 | 1 | 0 | 0 | 0 | 0 |
 | Ch6 | | | | | | |
 
 ---
@@ -59,3 +59,21 @@
 - Nguyên nhân (nếu sai): —
 - Kết quả cuối: đúng ngay lần đầu
 - Bài học: test so với `np.matmul` không bắt được việc lén dùng `@`; cần test tĩnh bằng `ast`. Xem `flow/pilot.md` §1.1.
+
+### [Ch5-01] Soạn 2 ví dụ vận tải cho bài tập lớn (từ slide 16)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T6 (kiểm tra / soạn đề có đáp án đối chiếu)
+- Mục tiêu: từ ảnh slide 16 “Bài toán vận tải” và tin nhắn lớp “BTL 2 BÀI VD CHƯƠNG 5”, chốt 2 ví dụ có số liệu
+  và đáp án đối chiếu được
+- Prompt: gửi ảnh slide + tin nhắn, hỏi “sao vậy b”, rồi “có lẽ là dùng 2 vd đó”
+- Kết quả AI:
+  - Đọc slide: mô hình vận tải đóng (S = R) và 2 trường hợp mở (S < R: phát giả; S > R: thu giả), cước giả = 0
+  - Đề xuất VD1 = bài nhà xuất bản trong file đề (S > R), VD2 = bài xi măng tự đặt (S < R)
+  - Giải bằng `scipy.optimize.linprog` (HiGHS); kiểm tra tối ưu độc lập bằng thế vị (Δᵢⱼ = cᵢⱼ − uᵢ − vⱼ)
+- Kiểm chứng: VD1 f* = 64 000 (mô hình 4 biến và 6 biến khớp nhau); VD2 f* = 700. Cả hai: mọi Δ ngoài cơ sở > 0
+  (nghiệm duy nhất), số ô dương = m + n − 1 (không suy biến) → ĐÚNG
+- Nguyên nhân (nếu sai): —
+- Lưu ý: lần đầu AI đọc ảnh mờ, chỉ đoán được nội dung chung; phải gửi ảnh rõ mới đọc đúng ký hiệu (S, R thay cho a, b).
+  Cách hiểu “2 bài VD” vẫn là suy đoán, cần giảng viên xác nhận.
+- Kết quả cuối: đề + đáp án trong `chapters/ch5_optimization/spec.md`; Quốc Trí làm phần mã và test theo flow
+- Bài học: với đề lấy từ ảnh, phải gửi ảnh rõ, và bắt AI tách bạch phần “đọc được” với phần “đoán”

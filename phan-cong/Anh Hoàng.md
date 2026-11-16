@@ -1,0 +1,85 @@
+# Công việc – Anh Hoàng
+
+**Vai trò:** Chương 2 · Phần C2 (báo cáo phản tư) · Báo cáo PDF tổng hợp · phản biện Chương 3, 6
+**GitHub:** `sklshiro12345-create` · **Nhánh gợi ý:** `hoang/<viec>`
+
+| Mình bàn giao | Hạn | Cho ai |
+|---|---|---|
+| `cholesky` | cuối tuần 3 | Thái Tuấn (Ch4: sinh mẫu chuẩn nhiều chiều) |
+| `sylvester_positive_definite`, `orthogonal_diagonalize` | cuối tuần 3 | Quốc Trí (Ch5: kiểm tra lồi), Khang (C1: PCA) |
+
+| Mình cần nhận | Từ ai | Hạn |
+|---|---|---|
+| `inverse_gj`, `det_triangular`, `rank` | Khang | cuối tuần 2 |
+
+> Trong lúc chờ Ch1, có thể làm trước các phần không cần nghịch đảo (chuẩn, Gram–Schmidt, Cholesky).
+
+---
+
+## Việc ngay
+- [ ] Chấp nhận lời mời vào repo (email GitHub, hạn 7 ngày), `git clone`, chạy được `pytest`
+
+## Tuần 1 – Phần A: GATE 3 cho pilot
+- [ ] Đọc `mlmath/ch1.py::matmul` và `chapters/ch1_linear_algebra/tests/test_matmul.py`
+- [ ] Trả lời 5 câu hỏi hiểu mã trong `flow/pilot.md` §2 **bằng lời của mình**, rồi giải thích lại cho Khang nghe
+
+## Tuần 2–3 – Chương 2: Không gian vector, ánh xạ tuyến tính
+Mã: `mlmath/ch2.py` · Hồ sơ: `chapters/ch2_vector_spaces/`
+Bị cấm trong phần tự cài: `np.linalg.qr/eig/eigh/cholesky/norm`, `scipy.linalg.*` (được dùng hàm Ch1 tự cài)
+
+**Cài đặt bắt buộc**
+- [ ] Kiểm tra độc lập tuyến tính, hạng của hệ vector, trích cơ sở từ hệ sinh, tính số chiều
+- [ ] Chuẩn ‖x‖₂, ‖x‖∞, ‖x‖ₚ, chuẩn Frobenius ‖A‖_F; **vẽ hình cầu đơn vị trong R²** cho nhiều chuẩn
+- [ ] Đổi cơ sở: ma trận chuyển P(B→S) bằng (B* | S*) → (I | A); kiểm tra [u]_B = A·[u]_S
+- [ ] Gram–Schmidt trên hệ độc lập tuyến tính; kiểm tra QᵀQ = I và không gian sinh không đổi
+- [ ] Ánh xạ tuyến tính: từ công thức f(x, y, z) lập ma trận trong cơ sở chính tắc; cơ sở của Im f và Ker f;
+      kiểm tra dim Im f + dim Ker f = n; đổi cơ sở A′ = P⁻¹·A·P
+- [ ] Trị riêng, vector riêng: đa thức đặc trưng det(A − λI), không gian riêng N_λ; chéo hóa trực giao ma trận đối
+      xứng (P⁻¹AP = D); Aᵏ = P·Dᵏ·P⁻¹
+- [ ] Xác định dương bằng tiêu chuẩn Sylvester; tự cài Cholesky A = L·Lᴴ
+
+> ⚠ Cần chốt trong `spec.md` cách tìm nghiệm của đa thức đặc trưng: giải tay với bậc ≤ 3, lặp số (ví dụ power
+> iteration / QR tự cài), hay dùng `np.roots`. Nếu không chắc có được phép hay không thì hỏi giảng viên, và ghi rõ lựa chọn.
+
+**Đề mẫu bài giảng**
+- [ ] Trực chuẩn hóa {(1, 1, 1), (1, 1, 0), (0, 1, 1)} bằng Gram–Schmidt
+- [ ] Ma trận chuyển giữa hai cơ sở của R³ hoặc R⁴ và tọa độ một vector trong cơ sở mới
+- [ ] f: R³ → R⁴, f(x, y, z) = (2x, x + y, x − y, x + z): chứng minh tuyến tính, tìm Im f, Ker f, ma trận của f
+- [ ] Trị riêng, vector riêng, chéo hóa trực giao B = [[3, −2, 0], [−2, 3, 0], [0, 0, 5]]
+- [ ] Xét tính xác định dương của các ma trận đối xứng 2×2 và 3×3
+
+**Tự đặt đề (≥ 2)**
+- [ ] Cơ bản: cơ sở và ánh xạ tuyến tính trong R⁴, hoặc trong không gian đa thức Pₙ[x]
+- [ ] Ứng dụng ML: **PCA từ đầu** (ma trận hiệp phương sai → chéo hóa trực giao → chiếu lên k thành phần), hoặc nén ảnh nhỏ
+
+**Kiểm chứng:** QᵀQ = I · đối chiếu `np.linalg.qr`, `eigh`, `cholesky`, `scipy.linalg.null_space` · A·v = λ·v ·
+tổng trị riêng = vết, tích trị riêng = định thức · test tĩnh `ast` cấm hàm bị cấm
+
+**Câu phản biện cần trả lời trong `analysis.md`:** Gram–Schmidt cổ điển mất trực giao khi nào? Vì sao ma trận đối xứng
+thực luôn chéo hóa trực giao được? AI có nhầm P(B→S) với P(S→B) không?
+
+**Nộp:** `spec.md` · `tests/` · `prompts.md` (≥ 2 prompt, ≥ 1 prompt AI sai) · `analysis.md`
+
+## Tuần 3 và 6 – Phản biện Chương 3 (Quốc Trí) và Chương 6 (Thái Tuấn)
+- [ ] Chạy `pytest`, đọc spec và test (oracle độc lập? trường hợp biên?)
+- [ ] Nghe giải thích, hỏi ≥ 1 câu trong PR, tự giải thích lại ≥ 1 hàm chính
+- [ ] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ
+
+## Tuần 4–7 – Phần C2 và báo cáo PDF
+**Thu thập (từ tuần 4, mỗi tuần một lần)**
+- [ ] Cập nhật bảng thống kê đầu `PROMPT_LOG.md`: số prompt, tỷ lệ đúng ngay lần đầu, số lỗi toán / số học / API, phát hiện ở bước nào
+- [ ] Nhắc mọi người góp “lỗi đáng nhớ của AI” và phần phản tư chương của họ
+
+**C2 – Báo cáo phản tư (3–4 trang)** → `docs/reflection.md`, xuất ra `reflection.pdf`
+- [ ] Thống kê tổng hợp
+- [ ] 5 lỗi đáng nhớ nhất của AI: mô tả, nguyên nhân, cách phát hiện, cách sửa
+- [ ] Những prompt hiệu quả nhất và vì sao; flow Phần A đã thay đổi gì sau khi thực hành, vì sao
+- [ ] Ranh giới: việc gì nên tự làm, việc gì nên giao AI khi học toán cho ML
+
+**Báo cáo PDF tổng hợp (≤ 30 trang, không tính phụ lục)**
+- [ ] Dựng khung từ tuần 5: Phần A → 6 chương (mỗi chương ~3–4 trang từ `analysis.md`) → Phần C
+- [ ] Ghép nội dung, thống nhất định dạng, đánh số hình/bảng; phụ lục là trích PROMPT_LOG
+
+## Tuần 7–8
+- [ ] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
+- [ ] Ôn vấn đáp: giải thích được mọi hàm Ch2 và ít nhất 1 hàm Ch3, Ch6
