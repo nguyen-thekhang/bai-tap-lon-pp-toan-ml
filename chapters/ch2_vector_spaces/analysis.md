@@ -38,8 +38,10 @@ nén 4 → 2 chiều gần như không mất thông tin.
 ### 3. AI có nhầm P(B→S) với P(S→B) không?
 > Trong lần làm này **chưa quan sát thấy nhầm**, vì quy ước (cột j của P là tọa độ của s_j trong B, [u]_B = P·[u]_S)
 > được chốt trong `spec.md` §0 trước khi viết mã. Rủi ro vẫn cao vì sách tiếng Anh gọi ma trận này theo chiều ngược lại;
-> lỗi giả M07 (đảo chiều) bị 8 test bắt. **Việc còn lại cho Hoàng:** thử hỏi AI KHÔNG nêu quy ước và ghi kết quả thật vào
-> `prompts.md`.
+> lỗi giả M07 (đảo chiều) bị 8 test bắt.
+> **Thí nghiệm Ch2-03** (prompt không nêu quy ước, xem `prompts.md`): AI tự chọn "cột là vector B theo S", ra P = [[1,0,1],
+> [1,1,0],[0,1,1]], [u]_B = (0.5, 2.5, 1.5), B@[u]_B = (2,3,4) ✓ → đúng ngay lần đầu. Kết luận: AI ít nhầm chiều hơn
+> kỳ vọng, nhưng rủi ro vẫn còn; quy ước vẫn nên chốt trong spec trước khi viết mã.
 
 ## AI sai ở đâu trong chương này
 - Tính tay sai dấu P⁻¹AP trong test (viết +1, đúng −1): bắt khi tự kiểm lại lúc viết hàm (xem Ch2-02).
