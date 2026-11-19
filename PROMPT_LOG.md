@@ -96,6 +96,21 @@
 - Kết quả cuối: test được sửa trước lần chạy đầu
 - Bài học: đáp án “tính tay” do AI viết phải được người kiểm lại; luôn có thêm oracle độc lập (trace, `solve`).
 
+### [Ch2-03] Thử hỏi AI KHÔNG nêu quy ước P(B→S) (kiểm tra rủi ro nhầm chiều)
+- Người thực hiện / công cụ: Anh Hoàng / Claude Sonnet 5.5 – claude.ai
+- Template: T6 (kiểm chứng bằng oracle độc lập)
+- Mục tiêu: xem AI có tự nhầm chiều ma trận đổi cơ sở không khi spec §0 **không** được nhắc đến
+- Prompt: `Cho hai cơ sở B, S của R⁴. Ma trận đổi cơ sở P(B→S) là gì? Viết công thức và tính với
+  B = [[1,0,0,1],[0,1,0,1],[0,0,1,1],[1,1,1,0]], S = [[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]].`
+- Kết quả AI: AI tự chọn quy ước **cột là tọa độ các vector B theo cơ sở S** và tính được ma trận
+  C = [[1,0,1],[1,1,0],[0,1,1]], cùng tọa độ [u]_B = (0.5, 2.5, 1.5). Kiểm tra C @ [u]_B = (2,3,4) cho kết quả đúng.
+- Kiểm chứng: tính tay + `np.linalg.solve` → `[u]_B − P·[u]_S = 0`; `(B⁻¹S)⁻¹ = S⁻¹B` → ĐÚNG
+- Đối chiếu với spec: Theo quy ước tại `spec.md` §0, **P(B→S) = B*⁻¹S* = C⁻¹**, không phải C. Vì vậy, AI tính đúng ma trận cơ sở và tọa độ nhưng **chưa thống nhất tên gọi, chiều chuyển cơ sở** với quy ước của dự án.
+- Nguyên nhân (nếu sai): — (lần này AI đúng về số học nhưng chưa đúng về quy ước)
+- Bài học: **quy ước §0 là yếu tố then chốt**. Khi có quy ước rõ ràng AI không nhầm chiều; khi không nêu thì rủi ro
+  cao (sách tiếng Anh gọi P theo chiều ngược). Ghi nhận này khẳng định Ch2-01: chốt quy ước trước khi viết mã.
+  Lỗi giả M07 (đảo chiều) bị 8 test bắt — bộ test là lá chắn cuối.
+
 ## Chương 3
 
 ## Chương 4

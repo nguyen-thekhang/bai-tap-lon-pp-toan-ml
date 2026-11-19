@@ -17,3 +17,11 @@ Trích từ `PROMPT_LOG.md` ít nhất 2 prompt, **trong đó ít nhất 1 promp
   rồi kiểm tra sức mạnh test bằng 32 lỗi giả (0 lọt). Prompt ngắn nhưng kết quả tốt vì repo đã có sẵn quy tắc.
 - Hạn chế (ghi trung thực): cả chương được sinh trong **một phiên**, trái tinh thần RULES §3 “không sinh cả chương một lần”.
   Vì vậy Hoàng phải tự đọc và giải thích được từng hàm trước khi nộp (GATE 3).
+
+## [Ch2-03] (kiểm tra quy ước chuyển cơ sở khi không nêu quy ước)
+- Prompt: `Cho hai cơ sở B, S của R⁴. Ma trận chuyển cơ sở P(B→S) là gì? Viết công thức và tính với
+  B = [[1,0,0,1],[0,1,0,1],[0,0,1,1],[1,1,1,0]], S = [[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]].`
+- Kết quả AI: AI tự chọn quy ước **cột là tọa độ các vector B theo cơ sở S** và tính được ma trận
+  C = [[1,0,1],[1,1,0],[0,1,1]], cùng tọa độ [u]_B = (0.5, 2.5, 1.5). Kiểm tra C @ [u]_B = (2,3,4) cho kết quả đúng.
+- Đối chiếu với spec: Theo quy ước tại `spec.md` §0, **P(B→S) = B*⁻¹S* = C⁻¹**, không phải C. Vì vậy, AI tính đúng ma trận cơ sở và tọa độ nhưng **chưa thống nhất tên gọi, chiều chuyển cơ sở** với quy ước của dự án.
+- Bài học: Không chỉ kiểm tra kết quả số học; cần kiểm tra cả **định nghĩa, chiều ánh xạ và quy ước ký hiệu**. Khi prompt không nêu quy ước, AI có thể chọn một quy ước khác với dự án.
