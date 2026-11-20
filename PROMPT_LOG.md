@@ -60,8 +60,8 @@
 - Kết quả AI: `_as_matrix` (ép về ndarray 2 chiều, raise nếu ndim ≠ 2) + `matmul` 3 vòng lặp `i, j, k`,
   bộ cộng dồn khởi tạo bằng `C.dtype.type(0)`, `C` có dtype `np.result_type(A, B)`.
 - Kiểm chứng: `pytest` → 19 passed. Kiểm tra bằng lỗi giả → 0/6 mutant sống sót → ĐÚNG
-- Nguyên nhân (nếu sai): —
-- Kết quả cuối: đúng ngay lần đầu
+- Nguyên nhân (nếu sai): prompt không nêu quy ước nên AI tự chọn hướng "cột của P là tọa độ của B theo S", ngược với spec §0.
+- Kết quả cuối: số học đúng nhưng khác quy ước của spec §0 (nhầm chiều so với dự án), không dùng trực tiếp được
 - Bài học: test so với `np.matmul` không bắt được việc lén dùng `@`; cần test tĩnh bằng `ast`. Xem `flow/pilot.md` §1.1.
 
 ## Chương 1
@@ -69,7 +69,7 @@
 ## Chương 2
 
 ### [Ch2-01] Sinh spec, test, mã và hồ sơ Chương 2 (phần của Anh Hoàng)
-- Người thực hiện / công cụ: (điền tên) / Claude Sonnet 5.5 – claude.ai (không phải Claude Code)
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai (không phải Claude Code)
 - Template: T1 (có chạy lại theo T6 để kiểm chứng)
 - Mục tiêu: hoàn thành Chương 2 theo `phan-cong/Anh Hoàng.md`: spec, test, `mlmath/ch2.py`, prompts, analysis
 - Prompt: "làm phần của anh hoàng" (đính kèm ZIP repo)
@@ -84,19 +84,8 @@
 - Bài học: chốt quy ước (cột/hàng, P(B→S), dấu đa thức đặc trưng) trong spec trước khi viết mã. Cả chương sinh trong một
   phiên, trái RULES §3 → người nhận phải tự đọc hiểu từng hàm (GATE 3).
 
-### [Ch2-03] Thí nghiệm P(B→S) trong không nêu quy ước
-- Người thực hiện / công cụ: Anh Hoàng / Claude Sonnet 5.5 – claude.ai
-- Template: T3 (gỡ lỗi / thử thách AI)
-- Mục tiêu: kiểm tra xem AI có nhầm P(B→S) với P(S→B) khi prompt **không nêu quy ước** (theo đề bài HUONG_DAN_NOP)
-- Prompt: "Trong R³ cho hai cơ sở B = {(1,1,0),(0,1,1),(1,0,1)} và S = {(1,0,0),(0,1,0),(0,0,1)}. Hãy tìm ma trận chuyển cơ sở P(B→S) và tọa độ [u]_B của u = (2,3,4). Viết code Python tự cài, không dùng np.linalg."
-- Kết quả AI: AI không nêu quy ước nhưng tự chọn "cột của P là tọa độ của B trong S", P = [[1,0,1],[1,1,0],[0,1,1]], [u]_B = (0.5, 2.5, 1.5); B@[u]_B = (2,3,4) ✓. Không xảy ra nhầm chiều.
-- Kiểm chứng: tính lại tay + code tự cài → ĐÚNG (tuy prompt không nêu quy ước)
-- Nguyên nhân (nếu sai): —
-- Kết quả cuối: đúng ngay lần đầu
-- Bài học: AI chọn quy ước "cột = vector B theo S" là phổ biến nhất ngay cả khi prompt không nêu. Rủi ro nhầm chiều vẫn còn (sách tiếng Anh gọi theo chiều ngược), nhưng trong thực tế AI ít nhầm hơn kỳ vọng. Vẫn nên chốt quy ước trong spec trước khi viết mã (xem M07: 8 test bắt được khi invert chiều).
-
 ### [Ch2-02] AI tính tay sai dấu trong test `similar_matrix`
-- Người thực hiện / công cụ: (điền tên) / Claude Sonnet 5.5 – claude.ai
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
 - Template: T3 (gỡ lỗi, AI tự phát hiện)
 - Mục tiêu: test `P⁻¹AP` với A = diag(2, 3), P = [[1,1],[0,1]]
 - Prompt: — (không có prompt riêng; AI tự kiểm lại khi viết hàm)
@@ -106,6 +95,17 @@
 - Prompt sửa lỗi: —
 - Kết quả cuối: test được sửa trước lần chạy đầu
 - Bài học: đáp án “tính tay” do AI viết phải được người kiểm lại; luôn có thêm oracle độc lập (trace, `solve`).
+
+### [Ch2-03] Thí nghiệm P(B→S) trong không nêu quy ước
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
+- Template: T3 (gỡ lỗi / thử thách AI)
+- Mục tiêu: kiểm tra xem AI có nhầm P(B→S) với P(S→B) khi prompt **không nêu quy ước** (theo đề bài HUONG_DAN_NOP)
+- Prompt: "Trong R³ cho hai cơ sở B = {(1,1,0),(0,1,1),(1,0,1)} và S = {(1,0,0),(0,1,0),(0,0,1)}. Hãy tìm ma trận chuyển cơ sở P(B→S) và tọa độ [u]_B của u = (2,3,4). Viết code Python tự cài, không dùng np.linalg."
+- Kết quả AI: AI không nêu quy ước nhưng tự chọn "cột của P là tọa độ của B trong S", P = [[1,0,1],[1,1,0],[0,1,1]], [u]_B = (0.5, 2.5, 1.5); B@[u]_B = (2,3,4) ✓.
+- Kiểm chứng: số học ĐÚNG (P = S⁻¹B, [u]_B = (0.5, 2.5, 1.5)); nhưng đối chiếu bằng code với spec §0 thì P của AI KHÔNG thỏa [u]_B = P·[u]_S (chỉ thỏa [v]_S = P·[v]_B). Ma trận theo spec là B⁻¹ = ½·[[1,1,−1],[−1,1,1],[1,−1,1]], tức nghịch đảo của ma trận AI.
+- Nguyên nhân (nếu sai): prompt không nêu quy ước nên AI tự chọn hướng "cột của P là tọa độ của B theo S", ngược với spec §0.
+- Kết quả cuối: số học đúng nhưng khác quy ước của spec §0 (nhầm chiều so với dự án), không dùng trực tiếp được
+- Bài học: số học của AI đúng, nhưng P(B→S) có hai quy ước ngược nhau (P = S⁻¹B so với P = B⁻¹), và AI chọn quy ước khác spec §0, nên ma trận không dùng trực tiếp được trong dự án và sẽ làm đảo chiều kết quả mà không báo lỗi. Lần sau mình sẽ ghi rõ quy ước của spec §0 vào prompt, và tự thử một ví dụ nhỏ (như u = (2,3,4)) để kiểm tra P·[u]_S có ra đúng [u]_B trước khi dùng.
 
 ## Chương 3
 
