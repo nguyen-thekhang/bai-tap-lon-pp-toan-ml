@@ -69,7 +69,7 @@
 ## Chương 2
 
 ### [Ch2-01] Sinh spec, test, mã và hồ sơ Chương 2 (phần của Anh Hoàng)
-- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai (không phải Claude Code)
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
 - Template: T1 (có chạy lại theo T6 để kiểm chứng)
 - Mục tiêu: hoàn thành Chương 2 theo `phan-cong/Anh Hoàng.md`: spec, test, `mlmath/ch2.py`, prompts, analysis
 - Prompt: "làm phần của anh hoàng" (đính kèm ZIP repo)
