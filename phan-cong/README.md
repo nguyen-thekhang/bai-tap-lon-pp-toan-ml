@@ -3,7 +3,7 @@
 | Thành viên | GitHub | Phụ trách chính | Phản biện (GATE 3) cho | File công việc |
 |---|---|---|---|---|
 | **Khang** | `nguyen-thekhang` | Trưởng nhóm · Phần A · Chương 1 · Phần C1 (pipeline) | Chương 4, Chương 5 | [Khang.md](Khang.md) |
-| **Anh Hoàng** | `sklshiro12345-create` | Chương 2 · Phần C2 (phản tư) · Báo cáo PDF tổng hợp | Chương 3, Chương 6 | [Anh Hoàng.md](<Anh Hoàng.md>) |
+| **Anh Hoàng** | `anhhoang1212` | Chương 2 · Phần C2 (phản tư) · Báo cáo PDF tổng hợp | Chương 3, Chương 6 | [Anh Hoàng.md](<Anh Hoàng.md>) |
 | **Quốc Trí** | _(chưa có, cần mời vào repo)_ | Chương 3 · Chương 5 | Chương 1 | [Quốc Trí.md](<Quốc Trí.md>) |
 | **Thái Tuấn** | `tuantt3850-cell` | Chương 4 (tự học + lập trình) · Chương 6 · Video demo | Chương 2 | [Thái Tuấn.md](<Thái Tuấn.md>) |
 
