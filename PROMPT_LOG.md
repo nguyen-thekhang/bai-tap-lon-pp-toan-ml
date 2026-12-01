@@ -9,7 +9,7 @@
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
 | Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
-| Ch1 | | | | | | |
+| Ch1 | 4 | 3 | 0 | 0 | 0 | 1 (bảng đáp án thiếu 1 trường hợp, phát hiện bằng thử phá code) |
 | Ch2 | | | | | | |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
@@ -101,6 +101,33 @@
 - Kết quả cuối: GATE 2 đủ điều kiện về mặt nội dung; người chốt là Khang
 - Bài học: viết bảng đáp án trước buộc phải quyết định sớm `det` của ma trận suy biến trả về gì, và ma trận thang đo
   rất nhỏ (1e-14·I) có được coi là khả nghịch không
+
+### [Ch1-03] T1 – Viết code inverse_gj, det_triangular, rank
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T1
+- Mục tiêu: viết 3 hàm + hàm phụ dùng chung theo đúng hướng giải đã chốt ở [Ch1-02], không dùng hàm bị cấm
+- Prompt: (cùng phiên với [Ch1-01]) chạy T1 với hướng giải, spec và bảng đáp án ở mục 3 của 3 hồ sơ
+- Kết quả AI: `mlmath/ch1.py`: `_as_square`, `_working_copy`, `_threshold`, `_pivot_row`, `inverse_gj`,
+  `det_triangular`, `rank` (phần code mỗi hàm 16–19 dòng, còn lại là docstring); 3 script giải bài trong `bai/`
+- Kiểm chứng: doctest 4/4; script trên số liệu đề cho det = 2, 2·A⁻¹ = adj A, rank = 2, khớp đáp án đã chốt;
+  test viết ở bước 7: `pytest` 74 passed → ĐÚNG
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: commit `ch1: implement inverse_gj, det_triangular, rank with partial pivoting`
+- Bài học: hàm phụ dùng chung (`_pivot_row`, `_threshold`) giúp 3 hàm ngắn và cùng một quy ước ngưỡng
+
+### [Ch1-04] Thử phá code: bộ test của rank thiếu một trường hợp (AI chưa tốt)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T5 (phản biện bộ test, làm bằng thử phá code)
+- Mục tiêu: kiểm tra bộ test có bắt được lỗi không, bằng 10 lỗi giả (`chapters/ch1_linear_algebra/mutation_check.py`)
+- Prompt: (cùng phiên) tạo lỗi giả cho từng bước quan trọng của 3 thuật toán, chạy lại test
+- Kết quả AI: lần đầu **1/10 lỗi giả sống sót**: M7, `rank` tìm pivot từ hàng `c` thay vì hàng `r`
+- Kiểm chứng: không test nào có ma trận mà cột bị bỏ qua làm r < c → SAI (bộ test thiếu, code vẫn đúng)
+- Nguyên nhân: bảng đáp án ở bước hướng giải ([Ch1-02]) không có dòng nào nhắm vào “bỏ cột, giữ hàng”, dù bước phân
+  tích ([Ch1-01]) đã nêu đó là điểm đặc biệt
+- Prompt sửa lỗi: thêm đáp án 10 [[1, 1, 0], [0, 0, 1], [0, 0, 0]] → hạng 2 và `test_skipped_column_keeps_row`
+- Kết quả cuối: 0/10 sống sót, 74 passed
+- Bài học: (1) test xanh toàn bộ chưa chứng minh bộ test mạnh; (2) mỗi “điểm đặc biệt” nêu ở bước phân tích phải có
+  ít nhất một đáp án đối chiếu nhắm đúng vào nó (đề xuất thêm vào RULES mục 7)
 
 ## Chương 2
 

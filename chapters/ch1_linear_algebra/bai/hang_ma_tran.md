@@ -63,6 +63,7 @@ làm tròn tích lũy qua các bước khử dễ làm một hàng “đáng l�
 | 7 | Biên: rỗng | shape (0, 3) | 0 |
 | 8 | Biên: sai shape | vector 1 chiều | `ValueError` |
 | 9 | Không sửa input | ma trận ví dụ | A giữ nguyên |
+| 10 | Biên: cột bị bỏ qua, pivot ở hàng giữa r và c *(bổ sung ở bước 8)* | [[1, 1, 0], [0, 0, 1], [0, 0, 0]] | 2 |
 
 ## 4. Code (template T1)
 - Prompt: [Ch1-03]. Hàm `mlmath/ch1.py::rank`, dùng chung hàm phụ với hai bài kia.
@@ -103,10 +104,27 @@ Gan suy bien [[1, 1], [1, 1 + 1e-14]]:
 hạng **phụ thuộc ngưỡng**: về mặt số học, hai hàng “gần như” trùng nhau, nên chọn `tol` là một quyết định có chủ đích.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau bước 7)_
+- File: [../tests/test_rank.py](../tests/test_rank.py), 16 test, ứng với đáp án 1–10 ở mục 3.
+- `pytest` toàn repo: **74 passed**.
+- Thử phá code ([../mutation_check.py](../mutation_check.py), 10 lỗi giả cho cả 3 hàm): **0/10 sống sót** sau khi
+bổ sung 1 test ở bước 8 (lần chạy đầu: 1/10 sống sót, xem hồ sơ hạng ma trận).
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+
+| Lỗi | Phát hiện ở bước | Nguyên nhân gốc | Quay về bước | Sửa |
+|---|---|---|---|---|
+| Lỗi giả M7 (tìm pivot từ hàng `c` thay vì hàng `r`) **không bị test nào bắt** | 7 (thử phá code) | Bảng đáp án ở bước 3 thiếu trường hợp: có cột bị bỏ qua (r < c) và pivot của cột sau nằm ở hàng giữa r và c | 3 (bổ sung đáp án) | Thêm đáp án 10 và `test_skipped_column_keeps_row`; chạy lại: 0/10 sống sót |
+
+Đây là lỗi của **bộ test**, không phải của code: code `rank` vẫn đúng. Nhưng nếu sau này có ai sửa code thành
+`_pivot_row(R, c, c)`, test cũ sẽ không báo gì. Ghi ở [Ch1-04].
 
 ## 9. Phản tư · GATE 5
-_(điền cuối)_
+- AI viết code đúng, nhưng **bảng đáp án ở bước hướng giải chưa đủ**: thiếu đúng trường hợp làm nên điểm khác biệt
+  của thuật toán hạng (“bỏ cột, giữ hàng”). Dù bước phân tích đã nêu điểm này là điểm đặc biệt, bảng đáp án vẫn
+  không có test nào nhắm vào nó.
+- Bài học cho RULES: khi phân tích nêu một “điểm đặc biệt” thì bảng đáp án phải có ít nhất một dòng nhắm đúng vào nó.
+- Thử phá code tìm ra lỗ hổng này. Test pass toàn bộ chưa đủ để kết luận bộ test mạnh.
+- **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
+  mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện).
+  Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.

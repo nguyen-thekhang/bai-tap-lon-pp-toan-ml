@@ -28,8 +28,8 @@ người nhận tạm dùng hàm NumPy *trong test* để làm tiếp, sau đó 
 |---|---|---|---|---|
 | `mlmath.ch1.matmul` | Khang | ✅ đã xong (pilot) | mọi người | phép nhân ma trận |
 | `mlmath.ch1.transpose` | Khang | Tuần 2 | mọi người | Aᵀ trong OLS, Gram, chuyển vị gradient |
-| `mlmath.ch1.inverse_gj` | Khang | Tuần 2 | Anh Hoàng (Ch2), Thái Tuấn (Ch6) | đổi cơ sở `P⁻¹AP`; OLS `(XᵀX)⁻¹Xᵀy` |
-| `mlmath.ch1.det_triangular`, `rank` | Khang | Tuần 2 | Anh Hoàng (Ch2) | độc lập tuyến tính, Sylvester |
+| `mlmath.ch1.inverse_gj` | Khang | Tuần 2 · đã cài, chờ review (`khang/ch1-gauss`) | Anh Hoàng (Ch2), Thái Tuấn (Ch6) | đổi cơ sở `P⁻¹AP`; OLS `(XᵀX)⁻¹Xᵀy` |
+| `mlmath.ch1.det_triangular`, `rank` | Khang | Tuần 2 · đã cài, chờ review (`khang/ch1-gauss`) | Anh Hoàng (Ch2) | độc lập tuyến tính, Sylvester |
 | `mlmath.ch2.cholesky` | Anh Hoàng | Tuần 3 | Thái Tuấn (Ch4) | sinh mẫu chuẩn nhiều chiều |
 | `mlmath.ch2.sylvester_positive_definite`, `orthogonal_diagonalize` | Anh Hoàng | Tuần 3 | `baoho545-debug` (Ch5), Quốc Trí (Ch3), Khang (C1 – PCA) | kiểm tra lồi bằng Hessian; PCA |
 | `mlmath.ch3.numerical_gradient`, `numerical_hessian` | Quốc Trí | Tuần 3 | `baoho545-debug` (Ch5), Thái Tuấn (Ch6) | GD/Newton; kiểm tra MLE |

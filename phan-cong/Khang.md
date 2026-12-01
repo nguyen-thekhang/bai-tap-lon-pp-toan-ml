@@ -38,13 +38,15 @@ Mã: `mlmath/ch1.py` · Hồ sơ: `chapters/ch1_linear_algebra/`
 - [ ] `transpose`, `conj_transpose`, `add`, `matrix_power` (Aᵏ)
 - [ ] Nhận dạng: `is_row_echelon`, `is_upper_triangular`, `is_lower_triangular`, `is_diagonal`, `is_symmetric`, `is_hermitian`
 - [ ] Định thức 2 cách: `det_laplace` (đệ quy) và `det_triangular` (biến đổi sơ cấp, theo dõi dấu khi đổi hàng)
+      · `det_triangular` ✅ (nhánh `khang/ch1-gauss`, hồ sơ `bai/dinh_thuc_tam_giac.md`) · `det_laplace` còn
 - [ ] Đo thời gian 2 cách theo n, vẽ đồ thị để thấy khác biệt O(n!) và O(n³)
-- [ ] `rank` bằng biến đổi về dạng bậc thang
+- [x] `rank` bằng biến đổi về dạng bậc thang (nhánh `khang/ch1-gauss`, hồ sơ `bai/hang_ma_tran.md`)
 - [ ] `inverse_gj` trên (A | I) **có chọn pivot**, và `inverse_adjugate` = adj(A)/det(A); báo “không khả nghịch” khi det(A) = 0
+      · `inverse_gj` ✅ (nhánh `khang/ch1-gauss`, hồ sơ `bai/nghich_dao_gj.md`) · `inverse_adjugate` còn
 
 **Đề mẫu bài giảng**
-- [ ] A = [[1, 2, −1], [1, 2, 1], [2, 3, 0]]: khảo sát khả nghịch, tìm A⁻¹ (det A = 2)
-- [ ] Hạng của một ma trận 3×5 bằng biến đổi sơ cấp
+- [x] A = [[1, 2, −1], [1, 2, 1], [2, 3, 0]]: khảo sát khả nghịch, tìm A⁻¹ (det A = 2) · trong `bai/nghich_dao_gj.md`
+- [x] Hạng của một ma trận 3×5 bằng biến đổi sơ cấp · `bai/hang_ma_tran.md` (đang dùng ma trận ví dụ, **thay bằng ma trận trong slide nếu có**)
 - [ ] Tìm m để ma trận 3×3 chứa m khả nghịch
 - [ ] Giải (X − A)·Aᵀ = B; tính Aᵏ của ma trận đường chéo
 

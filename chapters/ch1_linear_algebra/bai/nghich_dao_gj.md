@@ -96,9 +96,9 @@ C₃₂ = −2, C₃₃ = 0; adj A = Cᵀ = [[−3, −3, 4], [2, 2, −2], [−
 | Bước hướng giải | Dòng code |
 |---|---|
 | 1. Kiểm tra vuông, n ≥ 1 | `A = _as_square(A, "A")` |
-| 2. Ngưỡng tương đối | `thr = _threshold(A, tol)` → `tol * max|a_ij|` |
+| 2. Ngưỡng tương đối | `thr = _threshold(A, tol)`, tức tol · max\|aᵢⱼ\| |
 | 3. M = (A \| I), bản sao | `W = _working_copy(A)`; `M = np.hstack([W, np.eye(n, dtype=W.dtype)])` |
-| 4a. Chọn pivot | `p = _pivot_row(M, k, k)` → `k + argmax |M[k:, k]|` |
+| 4a. Chọn pivot | `p = _pivot_row(M, k, k)`, tức k + argmax\|M[k:, k]\| |
 | 4b. Suy biến | `if abs(M[p, k]) <= thr: raise ValueError(...)` |
 | 4c. Đổi hàng | `M[[k, p]] = M[[p, k]]` (fancy indexing hoán đổi hai hàng) |
 | 4d. Pivot thành 1 | `M[k] = M[k] / M[k, k]` |
@@ -134,10 +134,22 @@ Ma tran suy bien [[1, 2], [2, 4]] -> ValueError
 suy biến bị từ chối bằng `ValueError` như spec. (`-0.` là số 0 âm của dấu phẩy động, bằng 0.)
 
 ## 7. Test kết quả · GATE 4
-_(điền sau bước 7)_
+- File: [../tests/test_inverse_gj.py](../tests/test_inverse_gj.py), 18 test. Mỗi test ghi rõ ứng với đáp án số mấy ở mục 3.
+- Kiểm tra tĩnh dùng chung: [../tests/_static.py](../tests/_static.py) (cấm `@`, `np.linalg`, các hàm ở RULES mục 4),
+  áp dụng cho cả `inverse_gj` và 4 hàm phụ.
+- `pytest` toàn repo: **74 passed**.
+- Thử phá code ([../mutation_check.py](../mutation_check.py), 10 lỗi giả cho cả 3 hàm): **0/10 sống sót** sau khi
+bổ sung 1 test ở bước 8 (lần chạy đầu: 1/10 sống sót, xem hồ sơ hạng ma trận).
+  - Bỏ dòng đổi hàng (M1) chỉ bị 2 test bắt: đổi hàng [[0, 1], [1, 0]] và đề mẫu. Ma trận ngẫu nhiên cộng n·I không
+    bao giờ cần đổi hàng, nên test oracle không thấy lỗi này.
+  - Lén gọi `np.linalg.inv` (M10) cho kết quả **đúng**; chỉ test tĩnh bắt được.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+Không có lỗi ở code của bài này.
 
 ## 9. Phản tư · GATE 5
-_(điền cuối)_
+- AI đúng ở cả 3 bước (phân tích, hướng giải, code) với bài này.
+- **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
+  mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện).
+  Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.

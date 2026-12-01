@@ -107,10 +107,19 @@ det suy bien [[1, 2], [2, 4]] = 0.0
 **Diễn giải:** khớp đáp án 1, 2, 6, 7 ở mục 3. Ma trận hoán vị cho −1 cho thấy dấu được theo dõi đúng khi đổi hàng.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau bước 7)_
+- File: [../tests/test_det_triangular.py](../tests/test_det_triangular.py), 21 test, ứng với đáp án 1–10 ở mục 3.
+- `pytest` toàn repo: **74 passed**.
+- Thử phá code ([../mutation_check.py](../mutation_check.py), 10 lỗi giả cho cả 3 hàm): **0/10 sống sót** sau khi
+bổ sung 1 test ở bước 8 (lần chạy đầu: 1/10 sống sót, xem hồ sơ hạng ma trận).
+  - Quên đổi dấu (M4) bị 7 test bắt. Suy biến trả 1 thay vì 0 (M5) bị 3 test bắt.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+Không có lỗi ở code của bài này.
 
 ## 9. Phản tư · GATE 5
-_(điền cuối)_
+- AI đúng ở cả 3 bước. Điểm đáng ghi: ở bước phân tích AI tự phân biệt “suy biến là kết quả hợp lệ” (det = 0) với
+  bài nghịch đảo (suy biến là lỗi). Nếu dùng chung một hàm khử cho cả hai mà không phân tích trước, rất dễ làm sai.
+- **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
+  mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện).
+  Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.
