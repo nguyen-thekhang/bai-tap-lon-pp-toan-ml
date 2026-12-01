@@ -4,13 +4,15 @@ Copy checklist vào cuối mục prompt log (hoặc vào PR/commit) và tick t�
 
 ## 1. Cho một hàm
 
-**Spec (GATE 1)**
+**Phân tích + hướng giải (GATE 1, GATE 2)**
+- [ ] Hàm này nằm trong hồ sơ một bài toán ([bai_toan_template.md](bai_toan_template.md)) đã qua bước AI phân tích (T0) và hướng giải (T0b)
+- [ ] Nhóm đã đối chiếu phân tích của AI với bài giảng, ghi rõ chỗ AI đúng/sai
 - [ ] Có mục spec trong `chapters/chN/spec.md` theo [spec_template.md](spec_template.md)
 - [ ] Spec nêu công thức, input (shape, dtype), output, Raises, ≥ 2 trường hợp biên
 - [ ] Spec nêu rõ hàm thư viện bị cấm và oracle sẽ dùng
 
-**Test (GATE 2, GATE 4)**
-- [ ] Test được viết **trước** khi sinh mã, và đã thấy test fail (red)
+**Test (GATE 4)**
+- [ ] Đáp án đối chiếu được **chốt ở bước hướng giải, trước khi có code**, từ nguồn độc lập
 - [ ] ≥ 1 test so với **giá trị tính tay** hoặc công thức đóng
 - [ ] ≥ 1 test so với **thư viện oracle** (NumPy/SciPy/SymPy/sklearn)
 - [ ] ≥ 1 test kiểm tra **tính chất toán học** (ví dụ A·A⁻¹ = I, det(AB) = det A · det B, QᵀQ = I)
@@ -20,7 +22,7 @@ Copy checklist vào cuối mục prompt log (hoặc vào PR/commit) và tick t�
 - [ ] `pytest` pass toàn bộ (kể cả test của các chương trước)
 
 **Mã**
-- [ ] Không dùng hàm bị cấm (đã `grep` kiểm tra)
+- [ ] Không dùng hàm bị cấm (có test tĩnh `ast`, quy tắc [Pilot-01])
 - [ ] Type hint + docstring có công thức, shape, Raises, độ phức tạp
 - [ ] Không sửa mảng đầu vào; so sánh số thực dùng ngưỡng, không dùng `== 0`
 
@@ -35,6 +37,8 @@ Copy checklist vào cuối mục prompt log (hoặc vào PR/commit) và tick t�
 
 ## 2. Cho một bài tập (đề mẫu hoặc tự đặt)
 
+- [ ] Có hồ sơ `chapters/chN/bai/<ten_bai>.md` điền đủ 9 mục theo [bai_toan_template.md](bai_toan_template.md)
+- [ ] Có kết quả chạy trên số liệu đề và phần diễn giải ý nghĩa
 - [ ] Đề có dữ liệu/đầu vào cụ thể
 - [ ] Có đáp án đối chiếu được (giải tay **và** thư viện)
 - [ ] Mã giải dùng hàm tự cài trong `mlmath/`, không dùng thư viện thay thế

@@ -23,7 +23,7 @@
 ```markdown
 ### [ChN-xx] <tiêu đề ngắn>
 - Người thực hiện / công cụ: <tên> / <công cụ + phiên bản>
-- Template: T1 | T2 | T3 | T4 | T5 | T6 | T7
+- Template: T0 | T0b | T1 | T2 | T3 | T4 | T5 | T6 | T7
 - Mục tiêu: <...>
 - Prompt: "<dán nguyên văn>"
 - Kết quả AI: <tóm tắt / đoạn mã / link commit>
@@ -60,8 +60,8 @@
 - Kết quả AI: `_as_matrix` (ép về ndarray 2 chiều, raise nếu ndim ≠ 2) + `matmul` 3 vòng lặp `i, j, k`,
   bộ cộng dồn khởi tạo bằng `C.dtype.type(0)`, `C` có dtype `np.result_type(A, B)`.
 - Kiểm chứng: `pytest` → 19 passed. Kiểm tra bằng lỗi giả → 0/6 mutant sống sót → ĐÚNG
-- Nguyên nhân (nếu sai): prompt không nêu quy ước nên AI tự chọn hướng "cột của P là tọa độ của B theo S", ngược với spec §0.
-- Kết quả cuối: số học đúng nhưng khác quy ước của spec §0 (nhầm chiều so với dự án), không dùng trực tiếp được
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: đúng ngay lần đầu
 - Bài học: test so với `np.matmul` không bắt được việc lén dùng `@`; cần test tĩnh bằng `ast`. Xem `flow/pilot.md` §1.1.
 
 ## Chương 1
