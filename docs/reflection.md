@@ -1,47 +1,64 @@
-# Reflection Report (C2) – 3–4 pages
+# Reflection Report (C2) – Bản cập nhật
 
-## 1. Tổng hợp thống kê
-- **Số prompt tổng**: 2 (Ch2‑01, Ch2‑02, + mới Ch2‑03) → 2 trong chương 2, 1 trong Pilot, 1 trong Ch5.
-- **Đúng ngay lần đầu**: 1/2 (Ch2‑01) – các prompt khác cần sửa hoặc bổ sung.
-- **Lỗi toán**: 1 (Ch2‑02) – sai dấu khi tính tay `similar_matrix`.
-- **Lỗi số học / API**: 0.
-- **Lỗi khác**: 2 (spec‑mã lệch; công cụ) – spec mô tả “Newton” nhưng chưa cài; công cụ môi trường chưa cài.
-- **Mutation testing**: 32/32 mutant bắt được, **không có mutant sống sót** → bộ test đủ mạnh.
-- **Kiểm tra AST**: hết tất cả các hàm trong `mlmath/ch2.py` không chứa phép `@`, `np.linalg.*`, `scipy`, `sympy`, `sklearn`, `torch`, `jax`.
+> **Trạng thái: bản dự thảo cần nhóm hoàn thiện.** ZIP mới chỉ có prompt log của Pilot, Chương 2 và một mục Chương 5; các chương 1, 3, 4, 6 chưa có dữ liệu prompt. Vì vậy đây chưa phải thống kê cuối cùng của cả nhóm.
 
-## 2. Năm lỗi đáng nhớ nhất của AI (và cách phát hiện, sửa)
-| # | Mô tả lỗi | Nguyên nhân | Cách phát hiện | Cách sửa | Bài học |
-|---|-----------|-------------|----------------|----------|----------|
-| 1 | **Sai dấu trong `similar_matrix`** (kết quả `[[2, 1],[0, 3]]` thay vì `[[2, -1],[0, 3]]`). | AI tính tay sai dấu khi chuyển đổi cơ sở. | Kiểm thử `test_ch2_exam_apps_static.py` – so sánh với oracle `np.linalg.solve`. | Sửa hàm `similar_matrix` để dùng đúng công thức `P·A·P⁻¹`. | Không tin vào kết quả “tính tay” của AI; luôn có test độc lập.
-| 2 | **M30 – PCA chia N thay vì N‑1** – sai công thức mẫu hiệp phương sai. | AI sao chép công thức `C = Xc.T @ Xc / N`. | Test `test_pca_vs_sklearn` – sai độ lệch `explained_variance`. | Đổi công thức thành `C = Xc.T @ Xc / (N‑1)`. | Kiểm tra chuỗi công thức với sách tham khảo.
-| 3 | **M07 – Đảo chiều P(B→S)** – dùng `S⁻¹·B` thay vì `B⁻¹·S`. | Nhầm lẫn do tài liệu tiếng Anh đặt ngược. | Mutation `M07` khiến 8 test thất bại. | Đảm bảo spec `P(B→S)` được chốt trước và viết hàm `change_of_basis_matrix` theo cột = vector B trong S. | Luôn viết spec quy ước trước khi code.
-| 4 | **Lỗi trong `gram_schmidt` (phiên bản classic không chuẩn hoá)** – mất trực giao trên ma trận Hilbert 8×8. | Bỏ bước chuẩn hoá trong phiên bản cổ điển. | Kiểm tra `‖QᵀQ‑I‖` trong `test_ch2_gram_schmidt_maps.py`. | Thêm chuẩn hoá hoặc dùng phiên bản modified. | Kiểm tra độ trực giao sau mỗi vòng.
-| 5 | **Phân biệt `P(B→S)` vs `P(S→B)` không chốt trong spec** – rủi ro nhầm chiều khi prompt không nêu quy ước. | Quy ước chỉ được viết trong spec, nhưng chưa có trong prompt. | Thí nghiệm Ch2‑03 (không quy ước) – AI vẫn chọn đúng chiều, nhưng có 8 test phát hiện khi đổi chiều. | Thử nghiệm cho thấy cần chốt quy ước trong spec, không để AI đoán. | Luôn ghi chú quy ước trong `spec.md` (§0) và trong prompt.
+## 1. Tổng hợp thống kê theo PROMPT_LOG hiện có
 
-## 3. Các prompt hiệu quả nhất và lý do
-| Prompt | Tại sao hiệu quả |
-|--------|------------------|
-| **[Ch2-01]** – “làm phần của anh Hoàng” (kèm repo ZIP) | Cung cấp đầy đủ spec, RULES.md và các file nguồn; AI có thông tin để chốt quy ước ngay trước khi viết mã. Kết quả: toàn bộ 34 hàm triển khai, 129 test pass, mutation testing 0/32. |
-| **[Ch2-02]** – “viết test trước, rồi cài hàm `similar_matrix`” | Thực hiện theo flow TDD: test đỏ → viết hàm → test xanh. Nhận ra sai dấu và sửa nhanh. |
-| **[Ch2-03]** – prompt không nêu quy ước | Dù thiếu quy ước, AI tự chọn phổ biến nhất (cột = vector B trong S) và cho ra kết quả đúng. Thí nghiệm này cung cấp bằng chứng rằng AI có xu hướng theo quy ước chuẩn, nhưng vẫn cần chốt trong spec để tránh rủi ro. |
+Tính theo các mục đã ghi trong `PROMPT_LOG.md` sau cập nhật:
 
-## 4. Thay đổi trong *Flow* Phần A sau thực hành
-- **GATE 3 (hiểu code)**: Trước mỗi hàm, AI chỉ đưa mã; sau khi đọc, chúng tôi phải tự viết lại lời giải pháp và giải thích chi tiết (đã thực hiện). Điều này tăng thời gian nhưng giảm lỗi “không hiểu”.
-- **GATE 4 (đánh giá)**: Thêm bước **mutation testing** (pilot_mutation_check.py) để đo sức mạnh bộ test; không có mutant nào sống sót → chứng minh độ mạnh.
-- **GATE 5 (reflection)**: Thêm *Reflection* (C2) để tổng hợp các lỗi, prompt và rủi ro; giúp nhóm nhận ra các lỗ hổng quy ước.
-- **Rủi ro được phát hiện**: M07 (đảo chiều P), M30 (PCA bias), M07 cho thấy việc không chốt quy ước có thể gây lỗi tiềm ẩn.
+| Phần | Số prompt được ghi | Ghi chú |
+|---|---:|---|
+| Pilot | 1 | Có một mục Pilot-01 |
+| Chương 2 | 4 | Ch2-01 đến Ch2-04 |
+| Chương 5 | 1 | Ch5-01 |
+| Chương 1, 3, 4, 6 | 0 | Chưa có mục trong ZIP |
+| **Tổng đã ghi** | **6** | Chưa đại diện đầy đủ cho hoạt động AI toàn nhóm |
 
-## 5. Ranh giới – gì nên làm tự mình, gì nên giao AI
-| Hoạt động | Nên làm tự mình | Nên giao AI |
-|-----------|----------------|-------------|
-| **Xác định quy ước, spec** | ✅ Định nghĩa rõ ràng, viết `spec.md` §0. | ❌ Để AI tự đoán; rủi ro nhầm.
-| **Viết hàm toán học** (ma trận, eig, QR…) | ✅ Khi cần dùng phép tính phức tạp, độ ổn định cao. | ✅ AI có thể viết cơ bản nếu quy ước đã chốt; kiểm tra bằng test.
-| **Kiểm thử** (red‑green) | ✅ Tạo test thủ công, xác định oracle độc lập. | ✅ AI có thể sinh test mẫu, nhưng phải xem xét kỹ.
-| **Mutation testing** | ✅ Thiết lập pipeline, chạy script. | ❌ AI không thể tự tạo mutant đáng tin cậy.
-| **Phân tích lý thuyết, viết giải thích** | ✅ Đọc sách, giải thích khái niệm. | ❌ AI có thể giúp tổng hợp, nhưng cần người xác nhận.
-| **Đánh giá mã (code review)** | ✅ Kiểm tra logic, độ phức tạp, naming. | ✅ AI có thể chạy static‑check (AST) nhưng không thay thế review con người.
+Theo phân loại hiện có, Pilot 1/1, Chương 2 có 1 prompt được đánh dấu đúng ngay lần đầu; Chương 5 1/1. Cách chấm “đúng ngay lần đầu” cần cả nhóm thống nhất lại khi bổ sung nhật ký của các chương. Chương 2 ghi nhận ít nhất một lỗi số học (expected value sai dấu) và một lỗi quy ước toán (ma trận chuyển cơ sở sai chiều theo quy ước repo); chưa ghi nhận lỗi API.
 
----
-**Kết luận**: Chương 2 đã đạt *Definition of Done* – tất cả hàm có spec, test, mutation mạnh, và không có phép toán cấm. Các lỗi đã được ghi nhận, sửa chữa và học hỏi. Thí nghiệm Ch2‑03 chứng minh rằng ngay cả khi prompt không nêu quy ước, AI thường theo quy ước chuẩn, nhưng vẫn không nên dựa vào đó.
+**Lưu ý kiểm chứng:** `python -m pytest` vừa chạy lại thành công: **129 passed**. `python notebooks/ch2_demo.py` cũng chạy thành công. Script mutation testing không hoàn tất trong lần rà soát này (timeout khi chạy mutant M11; lần chạy cũng báo bỏ qua M08), do đó báo cáo này không khẳng định đã tái xác nhận 32/32 mutant ở đợt hiện tại.
 
-*Reflection này sẽ được đưa vào `docs/reflection.pdf` nếu công cụ PDF có sẵn; hiện chưa cài `pandoc`/`latex`, vì vậy chỉ giữ dạng markdown.*
+## 2. Các lỗi / vấn đề AI đáng nhớ có bằng chứng
+
+Hiện prompt log chỉ đủ căn cứ để phân loại **4 vấn đề** dưới đây; trong đó có lỗi AI trực tiếp và vấn đề do chất lượng đầu vào. Chưa đủ bằng chứng để tự điền lỗi thứ năm. Các thành viên phụ trách Chương 1, 3, 4, 5, 6 cần bổ sung case có prompt, câu trả lời, cách phát hiện và cách sửa.
+
+| # | Vấn đề có bằng chứng | Nguyên nhân / nơi phát hiện | Cách xử lý và bài học |
+|---|---|---|---|
+| 1 | **Ch2-02: expected matrix của `similar_matrix` sai dấu**, AI đưa `[[2,1],[0,3]]` thay vì `[[2,-1],[0,3]]`. | AI tính tay nhầm dấu ở cột biến đổi; người làm kiểm tra lại trước lần chạy test. | Sửa expected value, không sửa hàm. Luôn kiểm đáp án tính tay bằng phép biến đổi độc lập hoặc oracle. |
+| 2 | **Ch2-03: ma trận chuyển cơ sở sai chiều theo quy ước dự án.** | Prompt không nêu định nghĩa P; AI trả `S⁻¹B`, trong khi `spec.md` quy định `P(B→S)=B⁻¹S`. Tọa độ `[u]B` AI tính riêng vẫn đúng. | Viết quan hệ `[u]B=P[u]S` trong spec và prompt; kiểm tra bằng một vector cụ thể. |
+| 3 | **Ch2-01: spec và code không khớp về bước Newton.** | Spec ban đầu mô tả “chỉnh Newton”, nhưng implementation dùng Durand–Kerner. | Sửa spec cho đúng thuật toán thật, đồng thời ghi rõ hạn chế hội tụ với nghiệm bội. |
+| 4 | **Ch5-01: AI không đọc chắc ký hiệu trên ảnh slide mờ và phải đoán nội dung.** | Nhật ký ghi lần đầu chỉ đọc được nội dung chung; ảnh rõ hơn mới phân biệt được ký hiệu. | Gửi ảnh rõ, yêu cầu AI tách phần đọc được khỏi phần suy đoán; chưa xác nhận cách hiểu “2 bài VD” với giảng viên thì không coi là yêu cầu đã chốt. |
+| 5 | **Chưa có bằng chứng trong ZIP – chờ nhóm bổ sung.** | Không tự chuyển các mutant M07/M28/M29/M30 thành lỗi AI: đó là các lỗi giả được cố ý cấy trong mutation testing. | Mỗi người gửi một mục có prompt gốc và kết quả thực tế; chỉ sau đó mới chốt bảng 5 lỗi. |
+
+### Phân biệt lỗi AI và mutation testing
+
+M07 (đảo chiều P), M28 (chia N thay N−1), M29 (không trừ trung bình), M30 (chọn trị riêng nhỏ nhất) là các **mutant** trong `mutation_check.py`. Chúng chứng minh bộ test có thể bắt một số lỗi giả, nhưng không chứng minh AI đã từng sinh đúng các lỗi đó. Tương tự, mutant Gram–Schmidt bỏ chuẩn hóa không phải là lỗi AI được ghi trong prompt log.
+
+## 3. Prompt hiệu quả và điều cần thay đổi
+
+- **Ch2-01:** prompt tổng thể có hiệu quả vì đi kèm repository, RULES và phân công, giúp AI triển khai được nhiều phần của Chương 2. Tuy nhiên nó quá rộng, sinh phần lớn chương trong một lượt và không lưu T0/T0b riêng cho từng bài; vì vậy không đáp ứng đầy đủ flow mới.
+- **Ch2-02:** yêu cầu viết test trước giúp lộ lỗi expected value, nhưng người làm vẫn phải tự kiểm đáp án trước khi chạy test.
+- **Ch2-03:** prompt cố ý không nêu quy ước giúp phát hiện rủi ro AI tự chọn hướng ma trận khác với quy ước nhóm. Bài học là phải nêu phương trình tọa độ, không chỉ tên P.
+- **Ch2-04:** dùng tài liệu phân công mới làm nguồn đối chiếu, phát hiện mâu thuẫn giữa hồ sơ cũ và yêu cầu 9 mục.
+
+Flow mới yêu cầu đơn vị làm việc là **một bài toán**, mỗi bài có hồ sơ đủ 9 mục: đề; AI phân tích; hướng giải và đáp án đối chiếu; code; hiểu code; kết quả; test; gỡ lỗi; phản tư. Các hồ sơ Chương 2 mới được thêm trong `chapters/ch2_vector_spaces/bai/`. Transcript T0/T0b lịch sử không có trong ZIP nên bản cập nhật ghi rõ đây là nội dung bổ sung, không giả làm hội thoại cũ.
+
+## 4. Ranh giới: việc nên tự làm và việc có thể giao AI
+
+| Hoạt động | Người học cần chịu trách nhiệm | AI có thể hỗ trợ |
+|---|---|---|
+| Chọn quy ước, giả định, định nghĩa | Đọc bài giảng, chốt công thức và shape | Nêu các cách hiểu có thể có, chỉ ra điểm mơ hồ |
+| Hướng giải và đáp án đối chiếu | Chốt đáp án từ tính tay / nguồn độc lập trước code | Đề xuất bước giải, tính thử và nêu oracle |
+| Viết hàm và test | Đọc, sửa, hiểu và chịu trách nhiệm mã | Sinh bản nháp hàm, test biên, test tính chất |
+| Kiểm chứng | Chạy pytest, xem kết quả, kiểm tra độ ổn định | Gợi ý test, đọc log lỗi, đề xuất nguyên nhân |
+| Phản tư và vấn đáp | Viết bằng trải nghiệm thật, tự giải thích được | Gợi ý cấu trúc và phát hiện chỗ thiếu |
+
+## 5. Việc cần hoàn tất để chốt C2
+
+1. Các thành viên bổ sung prompt log của Chương 1, 3, 4, 6 và các vấn đề AI đáng nhớ; điền lại thống kê chung.
+2. Bổ sung ít nhất một lỗi AI có bằng chứng để thay dòng số 5 đang chờ.
+3. Anh Hoàng đối chiếu 9 hồ sơ Chương 2 với slide gốc; điền số trang/slide và viết lại phần GATE 3, GATE 5 bằng lời của mình.
+4. Xác nhận số liệu mutation testing trên môi trường nhóm; không dùng kết quả 32/32 cũ khi chưa tái chạy thành công trong đợt này.
+5. Sau khi đủ dữ liệu, cập nhật báo cáo PDF tổng hợp và xuất `docs/reflection.pdf`.
+
+**Kết luận tạm thời:** code Chương 2 hiện vượt qua 129 test của repository và demo chạy được. Hồ sơ Chương 2 đã được mở rộng theo flow 9 mục, đồng thời sửa các kết luận phản tư sai trước đây. Tuy vậy, C2 chưa thể coi là bản cuối của cả nhóm cho đến khi có số liệu các chương còn lại và xác nhận cá nhân của Anh Hoàng.
