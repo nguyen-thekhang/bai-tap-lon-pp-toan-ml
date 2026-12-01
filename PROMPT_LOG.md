@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|
 | Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
 | Ch1 | | | | | | |
-| Ch2 | | | | | | |
+| Ch2 | 2 | 1 | 1 | 0 | 0 | 2 (spec–mã lệch; công cụ) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
 | Ch5 | 1 | 1 | 0 | 0 | 0 | 0 |
@@ -67,6 +67,45 @@
 ## Chương 1
 
 ## Chương 2
+
+### [Ch2-01] Sinh spec, test, mã và hồ sơ Chương 2 (phần của Anh Hoàng)
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
+- Template: T1 (có chạy lại theo T6 để kiểm chứng)
+- Mục tiêu: hoàn thành Chương 2 theo `phan-cong/Anh Hoàng.md`: spec, test, `mlmath/ch2.py`, prompts, analysis
+- Prompt: "làm phần của anh hoàng" (đính kèm ZIP repo)
+- Kết quả AI: `spec.md` (quy ước §0 + 11 mục spec); 4 file test (110 test); `mlmath/ch2.py` (Gauss–Jordan, chuẩn, đổi cơ sở,
+  Gram–Schmidt cổ điển/modified, Ker/Im, Faddeev–LeVerrier + Durand–Kerner, Jacobi, Sylvester, Cholesky, PCA);
+  `mutation_check.py`; `notebooks/ch2_demo.py`; `docs/ch2_unit_balls.png`
+- Kiểm chứng: test viết trước, thấy đỏ (4 `ImportError`) → cài mã → 129 passed (gồm 19 test Ch1), `python -W error` không
+  cảnh báo, doctest OK, 0/32 lỗi giả sống sót, `grep` không có hàm bị cấm → ĐÚNG
+- Nguyên nhân (nếu sai): (1) spec mô tả “chỉnh Newton” nhưng mã không cài → sửa spec; (2) sandbox không có `pytest` và
+  không có mạng nên dùng bộ chạy test tối giản tự viết (chỉ để thử): **cần chạy `pytest` thật trên máy nhóm**
+- Kết quả cuối: xem các file trên
+- Bài học: chốt quy ước (cột/hàng, P(B→S), dấu đa thức đặc trưng) trong spec trước khi viết mã. Cả chương sinh trong một
+  phiên, trái RULES §3 → người nhận phải tự đọc hiểu từng hàm (GATE 3).
+
+### [Ch2-02] AI tính tay sai dấu trong test `similar_matrix`
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
+- Template: T3 (gỡ lỗi, AI tự phát hiện)
+- Mục tiêu: test `P⁻¹AP` với A = diag(2, 3), P = [[1,1],[0,1]]
+- Prompt: — (không có prompt riêng; AI tự kiểm lại khi viết hàm)
+- Kết quả AI: kỳ vọng ban đầu `[[2, 1],[0, 3]]`
+- Kiểm chứng: tính lại tay A·(1,1) = (2,3) = −1·(1,0) + 3·(1,1) ⇒ đáp án đúng `[[2, −1],[0, 3]]` → SAI (ở test, không ở mã)
+- Nguyên nhân (nếu sai): sai dấu khi tính tay
+- Prompt sửa lỗi: —
+- Kết quả cuối: test được sửa trước lần chạy đầu
+- Bài học: đáp án “tính tay” do AI viết phải được người kiểm lại; luôn có thêm oracle độc lập (trace, `solve`).
+
+### [Ch2-03] Thí nghiệm P(B→S) trong không nêu quy ước
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
+- Template: T3 (gỡ lỗi / thử thách AI)
+- Mục tiêu: kiểm tra xem AI có nhầm P(B→S) với P(S→B) khi prompt **không nêu quy ước** (theo đề bài HUONG_DAN_NOP)
+- Prompt: "Trong R³ cho hai cơ sở B = {(1,1,0),(0,1,1),(1,0,1)} và S = {(1,0,0),(0,1,0),(0,0,1)}. Hãy tìm ma trận chuyển cơ sở P(B→S) và tọa độ [u]_B của u = (2,3,4). Viết code Python tự cài, không dùng np.linalg."
+- Kết quả AI: AI không nêu quy ước nhưng tự chọn "cột của P là tọa độ của B trong S", P = [[1,0,1],[1,1,0],[0,1,1]], [u]_B = (0.5, 2.5, 1.5); B@[u]_B = (2,3,4) ✓.
+- Kiểm chứng: số học ĐÚNG (P = S⁻¹B, [u]_B = (0.5, 2.5, 1.5)); nhưng đối chiếu bằng code với spec §0 thì P của AI KHÔNG thỏa [u]_B = P·[u]_S (chỉ thỏa [v]_S = P·[v]_B). Ma trận theo spec là B⁻¹ = ½·[[1,1,−1],[−1,1,1],[1,−1,1]], tức nghịch đảo của ma trận AI.
+- Nguyên nhân (nếu sai): prompt không nêu quy ước nên AI tự chọn hướng "cột của P là tọa độ của B theo S", ngược với spec §0.
+- Kết quả cuối: số học đúng nhưng khác quy ước của spec §0 (nhầm chiều so với dự án), không dùng trực tiếp được
+- Bài học: số học của AI đúng, nhưng P(B→S) có hai quy ước ngược nhau (P = S⁻¹B so với P = B⁻¹), và AI chọn quy ước khác spec §0, nên ma trận không dùng trực tiếp được trong dự án và sẽ làm đảo chiều kết quả mà không báo lỗi. Lần sau mình sẽ ghi rõ quy ước của spec §0 vào prompt, và tự thử một ví dụ nhỏ (như u = (2,3,4)) để kiểm tra P·[u]_S có ra đúng [u]_B trước khi dùng.
 
 ## Chương 3
 
