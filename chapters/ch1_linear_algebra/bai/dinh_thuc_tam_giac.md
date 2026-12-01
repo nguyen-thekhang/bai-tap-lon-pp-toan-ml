@@ -1,0 +1,93 @@
+# Bài: Định thức bằng biến đổi sơ cấp về dạng tam giác
+
+**Chương:** 1 · **Loại:** cài đặt bắt buộc + đề mẫu bài giảng
+**Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
+**Mã prompt:** [Ch1-01], [Ch1-02], [Ch1-03]
+
+## 1. Đề bài
+
+> Cài đặt hàm tính định thức bằng biến đổi sơ cấp đưa ma trận về dạng tam giác trên, **theo dõi dấu khi đổi hàng**,
+> không dùng `np.linalg.det`.
+>
+> Áp dụng: tính det A với A = [[1, 2, −1], [1, 2, 1], [2, 3, 0]] (đề mẫu bài giảng, dùng chung với bài nghịch đảo).
+
+## 2. AI phân tích bài toán (template T0) · GATE 1
+
+**AI trả lời (tóm tắt):**
+- **Dạng toán:** tính định thức ma trận vuông, Chương 1.
+- **Tính chất dùng đến** (tác động của biến đổi sơ cấp hàng lên định thức):
+  1. Đổi chỗ hai hàng: det **đổi dấu**.
+  2. Cộng vào một hàng bội của hàng khác: det **không đổi**.
+  3. Nhân một hàng với c: det nhân c (thuật toán này không dùng phép này, nên không phải theo dõi).
+  4. Ma trận tam giác: det = **tích các phần tử trên đường chéo**.
+- **Công thức:** khử Gauss (chỉ dùng phép 1 và 2) đưa A về U tam giác trên; nếu đã đổi hàng s lần thì
+  det A = (−1)ˢ · u₁₁ · u₂₂ ⋯ uₙₙ.
+- **Đại lượng:** A shape (n, n); kết quả là một **số** (thực hoặc phức).
+- **Điểm đặc biệt:** nếu một cột không còn pivot khác 0 thì A suy biến: det = 0. Đây **không phải lỗi**, nên trả về
+  0 chứ không `raise`. Khác với bài nghịch đảo.
+- **Suy đoán:** ngưỡng “bằng 0”, chốt ở bước 3 (dùng chung quy ước ngưỡng tương đối với bài nghịch đảo).
+
+**Nhóm đối chiếu với bài giảng:**
+
+| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+|---|---|---|---|
+| Đổi hàng đổi dấu, cộng bội hàng giữ nguyên det | Có | det([[0, 1], [1, 0]]) = −1 = −det I ✔ | ⏳ |
+| det tam giác = tích đường chéo | Có | — | ⏳ |
+| Suy biến thì trả 0, không báo lỗi | Có | det([[1, 2], [2, 4]]) = 4 − 4 = 0 ✔ | ⏳ |
+
+## 3. Hướng giải (template T0b) · GATE 2
+
+**Các bước giải:**
+1. Kiểm tra A vuông, n ≥ 1; nếu không thì `ValueError`.
+2. thr = tol · max|aᵢⱼ|; U = bản sao kiểu số thực/phức của A; sign = 1.
+3. Với mỗi cột k = 0 … n − 1:
+   - p = argmax_{i ≥ k} |U[i, k]|; nếu |U[p, k]| ≤ thr thì **trả về 0**;
+   - nếu p ≠ k: đổi hàng k ↔ p và sign ← −sign;
+   - với mọi hàng i > k: Rᵢ ← Rᵢ − (U[i, k] / U[k, k])·Rₖ.
+4. Trả về sign · Π U[k, k].
+
+**Hàm:** `mlmath.ch1.det_triangular(A, tol=1e-12) -> float | complex`, dùng chung hàm phụ với bài nghịch đảo.
+**Spec:** [spec.md – Spec: det_triangular](../spec.md#spec-det_triangular). **Độ phức tạp:** O(n³) (≈ 2n³/3 phép nhân).
+
+**Chạy tay đề mẫu theo đúng các bước trên** (để đối chiếu với code):
+
+| Bước | Ma trận | sign |
+|---|---|---|
+| Ban đầu | [[1, 2, −1], [1, 2, 1], [2, 3, 0]] | +1 |
+| Cột 0: pivot lớn nhất ở hàng 2 (giá trị 2), đổi R0 ↔ R2 | [[2, 3, 0], [1, 2, 1], [1, 2, −1]] | −1 |
+| Khử: R1 − ½R0, R2 − ½R0 | [[2, 3, 0], [0, ½, 1], [0, ½, −1]] | −1 |
+| Cột 1: hai ứng viên bằng nhau (½), giữ hàng 1; khử R2 − R1 | [[2, 3, 0], [0, ½, 1], [0, 0, −2]] | −1 |
+| det = sign · 2 · ½ · (−2) | | **2** |
+
+**Đáp án đối chiếu (chốt TRƯỚC khi có code):**
+
+| # | Nguồn | Input | Kết quả kỳ vọng | Sai số |
+|---|---|---|---|---|
+| 1 | Tính tay | [[4, 7], [2, 6]] | 10 | 1e-10 |
+| 2 | Tính tay (khai triển + chạy tay ở trên) | đề mẫu | 2 | 1e-10 |
+| 3 | Thư viện oracle | ngẫu nhiên thực n = 1 … 6, phức 4×4 | bằng `np.linalg.det` | rtol 1e-9 |
+| 4 | Tính chất | A, B ngẫu nhiên 4×4 | det(AB) = det A · det B (dùng `matmul`); det Aᵀ = det A | rtol 1e-9 |
+| 5 | Tính chất | ma trận tam giác trên | tích đường chéo | 1e-12 |
+| 6 | Biên: đổi hàng | [[0, 1], [1, 0]] | −1 | 1e-12 |
+| 7 | Biên: suy biến | [[1, 2], [2, 4]]; hàng 0; ma trận 0 | 0.0 (không báo lỗi) | |
+| 8 | Biên: n = 1 | [[−3]] | −3 | 1e-12 |
+| 9 | Biên: sai shape | 2×3; vector 1 chiều; 0×0 | `ValueError` | |
+| 10 | Không sửa input | đề mẫu | A giữ nguyên | |
+
+## 4. Code (template T1)
+_(điền sau bước 4)_
+
+## 5. Hiểu code · GATE 3
+_(điền sau bước 5)_
+
+## 6. Kết quả
+_(điền sau bước 6)_
+
+## 7. Test kết quả · GATE 4
+_(điền sau bước 7)_
+
+## 8. Gỡ lỗi
+_(điền nếu có)_
+
+## 9. Phản tư · GATE 5
+_(điền cuối)_

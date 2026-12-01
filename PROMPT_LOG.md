@@ -66,6 +66,42 @@
 
 ## Chương 1
 
+### [Ch1-01] T0 – Phân tích 3 bài: inverse_gj, det_triangular, rank
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0
+- Mục tiêu: AI phân tích 3 bài “Cài đặt bắt buộc” của Chương 1 (nghịch đảo Gauss–Jordan, định thức về dạng tam giác,
+  hạng bằng dạng bậc thang) **trước khi viết code**: dạng toán, định nghĩa, công thức, shape, giả định
+- Prompt: sau khi AI đề xuất làm theo thứ tự `inverse_gj` → `det_triangular` → `rank` (vì 3 hàm này đang trễ hạn bàn
+  giao cho Anh Hoàng và Thái Tuấn), Khang trả lời: “làm giúp tôi đi”, rồi “làm giúp tôi xong, giải thích lại cho tôi
+  từng phần như giảng bài”. AI tự chạy bước T0 cho từng bài theo `flow/prompt_templates.md`.
+- Kết quả AI: mục 2 của 3 hồ sơ trong `chapters/ch1_linear_algebra/bai/`. Đã tách phần đọc được từ đề với phần suy
+  đoán (ngưỡng “bằng 0” cho cả 3 bài; số liệu đề mẫu hạng 3×5 không có trong file phân công nên AI tự chọn ma trận ví dụ)
+- Kiểm chứng: det đề mẫu = 2 bằng khai triển theo hàng 1; pivot cột 2 của đề mẫu bằng 0 sau khi khử (tính tay);
+  hạng ma trận ví dụ = 2 (tính tay). Đối chiếu với slide: ⏳ Khang
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: phân tích dùng cho bước 3 (hướng giải)
+- Bài học: T0 làm lộ ngay hai điểm mà nếu bảo AI “viết hàm nghịch đảo” sẽ bị bỏ qua: (1) đề mẫu **bắt buộc** đổi hàng
+  ở cột 2; (2) với `det` thì suy biến là kết quả hợp lệ (trả 0), còn với `inverse` là lỗi (`ValueError`)
+- ⚠ Lưu ý quy trình: T0, T0b, T1 do **cùng một phiên** Claude Code chạy liên tiếp. GATE 1 (đối chiếu slide) và
+  GATE 3 (tự giải thích code) **chưa có người kiểm tra**, Khang phải tự làm trước khi mở PR
+
+### [Ch1-02] T0b – Hướng giải và đáp án đối chiếu cho 3 bài
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0b
+- Mục tiêu: các bước giải, hàm cần cài, thư viện được/bị cấm, cách kiểm tra kết quả, **đáp án đối chiếu chốt trước khi
+  có code**
+- Prompt: (cùng phiên với [Ch1-01]) chạy T0b trên phần phân tích đã chốt
+- Kết quả AI: mục 3 của 3 hồ sơ + 3 mục spec trong `chapters/ch1_linear_algebra/spec.md`. Quyết định chung: ngưỡng
+  **tương đối** tol·max|aᵢⱼ|; 4 hàm phụ dùng chung (`_as_square`, `_working_copy`, `_threshold`, `_pivot_row`);
+  `rank` dùng `tol` mặc định lớn hơn (1e-10) vì sai số tích lũy
+- Kiểm chứng: bảng đáp án lấy từ nguồn độc lập với code sẽ viết: tính tay (2×2, adj/det đề mẫu, chạy tay khử Gauss
+  đề mẫu ra det = 2), `np.linalg.inv/det/matrix_rank` (chỉ trong test), tính chất (A·A⁻¹ = I, det(AB) = det A·det B,
+  rank A = rank Aᵀ) → ĐÚNG (chờ Khang xác nhận)
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: GATE 2 đủ điều kiện về mặt nội dung; người chốt là Khang
+- Bài học: viết bảng đáp án trước buộc phải quyết định sớm `det` của ma trận suy biến trả về gì, và ma trận thang đo
+  rất nhỏ (1e-14·I) có được coi là khả nghịch không
+
 ## Chương 2
 
 ## Chương 3
