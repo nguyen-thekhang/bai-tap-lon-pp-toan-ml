@@ -65,13 +65,42 @@ làm tròn tích lũy qua các bước khử dễ làm một hàng “đáng l�
 | 9 | Không sửa input | ma trận ví dụ | A giữ nguyên |
 
 ## 4. Code (template T1)
-_(điền sau bước 4)_
+- Prompt: [Ch1-03]. Hàm `mlmath/ch1.py::rank`, dùng chung hàm phụ với hai bài kia.
+- Script giải bài: [hang_ma_tran.py](hang_ma_tran.py).
+- So với hướng giải: đúng 4 bước; cột không có pivot thì `continue` (giữ hàng `r`), đúng điểm đặc biệt ở mục 2.
 
 ## 5. Hiểu code · GATE 3
-_(điền sau bước 5)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Ma trận 2 chiều, rỗng thì hạng 0 | `A = _as_matrix(A, "A")`; `if A.size == 0: return 0` |
+| 2. Bản sao, ngưỡng, r = 0 | `R = _working_copy(A)`; `thr = _threshold(A, tol)`; `r = 0` |
+| 3a. Hết hàng thì dừng | `if r == m: break` |
+| 3b. Cột không có pivot | `p = _pivot_row(R, c, r)`; `if abs(R[p, c]) <= thr: continue` |
+| 3c. Đổi hàng, khử, tăng r | `R[[r, p]] = R[[p, r]]`; `for i in range(r + 1, m): ...`; `r += 1` |
+| 4. Kết quả | `return r` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Với ma trận ví dụ, cột nào bị bỏ qua? Lúc đó `r` bằng mấy?
+- Vì sao `_pivot_row(R, c, r)` tìm từ hàng `r` chứ không từ hàng `c`?
+- Vì sao `tol` mặc định của `rank` lớn hơn của `inverse_gj`? Cho ví dụ kết quả đổi theo `tol`.
+- Nếu bỏ `if r == m: break` thì chuyện gì xảy ra với ma trận “thấp và rộng” (m < n)?
 
 ## 6. Kết quả
-_(điền sau bước 6)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.hang_ma_tran
+A (3x5) =
+[[ 1  2  0  1  3]
+ [ 2  4  1  3  7]
+ [ 3  6  1  4 10]]
+rank A = 2
+rank A^T = 2 (phai bang rank A)
+Gan suy bien [[1, 1], [1, 1 + 1e-14]]:
+  tol mac dinh (1e-10) -> rank = 1
+  tol = 1e-16          -> rank = 2
+```
+**Diễn giải:** hạng 2 khớp tính tay; hàng 3 = hàng 1 + hàng 2 nên chỉ có 2 hàng độc lập. Ví dụ gần suy biến cho thấy
+hạng **phụ thuộc ngưỡng**: về mặt số học, hai hàng “gần như” trùng nhau, nên chọn `tol` là một quyết định có chủ đích.
 
 ## 7. Test kết quả · GATE 4
 _(điền sau bước 7)_

@@ -86,13 +86,52 @@ Cách tính tay đáp án 2: các phần bù đại số C₁₁ = −3, C₁₂
 C₃₂ = −2, C₃₃ = 0; adj A = Cᵀ = [[−3, −3, 4], [2, 2, −2], [−1, 1, 0]]; A⁻¹ = adj A / det A.
 
 ## 4. Code (template T1)
-_(điền sau bước 4)_
+- Prompt: [Ch1-03]. Hàm `mlmath/ch1.py::inverse_gj` + 4 hàm phụ dùng chung `_as_square`, `_working_copy`,
+  `_threshold`, `_pivot_row`.
+- Script giải bài: [nghich_dao_gj.py](nghich_dao_gj.py).
+- So với hướng giải: code làm đúng 5 bước, không thêm bước lạ, không gọi hàm bị cấm (test `ast` ở bước 7).
 
 ## 5. Hiểu code · GATE 3
-_(điền sau bước 5)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Kiểm tra vuông, n ≥ 1 | `A = _as_square(A, "A")` |
+| 2. Ngưỡng tương đối | `thr = _threshold(A, tol)` → `tol * max|a_ij|` |
+| 3. M = (A \| I), bản sao | `W = _working_copy(A)`; `M = np.hstack([W, np.eye(n, dtype=W.dtype)])` |
+| 4a. Chọn pivot | `p = _pivot_row(M, k, k)` → `k + argmax |M[k:, k]|` |
+| 4b. Suy biến | `if abs(M[p, k]) <= thr: raise ValueError(...)` |
+| 4c. Đổi hàng | `M[[k, p]] = M[[p, k]]` (fancy indexing hoán đổi hai hàng) |
+| 4d. Pivot thành 1 | `M[k] = M[k] / M[k, k]` |
+| 4e. Khử trên và dưới | `for i in range(n): if i != k: M[i] = M[i] - M[i, k] * M[k]` |
+| 5. Lấy nửa phải | `return M[:, n:]` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Bỏ dòng đổi hàng thì đề mẫu ra gì? (gợi ý: ở cột 2, M[1, 1] = 0 sau khi chia)
+- Vì sao `<= thr` mà không `== 0`? Vì sao ngưỡng nhân với max|a_ij|?
+- Vì sao `_working_copy` phải `copy=True` và đổi sang float?
+- Vì sao bước 4e chạy cho mọi `i != k` chứ không chỉ `i > k`? Nếu chỉ `i > k` thì được ma trận gì?
+- Độ phức tạp O(n³) đến từ ba vòng nào?
 
 ## 6. Kết quả
-_(điền sau bước 6)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.nghich_dao_gj
+det A = 2.0 (khac 0 nen A kha nghich)
+A^-1 =
+[[-1.5 -1.5  2. ]
+ [ 1.   1.  -1. ]
+ [-0.5  0.5 -0. ]]
+2 * A^-1 (de so voi adj A) =
+[[-3. -3.  4.]
+ [ 2.  2. -2.]
+ [-1.  1. -0.]]
+Kiem tra A * A^-1 (lam tron 12 chu so):
+[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
+Ma tran suy bien [[1, 2], [2, 4]] -> ValueError
+```
+**Diễn giải:** det A = 2 ≠ 0 nên A khả nghịch. 2·A⁻¹ trùng adj A tính tay ở mục 3 (đáp án 2), và A·A⁻¹ = I. Ma trận
+suy biến bị từ chối bằng `ValueError` như spec. (`-0.` là số 0 âm của dấu phẩy động, bằng 0.)
 
 ## 7. Test kết quả · GATE 4
 _(điền sau bước 7)_

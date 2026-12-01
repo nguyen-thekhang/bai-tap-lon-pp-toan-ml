@@ -75,13 +75,36 @@
 | 10 | Không sửa input | đề mẫu | A giữ nguyên | |
 
 ## 4. Code (template T1)
-_(điền sau bước 4)_
+- Prompt: [Ch1-03]. Hàm `mlmath/ch1.py::det_triangular`, dùng chung hàm phụ với bài nghịch đảo.
+- Script giải bài: [dinh_thuc_tam_giac.py](dinh_thuc_tam_giac.py).
+- So với hướng giải: đúng 4 bước; suy biến trả `0` (không `raise`) đúng như phân tích.
 
 ## 5. Hiểu code · GATE 3
-_(điền sau bước 5)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Kiểm tra vuông | `A = _as_square(A, "A")` |
+| 2. Bản sao, ngưỡng, dấu | `U = _working_copy(A)`; `thr = _threshold(A, tol)`; `sign = 1.0` |
+| 3a. Chọn pivot / suy biến | `p = _pivot_row(U, k, k)`; `if abs(U[p, k]) <= thr: return U.dtype.type(0)` |
+| 3b. Đổi hàng, đổi dấu | `U[[k, p]] = U[[p, k]]`; `sign = -sign` |
+| 3c. Khử phía dưới | `for i in range(k + 1, n): U[i] = U[i] - (U[i, k] / U[k, k]) * U[k]` |
+| 4. Tích đường chéo | `det = U.dtype.type(sign)`; `for k: det = det * U[k, k]` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Vì sao bài này **không** chia hàng k cho pivot như Gauss–Jordan? (gợi ý: phép nhân hàng với c làm det nhân c)
+- Bỏ dòng `sign = -sign` thì đề mẫu ra bao nhiêu? (xem bảng chạy tay ở mục 3)
+- Vì sao suy biến thì `return 0` mà bài nghịch đảo lại `raise`?
+- So với khai triển Laplace O(n!), cách này O(n³). Với n = 10, chênh nhau cỡ bao nhiêu phép tính?
 
 ## 6. Kết quả
-_(điền sau bước 6)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.dinh_thuc_tam_giac
+det de mau [[1, 2, -1], [1, 2, 1], [2, 3, 0]] = 2.0
+det 2x2 [[4, 7], [2, 6]] = 10.0
+det doi hang [[0, 1], [1, 0]] = -1.0
+det suy bien [[1, 2], [2, 4]] = 0.0
+```
+**Diễn giải:** khớp đáp án 1, 2, 6, 7 ở mục 3. Ma trận hoán vị cho −1 cho thấy dấu được theo dõi đúng khi đổi hàng.
 
 ## 7. Test kết quả · GATE 4
 _(điền sau bước 7)_
