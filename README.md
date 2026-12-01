@@ -20,7 +20,7 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 | Công cụ | Phiên bản / model | Dùng cho việc gì | Người dùng |
 |---|---|---|---|
 | Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul` | |
-| | | | |
+| Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | |
 
 Toàn bộ prompt nằm trong [PROMPT_LOG.md](PROMPT_LOG.md).
 
