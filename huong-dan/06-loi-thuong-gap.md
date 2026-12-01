@@ -45,8 +45,12 @@ Gặp lỗi mới mà sửa được? **Thêm vào file này** để người sa
 - Chưa kích hoạt `.venv`: `which python` phải trỏ vào `.venv`. Chắc nhất là chạy `python -m pytest`.
 
 **`ImportError: cannot import name 'xxx' from 'mlmath.chN'`**
-- Hàm chưa tồn tại. Đang ở pha đỏ (file 03, bước 2) thì đúng như mong đợi, nhưng nên thêm stub.
+- Hàm chưa tồn tại: chưa làm tới bước 4 (viết code) của file 03.
 - Hàm của bạn khác: có thể chưa merge, hoặc nhánh của bạn chưa có `main` mới nhất (`git fetch origin && git merge origin/main`).
+
+**Chạy script giải bài báo `ModuleNotFoundError: No module named 'mlmath'`**
+- Chạy `python chapters/ch1_linear_algebra/bai/x.py` thì Python không tìm thấy `mlmath`. Đứng ở thư mục gốc repo và
+  chạy bằng `-m`, bỏ đuôi `.py`, thay `/` bằng `.`: `python -m chapters.ch1_linear_algebra.bai.x`.
 
 **`ModuleNotFoundError: No module named 'numpy'` (hoặc `scipy`, `cvxopt`…)**
 - Chưa kích hoạt `.venv`, hoặc chưa `pip install -r requirements.txt`.

@@ -27,11 +27,12 @@ Tên nhánh: **`<ten>/<viec>`**, chữ thường, **không dấu**, nối bằng
 | Anh Hoàng | `hoang/` |
 | Quốc Trí | `tri/` |
 | Thái Tuấn | `tuan/` |
+| `baoho545-debug` | `baoho/` |
 
 | Kiểu | Mẫu tên | Ví dụ | Dùng khi | Thông điệp commit |
 |---|---|---|---|---|
 | **Hàm mới** | `<ten>/chN-<ham>` | `khang/ch1-inverse`, `tri/ch3-gradient`, `hoang/ch2-cholesky` | Spec + test + mã của **một hàm**, hoặc vài hàm nhỏ liền nhau (vd. `add`, `transpose`) | `chN: ...` |
-| **Bài tập** | `<ten>/chN-bai-<ten-bai>` | `tri/ch5-bai-van-tai`, `tuan/ch4-bai-phan-xuong` | Đề mẫu bài giảng hoặc đề tự đặt | `chN: ...` |
+| **Bài tập** | `<ten>/chN-bai-<ten-bai>` | `baoho/ch5-bai-van-tai`, `tuan/ch4-bai-phan-xuong` | Đề mẫu bài giảng hoặc đề tự đặt | `chN: ...` |
 | **Hồ sơ chương** | `<ten>/chN-hoso` | `hoang/ch2-hoso`, `tuan/ch4-selfstudy` | `analysis.md`, `prompts.md`, `selfstudy.md` | `chN: ...` |
 | **Sửa lỗi** | `<ten>/fix-<mo-ta>` | `khang/fix-inverse-pivot` | Sửa mã **đã merge** vào `main` | `chN: fix ...` |
 | **Phần C** | `<ten>/c1-<viec>`, `<ten>/c2-<viec>` | `khang/c1-pipeline`, `hoang/c2-baocao` | Mini-pipeline tích hợp, phản tư, báo cáo PDF | `c1: ...` / `c2: ...` |
@@ -47,9 +48,10 @@ Quy ước thêm:
 
 | Động từ | Khi nào | Ví dụ |
 |---|---|---|
+| `add analysis` | Hồ sơ bài: AI phân tích + hướng giải + đáp án đối chiếu | `ch1: add analysis and solution plan for bai nghich_dao_gj` |
 | `add spec` | Viết spec | `ch1: add spec for inverse_gj` |
-| `add failing tests` | Test viết trước, đang đỏ | `ch1: add failing tests for inverse_gj (oracle np.linalg.inv)` |
-| `implement` | Mã làm test xanh | `ch1: implement inverse_gj with partial pivoting (PROMPT_LOG Ch1-03)` |
+| `implement` | Code giải bài | `ch1: implement inverse_gj with partial pivoting (PROMPT_LOG Ch1-03)` |
+| `add tests` | Test kết quả theo đáp án đối chiếu | `ch1: add tests for inverse_gj (oracle np.linalg.inv)` |
 | `fix` | Sửa lỗi | `ch1: fix sign error when swapping rows (PROMPT_LOG Ch1-04)` |
 | `refactor` | Làm sạch, không đổi hành vi | `ch1: refactor inverse_gj into helper functions` |
 | `docs` | Docstring, analysis, prompts | `ch1: docs add analysis for inverse_gj` |
@@ -86,8 +88,8 @@ git fetch --prune            # xoá các nhánh remote đã bị xoá trên GitH
 
 ## 4. Commit thế nào cho tốt
 
-- **Commit theo thứ tự flow: spec → test → mã.** Lịch sử commit chính là bằng chứng nhóm viết test trước khi sinh mã
-  (GATE 2). Người phản biện sẽ xem `git log` để kiểm tra điều này.
+- **Commit theo thứ tự flow: phân tích + hướng giải → code → kết quả + test.** Lịch sử commit là bằng chứng nhóm
+  phân tích và chốt đáp án đối chiếu **trước** khi có code (GATE 1, 2). Người phản biện sẽ xem `git log`.
 - **Nhỏ và có nghĩa.** Mỗi commit một ý. Không gom “làm cả tuần” vào một commit.
 - **Trước khi `add`, luôn xem mình sắp commit gì:**
   ```bash

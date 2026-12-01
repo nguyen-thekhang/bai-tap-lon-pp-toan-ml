@@ -27,7 +27,7 @@ gh --version
 
 Repo đang để **private**, nên phải được mời mới thấy.
 
-1. Gửi **username GitHub** cho Khang (Quốc Trí còn thiếu).
+1. Gửi **username GitHub** cho Khang.
 2. Mở email GitHub gửi tới, bấm **Accept invitation**. Lời mời **hết hạn sau 7 ngày**. Nếu không thấy email, vào thẳng
    https://github.com/nguyen-thekhang/bai-tap-lon-pp-toan-ml/invitations
 3. Mở được trang https://github.com/nguyen-thekhang/bai-tap-lon-pp-toan-ml là xong.

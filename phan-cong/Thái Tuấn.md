@@ -1,6 +1,6 @@
 # Công việc – Thái Tuấn
 
-**Vai trò:** Chương 4 (tự học + lập trình) · Chương 6 · video demo · phản biện Chương 2
+**Vai trò:** Chương 4 (tự học + lập trình) · Chương 6 · phản biện Chương 2
 **GitHub:** `tuantt3850-cell` · **Nhánh gợi ý:** `tuan/<viec>`
 
 | Mình bàn giao | Hạn | Cho ai |
@@ -13,7 +13,7 @@
 | `cholesky` (sinh mẫu chuẩn nhiều chiều) | Anh Hoàng | cuối tuần 3 |
 | `inverse_gj` (OLS phương trình chuẩn) | Khang | cuối tuần 2 |
 | `numerical_gradient` (kiểm tra MLE) | Quốc Trí | cuối tuần 3 |
-| `gradient_descent` (MLE bằng gradient ascent) | Quốc Trí | cuối tuần 5 |
+| `gradient_descent` (MLE bằng gradient ascent) | `baoho545-debug` | cuối tuần 5 |
 
 > Tuần 2 bắt đầu tự học Ch4 và các hàm không phụ thuộc ai (hàm đếm, Bayes, phân phối 1 chiều).
 
@@ -100,9 +100,9 @@ MAP tiến về MLE khi n tăng · ước lượng chỉ dùng tập train (rủ
 **Câu phản biện:** vì sao MLE của phương sai chuẩn bị chệch? MAP khác MLE ở đâu, khi nào trùng (α = β = 1)?
 Tiên nghiệm liên hợp là gì, vì sao thuận tiện?
 
-**Nộp mỗi chương:** `spec.md` · `tests/` · `prompts.md` (≥ 2 prompt, ≥ 1 prompt AI sai) · `analysis.md`
+**Nộp mỗi chương:** `bai/` (hồ sơ từng bài, đủ 9 mục) · `spec.md` · `tests/` · `prompts.md` (≥ 2 prompt, ≥ 1 prompt AI sai) · `analysis.md`
 
 ## Tuần 7–8
 - [ ] Viết phản tư Ch4, Ch6 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
-- [ ] *(Tùy chọn)* Video demo 5–7 phút: flow Phần A → chạy `pytest` → 1–2 kết quả nổi bật mỗi chương → pipeline C1
+- [ ] Gửi Quốc Trí 1–2 kết quả nổi bật của Ch4, Ch6 cho video demo
 - [ ] Ôn vấn đáp: mọi hàm Ch4, Ch6 và ít nhất `cholesky` của Ch2

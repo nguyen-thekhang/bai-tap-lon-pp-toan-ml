@@ -19,7 +19,7 @@
 - [ ] Đã hỏi giảng viên cách hiểu “2 bài VD Chương 5”, cập nhật `chapters/ch5_optimization/spec.md`, bỏ dòng ⚠
 
 **README.md**
-- [ ] Tên nhóm, MSSV, username GitHub của cả 4 người
+- [ ] Tên nhóm, MSSV, username GitHub của cả 5 người
 - [ ] Tỷ lệ tham gia (%), tổng bằng 100, cả nhóm đã thống nhất
 - [ ] Bảng khai báo công cụ AI đủ mọi công cụ đã dùng
 - [ ] Bảng tiến độ cập nhật; link video (nếu làm)

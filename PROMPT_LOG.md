@@ -23,7 +23,7 @@
 ```markdown
 ### [ChN-xx] <tiêu đề ngắn>
 - Người thực hiện / công cụ: <tên> / <công cụ + phiên bản>
-- Template: T1 | T2 | T3 | T4 | T5 | T6 | T7
+- Template: T0 | T0b | T1 | T2 | T3 | T4 | T5 | T6 | T7
 - Mục tiêu: <...>
 - Prompt: "<dán nguyên văn>"
 - Kết quả AI: <tóm tắt / đoạn mã / link commit>

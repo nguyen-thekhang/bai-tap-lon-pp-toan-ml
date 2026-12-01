@@ -4,8 +4,9 @@
 
 ## 1. Năm nguyên tắc
 
-1. **Người viết spec và test, AI viết mã.** AI chỉ được *gợi ý* thêm test case. Đáp án kỳ vọng phải lấy từ nguồn độc
-   lập (tính tay, công thức đóng, thư viện oracle, tính chất toán học).
+1. **AI phân tích trước, viết code sau.** Mỗi bài đi qua T0 (phân tích) → T0b (hướng giải) → T1 (code). Người kiểm tra
+   phân tích với bài giảng và chốt đáp án đối chiếu từ nguồn độc lập (tính tay, công thức đóng, thư viện oracle,
+   tính chất toán học) **trước** khi có code. Không bao giờ bảo AI “giải bài này” ngay từ đầu.
 2. **Mỗi lần một hàm nhỏ.** Không bao giờ “viết cả Chương 3 giúp tôi”.
 3. **Luôn đưa luật cho AI.** Phiên nào cũng phải có [flow/RULES.md](../flow/RULES.md) (mục 2 bên dưới).
 4. **Ghi `PROMPT_LOG.md` ngay**, kể cả khi AI sai. Thiếu log thì **trừ 30% điểm chương**.
@@ -28,15 +29,17 @@ Các template nằm trong [flow/prompt_templates.md](../flow/prompt_templates.md
 
 | Tình huống | Template | Bước flow |
 |---|---|---|
-| Cần AI viết một hàm mới (đã có spec + test đỏ) | **T1** Sinh hàm mới | 3–4 |
+| Có đề bài, cần AI phân tích: dạng toán, kiến thức, công thức (**chưa** code) | **T0** Phân tích bài toán | 2 |
+| Phân tích đã chốt, cần AI nêu các bước giải và cách kiểm tra (**chưa** code) | **T0b** Hướng giải | 3 |
+| Hướng giải và đáp án đối chiếu đã chốt, cần AI viết một hàm | **T1** Sinh hàm mới | 4 |
 | Đọc mã AI viết mà chưa hiểu một đoạn | **T2** Giải thích mã | 5 |
-| Test đỏ sau khi đã có mã | **T3** Gỡ lỗi | 7 |
-| Mã đúng rồi, cần làm sạch, thêm docstring | **T4** Tái cấu trúc | 8 |
-| Muốn biết bộ test còn thiếu gì | **T5** Phản biện bộ test | 2 hoặc 6 |
+| Test đỏ hoặc kết quả lệch đáp án đối chiếu | **T3** Gỡ lỗi | 8 |
+| Mã đúng rồi, cần làm sạch, thêm docstring | **T4** Tái cấu trúc | 9 |
+| Muốn biết bộ test / bảng đáp án đối chiếu còn thiếu gì | **T5** Phản biện bộ test | 3 hoặc 7 |
 | Kiểm tra lời giải tay, hoặc soạn đề tự đặt có đáp án | **T6** | bài tập |
 | Tự học Chương 4 | **T7** Gia sư (AI hỏi lại mình, không giảng hết) | — |
 
-Prompt tốt luôn có: **vai trò**, **bối cảnh** (file nào, chương nào), **spec đã chốt**, **test đã có**, **hàm bị
+Prompt tốt luôn có: **vai trò**, **bối cảnh** (file nào, chương nào), **phân tích và hướng giải đã chốt**, **đáp án đối chiếu**, **hàm bị
 cấm**, **yêu cầu định dạng trả lời** (công thức → mã → giải thích → đề xuất test → hạn chế).
 
 ## 4. Ghi `PROMPT_LOG.md`
@@ -88,7 +91,7 @@ Thấy một trong các dấu hiệu dưới thì **dừng lại kiểm tra**, �
 
 | Dấu hiệu | Cách phát hiện |
 |---|---|
-| Dùng hàm bị cấm, kể cả “chỉ để kiểm tra” | Test `ast` (file 03, bước 2) |
+| Dùng hàm bị cấm, kể cả “chỉ để kiểm tra” | Test `ast` (file 03, bước 7) |
 | Tự đổi spec: đổi tên hàm, thứ tự tham số, trả về `None` thay vì `raise ValueError` | Đọc `git diff`, so với spec |
 | **Sửa test** cho pass | `git diff chapters/` phải trống sau bước sinh mã |
 | Bịa hàm không tồn tại (vd. `np.linalg.gram_schmidt`) | `python -c "import numpy as np; print(np.linalg.gram_schmidt)"` báo `AttributeError` là bịa |

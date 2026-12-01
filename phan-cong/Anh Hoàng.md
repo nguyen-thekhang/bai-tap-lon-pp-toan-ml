@@ -1,12 +1,12 @@
 # Công việc – Anh Hoàng
 
-**Vai trò:** Chương 2 · Phần C2 (báo cáo phản tư) · Báo cáo PDF tổng hợp · phản biện Chương 3, 6
+**Vai trò:** Chương 2 · Phần C2 (báo cáo phản tư) · Báo cáo PDF tổng hợp · phản biện Chương 3
 **GitHub:** `sklshiro12345-create` · **Nhánh gợi ý:** `hoang/<viec>`
 
 | Mình bàn giao | Hạn | Cho ai |
 |---|---|---|
 | `cholesky` | cuối tuần 3 | Thái Tuấn (Ch4: sinh mẫu chuẩn nhiều chiều) |
-| `sylvester_positive_definite`, `orthogonal_diagonalize` | cuối tuần 3 | Quốc Trí (Ch5: kiểm tra lồi), Khang (C1: PCA) |
+| `sylvester_positive_definite`, `orthogonal_diagonalize` | cuối tuần 3 | `baoho545-debug` (Ch5: kiểm tra lồi), Quốc Trí (Ch3), Khang (C1: PCA) |
 
 | Mình cần nhận | Từ ai | Hạn |
 |---|---|---|
@@ -58,9 +58,9 @@ tổng trị riêng = vết, tích trị riêng = định thức · test tĩnh `
 **Câu phản biện cần trả lời trong `analysis.md`:** Gram–Schmidt cổ điển mất trực giao khi nào? Vì sao ma trận đối xứng
 thực luôn chéo hóa trực giao được? AI có nhầm P(B→S) với P(S→B) không?
 
-**Nộp:** `spec.md` · `tests/` · `prompts.md` (≥ 2 prompt, ≥ 1 prompt AI sai) · `analysis.md`
+**Nộp:** `bai/` (hồ sơ từng bài, đủ 9 mục) · `spec.md` · `tests/` · `prompts.md` (≥ 2 prompt, ≥ 1 prompt AI sai) · `analysis.md`
 
-## Tuần 3 và 6 – Phản biện Chương 3 (Quốc Trí) và Chương 6 (Thái Tuấn)
+## Tuần 3 – Phản biện Chương 3 (Quốc Trí)
 - [ ] Chạy `pytest`, đọc spec và test (oracle độc lập? trường hợp biên?)
 - [ ] Nghe giải thích, hỏi ≥ 1 câu trong PR, tự giải thích lại ≥ 1 hàm chính
 - [ ] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ

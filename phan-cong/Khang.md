@@ -10,22 +10,22 @@
 | Mình cần nhận | Từ ai | Hạn |
 |---|---|---|
 | `orthogonal_diagonalize` (PCA cho C1) | Anh Hoàng | tuần 3 |
-| `gradient_descent` (logistic cho C1) | Quốc Trí | tuần 5 |
+| `gradient_descent` (logistic cho C1) | `baoho545-debug` | tuần 5 |
 | `mle_*`, `ci_*` (cuối pipeline) | Thái Tuấn | tuần 6 |
 
 ---
 
 ## Việc trưởng nhóm (liên tục)
-- [ ] Mời **Quốc Trí** vào repo khi có username GitHub
-- [ ] Nhắc Thái Tuấn và Anh Hoàng chấp nhận lời mời (hạn 7 ngày)
+- [x] Mời **Quốc Trí** (`phamquoctri-vsc`) và `baoho545-debug` vào repo (01/12)
+- [ ] Nhắc Quốc Trí, `baoho545-debug` chấp nhận lời mời (hạn 7 ngày); mời lại Thái Tuấn vì lời mời cũ đã quá hạn
 - [ ] Bật bảo vệ nhánh `main`: bắt buộc PR + 1 người duyệt (Settings → Branches)
 - [ ] Họp 15 phút cuối tuần; cập nhật bảng tiến độ trong `README.md`
 - [ ] Theo dõi bảng hàm bàn giao trong [phan-cong/README.md](README.md#2-hàm-bàn-giao-giữa-các-chương-hợp-đồng-giao-diện); báo sớm nếu ai trễ
 - [ ] Tuần 7: chốt tỷ lệ tham gia (%) với cả nhóm, ghi vào `README.md`
 
 ## Tuần 1 – Hoàn thiện Phần A
-- [ ] Chạy **pilot lần 2** bằng công cụ AI của nhóm (gợi ý: `mean`, `variance(ddof)`), điền `flow/pilot.md` §3
-      và thêm mục `[Pilot-02]` vào `PROMPT_LOG.md`. **Phải ghi lại ít nhất 1 vòng gỡ lỗi thật.**
+- [ ] **Pilot lần 2** theo flow đã sửa: `baoho545-debug` chạy trên VD1 vận tải; mình phản biện (GATE 3), rồi viết phần so sánh
+      lần chạy 1 (flow cũ) với lần chạy 2 (flow mới) trong `flow/pilot.md` §3
 - [ ] Xuất `flow/flow.png` từ `flow/flow.mmd` (https://mermaid.live)
 - [ ] Điền khai báo công cụ AI và thành viên trong `README.md`
 - [ ] Gom góp ý của Quốc Trí (risks) và Thái Tuấn (checklist), chốt bản cuối `flow/`
@@ -55,9 +55,9 @@ Mã: `mlmath/ch1.py` · Hồ sơ: `chapters/ch1_linear_algebra/`
 **Kiểm chứng:** A·A⁻¹ ≈ I · det khớp `np.linalg.det` · det(AB) = det A · det B · rank khớp `np.linalg.matrix_rank` ·
 ma trận suy biến và gần suy biến · sai số theo số điều kiện · test tĩnh `ast` cấm hàm bị cấm (như `test_matmul.py`)
 
-**Nộp:** `spec.md` · `tests/` · `prompts.md` (≥ 2 prompt, ≥ 1 prompt AI sai) · `analysis.md` (1 trang + trả lời 3 câu phản biện)
+**Nộp:** `bai/` (hồ sơ từng bài, đủ 9 mục) · `spec.md` · `tests/` · `prompts.md` (≥ 2 prompt, ≥ 1 prompt AI sai) · `analysis.md` (1 trang + trả lời 3 câu phản biện)
 
-## Tuần 4–5 – Phản biện Chương 4 (Thái Tuấn) và Chương 5 (Quốc Trí)
+## Tuần 2–5 – Phản biện Chương 4 (Thái Tuấn) và Chương 5 (`baoho545-debug`)
 Với mỗi PR được gán:
 - [ ] Chạy `pytest`, đọc spec và test: có oracle độc lập không? có trường hợp biên không?
 - [ ] Nghe người làm giải thích, hỏi ít nhất 1 câu, ghi câu hỏi vào PR

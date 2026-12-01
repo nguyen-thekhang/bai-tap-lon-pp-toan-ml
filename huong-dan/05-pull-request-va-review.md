@@ -9,19 +9,19 @@ và các câu hỏi trong PR là bằng chứng nhóm thực sự phản biện 
 
 | Việc | Người viết | Người phản biện | Username để gán reviewer |
 |---|---|---|---|
-| Chương 1 | Khang | Quốc Trí | *(chưa có, cần mời trước tuần 2)* |
+| Chương 1 | Khang | Quốc Trí | `phamquoctri-vsc` |
 | Chương 2 | Anh Hoàng | Thái Tuấn | `tuantt3850-cell` |
 | Chương 3 | Quốc Trí | Anh Hoàng | `sklshiro12345-create` |
 | Chương 4 | Thái Tuấn | Khang | `nguyen-thekhang` |
-| Chương 5 | Quốc Trí | Khang | `nguyen-thekhang` |
-| Chương 6 | Thái Tuấn | Anh Hoàng | `sklshiro12345-create` |
+| Chương 5 | `baoho545-debug` | Khang | `nguyen-thekhang` |
+| Chương 6 | Thái Tuấn | `baoho545-debug` | `baoho545-debug` |
 | Phần C, tài liệu chung | bất kỳ | bất kỳ thành viên nào khác người viết | |
 
 Nguồn: [phan-cong/README.md](../phan-cong/README.md). Hai bảng phải khớp nhau, đổi một bên thì sửa bên kia.
 
 ## 2. Khi nào mở PR
 
-- Khi **một hàm** (hoặc một bài tập, một phần hồ sơ) đã qua bước 1–9 ở [file 03](03-lam-mot-ham-tu-a-den-z.md).
+- Khi **một bài toán** (hồ sơ + hàm + script + test) hoặc một phần hồ sơ chương đã qua bước 1–9 ở [file 03](03-giai-mot-bai-toan-tu-a-den-z.md).
   GATE 3 sẽ hoàn tất trong lúc review.
 - Muốn hỏi ý kiến sớm khi chưa xong: mở **bản nháp** bằng `gh pr create --draft`. Xong thì `gh pr ready`.
 - PR nhỏ được duyệt nhanh. Một PR không nên vượt quá ~400 dòng thay đổi, chưa tính file test.
@@ -58,7 +58,7 @@ gh pr create --base main --reviewer sklshiro12345-create
 ## 4. Người viết PR chuẩn bị gì
 
 - [ ] Điền đủ khung mô tả: việc gì, mục `PROMPT_LOG` liên quan, kết quả `pytest`, tick Definition of Done
-- [ ] Lịch sử commit thể hiện đúng thứ tự spec → test → mã (`git log --oneline main..HEAD`)
+- [ ] Lịch sử commit thể hiện đúng thứ tự phân tích → hướng giải → code → test (`git log --oneline main..HEAD`)
 - [ ] Hẹn người phản biện 10–15 phút (gặp trực tiếp hoặc gọi video) để giải thích mã. Đây là GATE 3
 
 ## 5. Người phản biện làm gì
@@ -69,13 +69,17 @@ gh pr create --base main --reviewer sklshiro12345-create
 gh pr list                       # xem danh sách PR, ví dụ PR số 7
 gh pr checkout 7                 # tải nhánh của PR về và chuyển sang nó
 pytest                           # TOÀN BỘ phải xanh trên máy bạn
-git log --oneline main..HEAD     # commit test có đứng TRƯỚC commit implement không?
+git log --oneline main..HEAD     # hồ sơ phân tích + hướng giải có đứng TRƯỚC commit code không?
 git diff main...HEAD --stat      # PR đổi những file nào
 ```
 
 Không có `gh`: `git fetch origin` rồi `git switch <tên nhánh của PR>`.
 
-### 5b. Đọc theo thứ tự spec → test → mã
+### 5b. Đọc theo thứ tự phân tích → hướng giải → code → test
+
+**Phân tích và hướng giải** (hồ sơ `chapters/chN/bai/<ten_bai>.md`)
+- [ ] Có phần AI phân tích (T0) và nhận xét của nhóm, đối chiếu với slide?
+- [ ] Hướng giải (T0b) hợp lý, không dùng hàm bị cấm, có đáp án đối chiếu chốt trước khi có code?
 
 **Spec**
 - [ ] Đủ công thức, shape, Raises, ≥ 2 trường hợp biên, oracle?
@@ -133,7 +137,7 @@ Phản biện xong thì quay về nhánh của mình: `git switch <nhánh của 
 **Ai merge:** **người viết PR**, khi đủ ba điều kiện: có **Approve**, `pytest` xanh, không còn conflict.
 
 **Cách merge:** chọn **Create a merge commit**. **Không** chọn *Squash and merge* hay *Rebase and merge*: hai kiểu đó
-gộp hoặc viết lại commit, làm mất bằng chứng “test commit trước mã” và làm lệch thống kê commit từng người.
+gộp hoặc viết lại commit, làm mất bằng chứng “phân tích và đáp án đối chiếu có trước code” và làm lệch thống kê commit từng người.
 
 ```bash
 gh pr merge 7 --merge --delete-branch
