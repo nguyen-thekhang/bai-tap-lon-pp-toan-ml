@@ -24,8 +24,10 @@
   thành I; khi đó nửa phải là A⁻¹. Ba phép biến đổi sơ cấp: đổi hai hàng; nhân một hàng với số c ≠ 0; cộng vào một
   hàng bội của hàng khác. Mỗi phép tương đương nhân trái với một ma trận sơ cấp Eₖ, nên Eₘ…E₁·A = I ⇒ Eₘ…E₁ = A⁻¹.
 - **Đại lượng:** A shape (n, n); I shape (n, n); M shape (n, 2n); kết quả shape (n, n).
-- **Điểm đặc biệt của đề mẫu:** sau khi khử cột 1, hàng 2 thành (0, 0, 2): phần tử ở vị trí pivot cột 2 bằng 0,
-  nên **bắt buộc đổi hàng**. Đây là lý do đề yêu cầu “có chọn pivot”.
+- **Điểm đặc biệt của đề mẫu:** nếu khử **không chọn pivot** (luôn lấy phần tử trên đường chéo), sau khi khử cột 1
+  hàng 2 thành (0, 0, 2): phần tử ở vị trí pivot cột 2 bằng 0, phép chia hỏng. Đây là lý do đề yêu cầu “có chọn
+  pivot”. *(Ghi chú khi chạy tay ở bước 5: có chọn pivot từng phần thì thuật toán đổi R0 ↔ R2 ngay ở cột 0, vì
+  |2| lớn nhất, và sang cột 2 pivot là ½ ≠ 0. Lỗi chia cho 0 không xảy ra, nhưng vẫn có đổi hàng.)*
 - **Giả định:** A vuông, phần tử số thực (có thể phức). Đề không nói ngưỡng nào thì coi là “bằng 0”: đây là phần
   **suy đoán**, cần nhóm chốt (đề xuất: ngưỡng tương đối tol·max|aᵢⱼ|).
 
