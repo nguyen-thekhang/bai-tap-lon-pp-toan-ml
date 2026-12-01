@@ -1,7 +1,7 @@
 # Công việc – Anh Hoàng
 
 **Vai trò:** Chương 2 · Phần C2 (báo cáo phản tư) · Báo cáo PDF tổng hợp · phản biện Chương 3
-**GitHub:** `sklshiro12345-create` · **Nhánh gợi ý:** `hoang/<viec>`
+**GitHub:** `anhhoang1212` · **Nhánh gợi ý:** `hoang/<viec>`
 
 | Mình bàn giao | Hạn | Cho ai |
 |---|---|---|

@@ -11,7 +11,7 @@ và các câu hỏi trong PR là bằng chứng nhóm thực sự phản biện 
 |---|---|---|---|
 | Chương 1 | Khang | Quốc Trí | `phamquoctri-vsc` |
 | Chương 2 | Anh Hoàng | Thái Tuấn | `tuantt3850-cell` |
-| Chương 3 | Quốc Trí | Anh Hoàng | `sklshiro12345-create` |
+| Chương 3 | Quốc Trí | Anh Hoàng | `anhhoang1212` |
 | Chương 4 | Thái Tuấn | Khang | `nguyen-thekhang` |
 | Chương 5 | `baoho545-debug` | Khang | `nguyen-thekhang` |
 | Chương 6 | Thái Tuấn | `baoho545-debug` | `baoho545-debug` |
@@ -40,7 +40,7 @@ git push
 **Cách 1: dòng lệnh**
 
 ```bash
-gh pr create --base main --reviewer sklshiro12345-create
+gh pr create --base main --reviewer anhhoang1212
 ```
 
 `gh` hỏi tiêu đề, rồi mở trình soạn thảo cho phần mô tả. Mô tả có sẵn khung từ `.github/pull_request_template.md`.

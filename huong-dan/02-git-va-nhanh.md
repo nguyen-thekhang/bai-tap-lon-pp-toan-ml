@@ -75,7 +75,7 @@ git commit -m "ch3: add spec for numerical_gradient"
 git push -u origin tri/ch3-gradient
 
 # 5. Mở Pull Request, gán người phản biện (chi tiết ở file 05)
-gh pr create --base main --reviewer sklshiro12345-create
+gh pr create --base main --reviewer anhhoang1212
 
 # 6. Sửa theo góp ý: commit tiếp trên CÙNG nhánh rồi git push, PR tự cập nhật
 

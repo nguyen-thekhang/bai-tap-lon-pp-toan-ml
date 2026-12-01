@@ -3,7 +3,7 @@
 | Thành viên | GitHub | Phụ trách chính | Phản biện (GATE 3) cho | File công việc |
 |---|---|---|---|---|
 | **Khang** | `nguyen-thekhang` | Trưởng nhóm · Phần A · Chương 1 · Phần C1 (pipeline) | Chương 4, Chương 5 | [Khang.md](Khang.md) |
-| **Anh Hoàng** | `sklshiro12345-create` | Chương 2 · Phần C2 (phản tư) · Báo cáo PDF tổng hợp | Chương 3 | [Anh Hoàng.md](<Anh Hoàng.md>) |
+| **Anh Hoàng** | `anhhoang1212` | Chương 2 · Phần C2 (phản tư) · Báo cáo PDF tổng hợp | Chương 3 | [Anh Hoàng.md](<Anh Hoàng.md>) |
 | **Quốc Trí** | `phamquoctri-vsc` | Chương 3 · hỗ trợ C1 (logistic) · Video demo | Chương 1 | [Quốc Trí.md](<Quốc Trí.md>) |
 | **Thái Tuấn** | `tuantt3850-cell` | Chương 4 (tự học + lập trình) · Chương 6 | Chương 2 | [Thái Tuấn.md](<Thái Tuấn.md>) |
 | **_(điền tên)_** | `baoho545-debug` | Chương 5 (gồm 2 ví dụ vận tải) · Pilot lần 2 theo flow mới | Chương 6 | [baoho545-debug.md](baoho545-debug.md) |
