@@ -101,3 +101,19 @@ Lập kế hoạch giao hết hàng trong kho với tổng chi phí nhỏ nhất
 - Với cước giả bằng 0, mô hình tự chọn công trình bị thiếu hàng **chỉ dựa vào chi phí**. Nếu muốn ưu tiên một công
   trình (ví dụ B₁ không được thiếu), cần sửa mô hình thế nào? (gợi ý: cước phạt cho ô giả, hoặc ràng buộc cứng)
 - Vì sao bài vận tải có dữ liệu nguyên luôn có nghiệm tối ưu nguyên?
+
+## Chữ ký hàm Chương 5 (đã cài trong mlmath/ch5.py)
+
+- `solve_transportation(cost, supply, demand)`
+- `transportation_potentials(cost, basis_cells)`
+- `basis_from_solution(x)`
+- `is_convex_sampling(f, points)`
+- `is_convex_hessian(hessian, points)` — nhận Hessian callable
+- `gradient_descent(f, grad, x0, method fixed/decay/backtracking, momentum)` — trả x/fun/grad_norm/n_iter/converged/history
+- `newton(f, grad, hess, x0)`
+- `lagrange_equality(Q, c, A, b)`
+- `nearest_point_polyhedron(point, G, h)` — bằng CVXOPT
+- `solve_cutting_stock(stock_length, lengths, demands)`
+- `projected_gradient` và `frank_wolfe`
+
+Ghi chú: số liệu cắt thanh và thuyền tới đảo không có trong spec gốc, hồ sơ dùng số liệu minh hoạ tự chọn cần nhóm xác nhận.
