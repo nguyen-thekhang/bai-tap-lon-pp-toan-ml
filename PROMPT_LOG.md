@@ -64,6 +64,18 @@
 - Kết quả cuối: đúng ngay lần đầu
 - Bài học: test so với `np.matmul` không bắt được việc lén dùng `@`; cần test tĩnh bằng `ast`. Xem `flow/pilot.md` §1.1.
 
+## [Pilot-02] Pilot lần 2 — VD1 vận tải nhà xuất bản
+- Người thực hiện / công cụ: Hồ Bảo / Muse
+- Template: T0 (phân tích) → T0b (hướng giải) → T1 (code)
+- Mục tiêu: kiểm chứng flow mới trên VD1, ghi lại chỗ AI sai/thiếu.
+- Prompt: "Làm pilot VD1 theo flow: phân tích trước chưa code, chốt đáp án đối chiếu, rồi mới code và test."
+- Kết quả AI: phân tích đúng bài mở S > R, điểm thu giả 400; đáp án chốt f* = 64 000; code và 6 test hoàn thành.
+- Kiểm chứng: SAI ở test biên S = R — test chốt một nghiệm duy nhất nhưng bài có hai nghiệm tối ưu cùng giá trị 50.
+- Nguyên nhân: AI giả định nghiệm LP duy nhất.
+- Prompt sửa lỗi: "Test biên chỉ kiểm giá trị tối ưu và ràng buộc."
+- Kết quả cuối: toàn bộ test pass; lỗi và cách sửa ghi ở hồ sơ VD1 mục 8.
+- Bài học: phân biệt giá trị tối ưu duy nhất với nghiệm tối ưu duy nhất khi viết test.
+
 ## Chương 1
 
 ## Chương 2
