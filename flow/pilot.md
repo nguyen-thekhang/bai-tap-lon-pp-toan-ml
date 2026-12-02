@@ -96,22 +96,22 @@ Người giải thích: ______ · Người nghe/hỏi: ______
 ## 3. Lần chạy 2 – nhóm tự chạy theo flow đã sửa (bắt buộc)
 
 **Bài gợi ý:** VD1 – Nhà xuất bản (bài toán vận tải, [chapters/ch5_optimization/spec.md](../chapters/ch5_optimization/spec.md)),
-hoặc một bài Chương 1 · **Công cụ AI:** ______ · **Ngày:** ______ · **Người chạy:** ______ · **Người phản biện:** ______
+hoặc một bài Chương 1 · **Công cụ AI:** Muse · **Ngày:** 02/12/2026 · **Người chạy:** Hồ Bảo · **Người phản biện:** Khang
 
 Hồ sơ bài: `chapters/chN/bai/<ten_bai>.md` theo [bai_toan_template.md](bai_toan_template.md).
 
 | Bước | Đã làm | Bằng chứng (file / commit / mã prompt) | Gate |
 |---|---|---|---|
-| 1. Đề bài | | | |
-| 2. AI phân tích bài toán (T0) | | | GATE 1: AI đúng/sai chỗ nào? |
-| 3. AI hướng giải (T0b) + chốt đáp án đối chiếu | | | GATE 2 |
-| 4. AI viết code (T1) | | | |
-| 5. Hiểu code | | | GATE 3 |
-| 6. Chạy ra kết quả + diễn giải | | | |
-| 7. Test kết quả | | | GATE 4 |
-| 8. Gỡ lỗi | | | |
-| 9. Phản tư | | | GATE 5 |
+| 1. Đề bài | VD1 từ spec | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 1 | |
+| 2. AI phân tích bài toán (T0) | Nhận ra bài vận tải mở S > R và cần điểm thu giả 400 | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 2; [Pilot-02] | GATE 1: người làm xác nhận |
+| 3. AI hướng giải (T0b) + chốt đáp án đối chiếu | Chốt f* = 64 000 trước khi có code | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 3 | GATE 2 |
+| 4. AI viết code (T1) | Cài solve_transportation và script VD1 | mlmath/ch5.py; chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.py | |
+| 5. Hiểu code | Chờ Khang hỏi trong PR | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 5 | GATE 3 |
+| 6. Chạy ra kết quả + diễn giải | f* = 64 000 ở cả mô hình 4 biến và 6 biến | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 6 | |
+| 7. Test kết quả | pytest pass | chapters/ch5_optimization/tests/test_van_tai_nha_xuat_ban.py | GATE 4 |
+| 8. Gỡ lỗi | Sửa test biên nghiệm không duy nhất | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 8; [Pilot-02] | |
+| 9. Phản tư | Chờ đối chiếu checklist | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 9; [Pilot-02] | GATE 5 |
 
 **So sánh với lần chạy 1:**
-- Bước phân tích (T0) phát hiện được điều gì mà lần chạy 1 không có?
-- Nếu bảo AI “giải bài này” ngay từ đầu thì kết quả có khác không, nhóm có kiểm tra được không?
+- Bước phân tích (T0) phát hiện tính mở S > R và nhu cầu điểm thu giả 400 trước khi có code, điều lần chạy 1 không có vì lần chạy 1 bắt đầu từ spec hàm.
+- Nếu bảo AI giải ngay từ đầu, lỗi giả định nghiệm LP duy nhất ở test biên khó bị phát hiện vì không có đáp án đối chiếu chốt trước và không có GATE 1/GATE 2 để kiểm tra.
