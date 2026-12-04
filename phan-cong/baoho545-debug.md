@@ -1,4 +1,4 @@
-# Công việc – _(điền tên)_ (`baoho545-debug`)
+# Công việc – Hồ Bảo (`baoho545-debug`)
 
 > Thành viên thứ 5, vào nhóm ngày 01/12. Khi có tên thật: đổi tên file này thành tên của bạn và sửa các bảng trong
 > [README.md](README.md).

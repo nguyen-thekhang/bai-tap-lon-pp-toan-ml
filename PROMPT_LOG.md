@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|
 | Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
 | Ch1 | 4 | 3 | 0 | 0 | 0 | 1 (bảng đáp án thiếu 1 trường hợp, phát hiện bằng thử phá code) |
-| Ch2 | 2 | 1 | 1 | 0 | 0 | 2 (spec–mã lệch; công cụ) |
+| Ch2 | 4 | 1 | 1 | 1 | 0 | 2 (spec–mã lệch; môi trường kiểm thử) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
 | Ch5 | 1 | 1 | 0 | 0 | 0 | 0 |
@@ -63,6 +63,18 @@
 - Nguyên nhân (nếu sai): —
 - Kết quả cuối: đúng ngay lần đầu
 - Bài học: test so với `np.matmul` không bắt được việc lén dùng `@`; cần test tĩnh bằng `ast`. Xem `flow/pilot.md` §1.1.
+
+## [Pilot-02] Pilot lần 2 — VD1 vận tải nhà xuất bản
+- Người thực hiện / công cụ: Hồ Bảo / Muse
+- Template: T0 (phân tích) → T0b (hướng giải) → T1 (code)
+- Mục tiêu: kiểm chứng flow mới trên VD1, ghi lại chỗ AI sai/thiếu.
+- Prompt: "Làm pilot VD1 theo flow: phân tích trước chưa code, chốt đáp án đối chiếu, rồi mới code và test."
+- Kết quả AI: phân tích đúng bài mở S > R, điểm thu giả 400; đáp án chốt f* = 64 000; code và 6 test hoàn thành.
+- Kiểm chứng: SAI ở test biên S = R — test chốt một nghiệm duy nhất nhưng bài có hai nghiệm tối ưu cùng giá trị 50.
+- Nguyên nhân: AI giả định nghiệm LP duy nhất.
+- Prompt sửa lỗi: "Test biên chỉ kiểm giá trị tối ưu và ràng buộc."
+- Kết quả cuối: toàn bộ test pass; lỗi và cách sửa ghi ở hồ sơ VD1 mục 8.
+- Bài học: phân biệt giá trị tối ưu duy nhất với nghiệm tối ưu duy nhất khi viết test.
 
 ## Chương 1
 
@@ -169,6 +181,17 @@
 - Nguyên nhân (nếu sai): prompt không nêu quy ước nên AI tự chọn hướng "cột của P là tọa độ của B theo S", ngược với spec §0.
 - Kết quả cuối: số học đúng nhưng khác quy ước của spec §0 (nhầm chiều so với dự án), không dùng trực tiếp được
 - Bài học: số học của AI đúng, nhưng P(B→S) có hai quy ước ngược nhau (P = S⁻¹B so với P = B⁻¹), và AI chọn quy ước khác spec §0, nên ma trận không dùng trực tiếp được trong dự án và sẽ làm đảo chiều kết quả mà không báo lỗi. Lần sau mình sẽ ghi rõ quy ước của spec §0 vào prompt, và tự thử một ví dụ nhỏ (như u = (2,3,4)) để kiểm tra P·[u]_S có ra đúng [u]_B trước khi dùng.
+
+### [Ch2-04] Rà soát Chương 2 theo yêu cầu hồ sơ 9 mục
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / ChatGPT GPT-6 – đợt rà soát 01/12/2026
+- Template: T6 (rà soát, đối chiếu và hoàn thiện hồ sơ)
+- Mục tiêu: đối chiếu yêu cầu mới trong `phan-cong/Anh Hoàng.md`, `flow/flow.md`, `flow/checklist.md`; cập nhật hồ sơ riêng từng bài và sửa các điểm mâu thuẫn trong tài liệu Chương 2.
+- Prompt: “Nhóm trưởng mới update thêm các yêu cầu xem lại yêu cầu của nhóm rồi giúp update phần của Anh Hoàng”, kèm ZIP Chương 2 và ZIP tài liệu phân công mới.
+- Kết quả AI: bổ sung 9 hồ sơ trong `chapters/ch2_vector_spaces/bai/`; sửa `analysis.md`, `prompts.md` và `docs/reflection.md`; không chỉnh thuật toán trong `mlmath/ch2.py`.
+- Kiểm chứng: `python -m pytest` → 129 passed; `python notebooks/ch2_demo.py` chạy thành công. `mutation_check.py` không hoàn tất trong lần rà soát này do timeout ở mutant M11; M08 cũng bị báo bỏ qua ở lần chạy. Không dùng kết quả này để khẳng định 32/32 mutant được bắt trong đợt hiện tại.
+- Nguyên nhân (nếu sai): phát hiện tài liệu cũ nhầm lỗi expected value Ch2-02 thành lỗi code; mô tả sai hướng P trong Ch2-03; gọi mutant M28–M30 là lỗi AI thực tế.
+- Kết quả cuối: bản hồ sơ và phản tư đã được chỉnh cho nhất quán; còn cần Anh Hoàng đối chiếu slide, ghi câu trả lời GATE 3 và nhóm bổ sung các lỗi AI từ chương khác.
+- Bài học: không gán lỗi giả trong mutation testing thành lỗi AI đã quan sát; không đánh đồng expected value sai với hàm implementation sai.
 
 ## Chương 3
 
