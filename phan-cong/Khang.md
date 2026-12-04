@@ -74,6 +74,8 @@ Thư mục: `integration/`
 
 ## Tuần 7–8
 - [ ] Viết phần phản tư Ch1 và C1 gửi Anh Hoàng (C2)
+- [ ] Báo cáo: viết Mở đầu, Phần A, C.1; rà lại B.1 (Chương 1) khi các hàm còn lại xong, điền phần đối chiếu slide
+      và câu trả lời phản biện. Gửi Anh Hoàng file `docs/bao-cao/phan/khang.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
 - [ ] Góp ≥ 1 “lỗi đáng nhớ của AI” và 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
 - [ ] Rà `README.md` lần cuối, nộp link Git, ôn vấn đáp (giải thích được mọi hàm Ch1 + ít nhất 1 hàm Ch4, Ch5)
 - [ ] Xoá thư mục `huong-dan/` theo checklist trong `huong-dan/07-truoc-khi-nop.md` (mục 3), mời giảng viên vào repo

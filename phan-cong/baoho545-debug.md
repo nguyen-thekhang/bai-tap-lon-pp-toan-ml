@@ -89,5 +89,7 @@ Vận tải mở khác cân bằng ở điểm nào, AI có xử lý đúng khô
 
 ## Tuần 6–8
 - [ ] Viết phản tư Ch5 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
+- [ ] Báo cáo: viết B.5 (Chương 5, khoảng 3 trang) theo khung của B.1; bài tiêu biểu nên chọn VD1 hoặc VD2 vận tải.
+      Gửi Anh Hoàng file `docs/bao-cao/phan/bao.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
 - [ ] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
 - [ ] Ôn vấn đáp: mọi hàm Ch5, ít nhất 1 hàm Ch6, và `numerical_gradient` của Ch3 (vì mình dùng nó)

@@ -59,7 +59,7 @@ Bỏ qua test chậm: `pytest -m "not slow"`.
 │   └── chN_xxx/              # spec.md, tests/, prompts.md, analysis.md (ch4 có thêm selfstudy.md)
 ├── integration/              # PHẦN C1 – mini-pipeline
 ├── notebooks/                # Thử nghiệm, vẽ hình
-└── docs/                     # Báo cáo PDF tổng hợp, reflection (Phần C2)
+└── docs/                     # bao-cao/ (mẫu Word, báo cáo PDF nộp), reflection (Phần C2)
 ```
 
 **Vì sao mã nguồn để trong `mlmath/` chứ không phải `chapters/chN/src/`?** Các chương dùng lại hàm của nhau

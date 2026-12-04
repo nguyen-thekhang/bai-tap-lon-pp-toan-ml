@@ -104,5 +104,7 @@ Tiên nghiệm liên hợp là gì, vì sao thuận tiện?
 
 ## Tuần 7–8
 - [ ] Viết phản tư Ch4, Ch6 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
+- [ ] Báo cáo: viết B.4 (có mục tóm lược tự học) và B.6, mỗi chương khoảng 3 trang theo khung của B.1, gửi Anh Hoàng
+      file `docs/bao-cao/phan/tuan.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
 - [ ] Gửi Quốc Trí 1–2 kết quả nổi bật của Ch4, Ch6 cho video demo
 - [ ] Ôn vấn đáp: mọi hàm Ch4, Ch6 và ít nhất `cholesky` của Ch2
