@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** tự đặt đề, ứng dụng ML
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07]
+**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07], [Ch1-09]
 
 ## 1. Đề bài (nhóm tự đặt)
 
@@ -27,10 +27,13 @@
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| Hệ phương trình chuẩn XᵀXw = Xᵀy | Có | ∇‖Xw − y‖² = 2Xᵀ(Xw − y) (Chương 3) | ⏳ |
-| κ(XᵀX) = κ(X)² | Có | Trị kỳ dị của XᵀX là bình phương trị kỳ dị của X | ⏳ |
+| Hệ phương trình chuẩn XᵀXw = Xᵀy | Có | ∇‖Xw − y‖² = 2Xᵀ(Xw − y) (Chương 3) | ✔ về ý: slide Chương 5–6, tr. 22–23, mục 5.3.1 (OLS): cực tiểu tổng bình phương sai số bằng cách giải ∂F/∂aₖ = 0. Slide làm cho f(x) = a + bx; XᵀXw = Xᵀy là cách viết ma trận của cùng hệ đó |
+| κ(XᵀX) = κ(X)² | Có | Trị kỳ dị của XᵀX là bình phương trị kỳ dị của X | Slide không có số điều kiện và trị kỳ dị; nguồn: giáo trình giải tích số, cần ghi ở Tài liệu tham khảo |
+
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf` và `Math_for_ML_chapter5,6.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -118,4 +121,4 @@ Không có lỗi ở bước này.
   thấy dự đoán khớp định lượng.
 - Hệ phương trình chuẩn đủ dùng khi dữ liệu điều kiện tốt; khi đặc trưng gần cộng tuyến thì nên dùng QR/SVD (`lstsq`)
   hoặc thêm chính quy hóa (ridge). Đây là cầu nối sang Chương 3 (gradient của ‖Xw − y‖²) và Chương 5.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

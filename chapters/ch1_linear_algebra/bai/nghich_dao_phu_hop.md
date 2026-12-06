@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** cài đặt bắt buộc + đề mẫu bài giảng
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07]
+**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07], [Ch1-09]
 
 ## 1. Đề bài
 
@@ -29,10 +29,13 @@ Cách Gauss–Jordan đã làm ở [nghich_dao_gj.md](nghich_dao_gj.md). Bài n�
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| adj(A) = Cᵀ | Có | Tính tay đề mẫu ở bảng đáp án | ⏳ |
-| A khả nghịch ⇔ det A ≠ 0 ⇔ rank A = n | Có | Định lý trong chương | ⏳ |
+| adj(A) = Cᵀ | Có | Tính tay đề mẫu ở bảng đáp án | ✔ tr. 9, T/c 11: A⁻¹ = (1/det A)·ma trận có phần tử hàng i, cột j là A_ji (phần phụ đại số chuyển vị). Tr. 10 giải đề mẫu: A₁₁ = −3, A₁₂ = 2, …, A⁻¹ = ½·[[−3, −3, 4], [2, 2, −2], [−1, 1, 0]], khớp bảng đáp án |
+| A khả nghịch ⇔ det A ≠ 0 ⇔ rank A = n | Có | Định lý trong chương | ✔ tr. 9, T/c 11; tr. 11, tính chất (4) |
+
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -121,4 +124,4 @@ Không có lỗi ở bước này.
 - Bước phân tích phát hiện “det(A) = 0” không thể kiểm tra trực tiếp với số thực (det của 10⁻³·I₄ là 10⁻¹²). Đáp án 6
   được thêm vào để giữ quyết định này.
 - Cách phụ hợp tốn O(n⁵) nên chỉ dùng để học và để đối chiếu với Gauss–Jordan.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

@@ -6,7 +6,14 @@ import numpy as np
 
 from mlmath.ch1 import classify_system, inverse_gj, matmul
 
-from chapters.ch1_linear_algebra.bai.tim_m_kha_nghich import A_of
+
+def A_of(m: float) -> np.ndarray:
+    """Ma trận hệ số A(m) = [[m, 1, 1], [1, m, 1], [1, 1, m]].
+
+    Trước GATE 1 bài tìm m dùng chung ma trận này; slide Chương 1 (tr. 12, Vd 6) có ma trận khác nên bài tìm m đã đổi,
+    còn bài tự đặt này giữ ma trận cũ.
+    """
+    return np.array([[m, 1, 1], [1, m, 1], [1, 1, m]])
 
 
 def main() -> None:

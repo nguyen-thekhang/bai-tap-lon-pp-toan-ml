@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** tự đặt đề, cơ bản
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07]
+**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07], [Ch1-09]
 
 ## 1. Đề bài (nhóm tự đặt)
 
@@ -14,7 +14,7 @@
 >
 > và giải khi hệ có nghiệm duy nhất. Kiểm tra thêm trên hai hệ không vuông: 4 phương trình 3 ẩn và 2 phương trình 3 ẩn.
 
-Đề nối tiếp bài [tim_m_kha_nghich.md](tim_m_kha_nghich.md): ma trận hệ số chính là A(m) của bài đó.
+Ma trận hệ số là A(m) = [[m, 1, 1], [1, m, 1], [1, 1, m]], ma trận nhóm dùng cho bài [tim_m_kha_nghich.md](tim_m_kha_nghich.md) trước khi GATE 1 thay bằng ma trận của slide.
 
 ## 2. AI phân tích bài toán (template T0) · GATE 1
 
@@ -32,10 +32,13 @@
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| Định lý Kronecker–Capelli | Có | — | ⏳ |
-| m = −2 vô nghiệm | Có | Cộng ba phương trình: 0 = 3 | ⏳ |
+| Định lý Kronecker–Capelli | Có | — | Slide không có định lý này (đã tìm trong cả 3 file slide). Nguồn: giáo trình Đại số tuyến tính, cần ghi ở Tài liệu tham khảo. Các ý dùng kèm có trong slide: hạng (tr. 10–11), khả nghịch ⇔ rank = n (tr. 11) |
+| m = −2 vô nghiệm | Có | Cộng ba phương trình: 0 = 3 | Bài tự đặt, slide không có; kiểm tra bằng tính tay ở cột bên |
+
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -111,4 +114,4 @@ Không có lỗi ở bước này.
 - Nối đề tự đặt với đề mẫu “tìm m” làm hai bài kiểm tra chéo nhau: m làm A suy biến chính là m làm hệ không có nghiệm
   duy nhất.
 - Thứ tự hai điều kiện trong định lý là chỗ dễ sai (M23); có test hệ thừa phương trình không tương thích để bắt lỗi đó.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

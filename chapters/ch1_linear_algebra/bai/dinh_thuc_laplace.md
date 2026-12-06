@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** cài đặt bắt buộc
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07]
+**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07], [Ch1-09]
 
 ## 1. Đề bài
 
@@ -27,10 +27,14 @@ triển Laplace và phần đo thời gian.
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| Khai triển theo hàng, dấu (−1)^{i+j} | Có | Tính tay đề mẫu ở bảng đáp án | ⏳ |
-| O(n!) | Có | Đệ quy T(n) = n·T(n−1) | ⏳ |
+| Khai triển theo hàng, dấu (−1)^{i+j} | Có | Tính tay đề mẫu ở bảng đáp án | ✔ tr. 7, mục 1.2.2: phần phụ đại số A_ij = (−1)^{i+j}·det(M_ij), định nghĩa det A = a₁₁A₁₁ + … + a₁ₙA₁ₙ (công thức 1.2, đúng là khai triển theo hàng đầu như code); tr. 8, T/c 1: khai triển theo hàng/cột bất kỳ |
+| det cấp 1, 2, 3 | — | — | ✔ tr. 7, mục 1.2.1: det(a) = a là điểm dừng đệ quy của code |
+| O(n!) | Có | Đệ quy T(n) = n·T(n−1) | Slide không nói về độ phức tạp. Slide khuyên tính det bằng cách đưa về tam giác (tr. 9), phù hợp với kết luận Laplace chỉ dùng cho n nhỏ |
+
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -125,4 +129,4 @@ script giữa chừng.
 - Laplace chỉ có hai giá trị: (1) bám đúng định nghĩa trong bài giảng; (2) chính xác tuyệt đối với số nguyên. Khi cần
   định thức của ma trận lớn hơn khoảng 8×8 thì luôn dùng khử Gauss.
 - Đo thời gian nên lấy giá trị nhỏ nhất của nhiều lần chạy; điểm n = 9 chỉ đo 1 lần là điểm lệch nhất trên hình.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

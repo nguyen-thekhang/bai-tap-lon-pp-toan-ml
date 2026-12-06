@@ -18,6 +18,17 @@ def test_hand_computed_3x5():
     assert rank(VI_DU_3x5) == 2
 
 
+# ---------- Đáp án 11–12: ví dụ của slide (thêm sau GATE 1) ----------
+def test_slide_vd1_hand():
+    # Slide tr. 10. R1 − 5R0 = R2 − 4R0 = (0, −4, −8, −7) ⇒ còn 2 hàng khác 0
+    assert rank([[1, 2, 3, 3], [5, 6, 7, 8], [4, 4, 4, 5]]) == 2
+
+
+def test_slide_vd2_matches_slide_solution():
+    # Slide tr. 11 giải ra bậc thang có 3 hàng khác 0
+    assert rank([[1, 2, 3, 1, 2], [2, 3, 1, 2, 3], [3, 1, 2, 3, 1], [3, 5, 4, 3, 5]]) == 3
+
+
 def test_identity_and_zero():
     assert rank(np.eye(4)) == 4
     assert rank(np.zeros((3, 4))) == 0

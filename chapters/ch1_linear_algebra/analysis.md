@@ -11,12 +11,19 @@ Trọng tâm: Phép toán, định thức, hạng, Gauss–Jordan
 ## Kết quả kiểm chứng chính
 - 17 hàm trong `mlmath/ch1.py`, 11 hồ sơ bài trong [bai/](bai/), mỗi bài đi đủ 9 bước; đáp án đối chiếu được commit
   **trước** code (commit `b809aa7` trước `49dc4e7`).
-- **207 test** Chương 1 (toàn repo 388 passed): tính tay, `np.linalg`/SymPy làm oracle (chỉ trong test), tính chất
-  (det(AB) = det A·det B, (AB)ᵀ = BᵀAᵀ, rank A = rank Aᵀ, A·A⁻¹ = I), trường hợp biên, test tĩnh cấm hàm bị cấm.
+- **222 test** Chương 1: tính tay, ví dụ và đáp án in trong slide, `np.linalg`/SymPy làm oracle (chỉ trong test),
+  tính chất (det(AB) = det A·det B, (AB)ᵀ = BᵀAᵀ, rank A = rank Aᵀ, A·A⁻¹ = I), trường hợp biên, test tĩnh cấm hàm
+  bị cấm.
+- **GATE 1** ([Ch1-09]): mục 2 của 11 hồ sơ đã đối chiếu với slide `Math_for_ML_chapter1,2.pdf` (tr. 3–12). Hai đề
+  đổi sang số liệu slide (tìm m: Vd 6 tr. 12; phương trình ma trận: Vd 2 tr. 12); thêm 7 ví dụ của slide vào test
+  (nghịch đảo 4×4 và ma trận suy biến của Vd 1 tr. 12, hạng Vd 1–2, bậc thang VD 2 tr. 4, chuyển vị vd 1 tr. 3,
+  3A − 2B VD 3 tr. 5).
 - Thử phá code [mutation_check.py](mutation_check.py): **25 lỗi giả, 0 sống sót**. Lần đầu (10 lỗi giả cho 3 hàm khử
   Gauss) có 1 lỗi giả sống sót, phải bổ sung test ([Ch1-04]).
-- Đề mẫu: det A = 2, adj A = [[−3, −3, 4], [2, 2, −2], [−1, 1, 0]] (hai cách tính nghịch đảo trùng nhau); hạng ma trận
-  3×5 = 2; det A(m) = (m − 1)²(m + 2); (X − A)Aᵀ = B có X = [[−4, 5], [−5, 10]]; D⁵ = diag(32, −1, 243).
+- Đề mẫu: det A = 2, adj A = [[−3, −3, 4], [2, 2, −2], [−1, 1, 0]] (hai cách tính nghịch đảo trùng nhau, khớp slide
+  tr. 10); hạng: ma trận 3×5 = 2, slide Vd 1 = 2, Vd 2 = 3; tìm m (slide Vd 6): det A(m) = −3(m − 1)(m + 2), khả nghịch
+  ⇔ m ∉ {1, −2}; (X − A)Aᵀ = B với A, B của slide: det A = −3, 3X = [[−14, 2, −6, −4], [−25, −5, −33, 13],
+  [−35, 5, −36, 23], [−21, −3, −6, 3]]; D⁵ = diag(32, −1, 243).
 
 ## Câu hỏi phản biện
 *(Bản nháp có số liệu. Khang đọc lại, viết lại bằng lời của mình trước khi vấn đáp.)*
@@ -50,3 +57,7 @@ Trọng tâm: Phép toán, định thức, hạng, Gauss–Jordan
   `add` tự cài từ chối broadcasting.
 - [Ch1-08] Bộ kiểm tra tĩnh do AI viết cho pilot báo nhầm khi các hàm bắt đầu gọi nhau (`matrix_power` gọi `matmul`
   tự cài); sửa kèm test chứng minh bộ kiểm tra vẫn bắt được vi phạm thật.
+- [Ch1-09] GATE 1 (đối chiếu slide): phân tích bài hạng gọi “hạng = số hàng khác 0 của dạng bậc thang” là *định nghĩa*,
+  trong khi slide định nghĩa hạng qua định thức con cấp cao nhất (đó là định lý và cách tìm); code không đổi. Hai đề
+  mẫu dùng số liệu nhóm tự chọn trong khi slide có số liệu cụ thể. Một test SymPy do AI viết so sánh sai cấu trúc
+  biểu thức (`factor` với −3·(m − 1)·(m + 2)).

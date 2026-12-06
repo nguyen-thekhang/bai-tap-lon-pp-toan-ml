@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** cài đặt bắt buộc + đề mẫu bài giảng
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-01], [Ch1-02], [Ch1-03]
+**Mã prompt:** [Ch1-01], [Ch1-02], [Ch1-03], [Ch1-09]
 
 ## 1. Đề bài
 
@@ -29,11 +29,15 @@
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| Đổi hàng đổi dấu, cộng bội hàng giữ nguyên det | Có | det([[0, 1], [1, 0]]) = −1 = −det I ✔ | ⏳ |
-| det tam giác = tích đường chéo | Có | — | ⏳ |
-| Suy biến thì trả 0, không báo lỗi | Có | det([[1, 2], [2, 4]]) = 4 − 4 = 0 ✔ | ⏳ |
+| Đổi hàng đổi dấu, cộng bội hàng giữ nguyên det | Có | det([[0, 1], [1, 0]]) = −1 = −det I ✔ | ✔ tr. 8, T/c 4 (đổi chỗ 2 hàng thì det đổi dấu) và T/c 8 (nhân 1 hàng với số rồi cộng vào hàng khác thì det không đổi) |
+| det tam giác = tích đường chéo | Có | — | ✔ tr. 9, T/c 9. “Sơ đồ tính định thức” tr. 9, bước (3): biến đổi về ma trận tam giác rồi lấy tích đường chéo, đúng cách code làm |
+| Suy biến thì trả 0, không báo lỗi | Có | det([[1, 2], [2, 4]]) = 4 − 4 = 0 ✔ | ✔ tr. 9, sơ đồ bước (2): có dấu hiệu của T/c 2, 6, 8 thì det A = 0, tức 0 là một đáp án hợp lệ |
+| Không chia hàng cho pivot | — | — | ✔ tr. 8, T/c 5: nhân 1 hàng với r thì det nhân r, nên code chỉ dùng đổi hàng và cộng bội hàng |
+
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -121,5 +125,5 @@ Không có lỗi ở code của bài này.
   bài nghịch đảo (suy biến là lỗi). Nếu dùng chung một hàm khử cho cả hai mà không phân tích trước, rất dễ làm sai.
 - **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
   mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện).
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). GATE 1 đã đối chiếu slide ([Ch1-09]).
   Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.

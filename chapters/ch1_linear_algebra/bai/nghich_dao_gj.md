@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** cài đặt bắt buộc + đề mẫu bài giảng
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-01], [Ch1-02], [Ch1-03]
+**Mã prompt:** [Ch1-01], [Ch1-02], [Ch1-03], [Ch1-09]
 
 ## 1. Đề bài
 
@@ -10,6 +10,10 @@
 > không dùng `np.linalg`. Báo “không khả nghịch” khi A suy biến.
 >
 > Đề mẫu bài giảng: A = [[1, 2, −1], [1, 2, 1], [2, 3, 0]]. Khảo sát tính khả nghịch và tìm A⁻¹.
+> (slide Chương 1, tr. 9–10: ví dụ của T/c 11, giải bằng ma trận phụ hợp, det A = 2)
+>
+> Thêm sau GATE 1, Vd 1 mục 1.4 (slide tr. 12): khảo sát tính khả nghịch và tìm ma trận nghịch đảo (nếu có) của
+> A₁ = [[−1, 0, 1, −1], [2, 1, −3, 4], [1, 2, −2, 8], [−2, 0, 2, 1]] và B₁ = [[1, 1, 1, 1], [2, 2, 3, 5], [3, 3, 4, 5], [1, 1, 1, 2]].
 
 ## 2. AI phân tích bài toán (template T0) · GATE 1
 
@@ -33,15 +37,21 @@
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| Phương pháp | Gauss–Jordan trên (A \| I) | — | ⏳ |
-| Điều kiện khả nghịch | det A ≠ 0 ⇔ rank A = n | — | ⏳ |
-| det của đề mẫu | (AI không tính ở bước này) | Khai triển theo hàng 1: 1·(0 − 3) − 2·(0 − 2) + (−1)·(3 − 4) = **2** ≠ 0 ⇒ khả nghịch | ⏳ |
-| Pivot cột 2 của đề mẫu bằng 0 | Phải đổi hàng | Tính tay: R2 − R1 = (0, 0, 2) ✔ | ⏳ |
-| Ngưỡng “bằng 0” | Đề không nói, là suy đoán | — | ⏳ chốt ở bước 3 |
+| Phương pháp | Gauss–Jordan trên (A \| I) | — | ✔ tr. 12, mục 1.4. Slide làm 2 pha: B1 đưa về (A* \| B*) với A* tam giác trên, B2 khử tiếp về (I \| B). Code làm 1 pha (tại mỗi cột khử cả trên lẫn dưới), cùng kết quả |
+| Điều kiện khả nghịch | det A ≠ 0 ⇔ rank A = n | — | ✔ tr. 9, T/c 11; tr. 11, tính chất (4) |
+| Báo không khả nghịch | Cột không còn pivot khác 0 | — | ✔ tr. 12, B1: A* có phần tử đường chéo bằng 0 thì A không khả nghịch. Code kiểm tra cùng điều đó ngay khi khử từng cột |
+| Chọn pivot | Pivot từng phần (lớn nhất) | — | Slide không nói cách chọn pivot; yêu cầu “có chọn pivot” đến từ đề bài tập lớn |
+| det của đề mẫu | (AI không tính ở bước này) | Khai triển theo hàng 1: 1·(0 − 3) − 2·(0 − 2) + (−1)·(3 − 4) = **2** ≠ 0 ⇒ khả nghịch | ✔ tr. 9: det A = 2; tr. 10: A⁻¹ = [[−3/2, −3/2, 2], [1, 1, −1], [−1/2, 1/2, 0]] |
+| Pivot cột 2 của đề mẫu bằng 0 | Phải đổi hàng | Tính tay: R2 − R1 = (0, 0, 2) ✔ | Slide không nói (slide giải đề mẫu bằng phụ hợp) |
+| Ngưỡng “bằng 0” | Đề không nói, là suy đoán | — | Slide không nói; nhóm chốt ngưỡng tương đối ở bước 3 |
+| Ví dụ riêng của mục 1.4 | — | — | ✘ tr. 12, Vd 1 có A₁, B₁ 4×4 mà hồ sơ chưa dùng → thêm vào mục 1 và bảng đáp án |
 
-**Phân tích đã chốt:** như trên. Ngưỡng chốt ở bước 3. *(Chờ Khang xác nhận với slide Chương 1.)*
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
+
+**Phân tích đã chốt:** như trên. Ngưỡng chốt ở bước 3.
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -86,6 +96,15 @@ cho cả 3 bài: `_as_square`, `_working_copy`, `_threshold`, `_pivot_row`.
 
 Cách tính tay đáp án 2: các phần bù đại số C₁₁ = −3, C₁₂ = 2, C₁₃ = −1, C₂₁ = −3, C₂₂ = 2, C₂₃ = 1, C₃₁ = 4,
 C₃₂ = −2, C₃₃ = 0; adj A = Cᵀ = [[−3, −3, 4], [2, 2, −2], [−1, 1, 0]]; A⁻¹ = adj A / det A.
+Slide tr. 10 cho đúng các phần bù này và cùng kết quả.
+
+**Đáp án thêm sau GATE 1 (Vd 1, slide tr. 12), chốt trước khi chạy:**
+
+| # | Nguồn | Input | Kết quả kỳ vọng | Sai số |
+|---|---|---|---|---|
+| 12 | Tính tay | A₁ | hàng 4 − 2·hàng 1 = (0, 0, 0, 3); khai triển theo hàng 4: det A₁ = 3·(−1) = −3 ≠ 0 ⇒ khả nghịch | |
+| 13 | Thư viện oracle (SymPy, số hữu tỉ) | A₁ | A₁⁻¹ = [[−4/3, −2, 1, −4/3], [7/3, −1, 1, −5/3], [−1, −2, 1, −1], [−2/3, 0, 0, 1/3]] | 1e-12 |
+| 14 | Tính chất | B₁ | cột 1 = cột 2 nên det B₁ = 0 (T/c 4) ⇒ `ValueError` | |
 
 ## 4. Code (template T1)
 - Prompt: [Ch1-03]. Hàm `mlmath/ch1.py::inverse_gj` + 4 hàm phụ dùng chung `_as_square`, `_working_copy`,
@@ -131,12 +150,23 @@ Kiem tra A * A^-1 (lam tron 12 chu so):
  [0. 1. 0.]
  [0. 0. 1.]]
 Ma tran suy bien [[1, 2], [2, 4]] -> ValueError
+
+Slide Vd 1: det A1 = -3.0
+3 * A1^-1 (de so voi dap an huu ti) =
+[[-4. -6.  3. -4.]
+ [ 7. -3.  3. -5.]
+ [-3. -6.  3. -3.]
+ [-2. -0. -0.  1.]]
+B1 (cot 1 = cot 2) -> ValueError : A suy biến (không khả nghịch): cột 1 không còn pivot khác 0
 ```
 **Diễn giải:** det A = 2 ≠ 0 nên A khả nghịch. 2·A⁻¹ trùng adj A tính tay ở mục 3 (đáp án 2), và A·A⁻¹ = I. Ma trận
-suy biến bị từ chối bằng `ValueError` như spec. (`-0.` là số 0 âm của dấu phẩy động, bằng 0.)
+suy biến bị từ chối bằng `ValueError` như spec. (`-0.` là số 0 âm của dấu phẩy động, bằng 0.) Vd 1 của slide:
+3·A₁⁻¹ ra đúng các số nguyên của đáp án SymPy (đáp án 13); B₁ có hai cột bằng nhau nên bị từ chối ngay ở cột thứ 2
+(chỉ số 1), đúng với tiêu chí B1 của slide: A* có phần tử đường chéo bằng 0.
 
 ## 7. Test kết quả · GATE 4
-- File: [../tests/test_inverse_gj.py](../tests/test_inverse_gj.py), 18 test. Mỗi test ghi rõ ứng với đáp án số mấy ở mục 3.
+- File: [../tests/test_inverse_gj.py](../tests/test_inverse_gj.py), 20 test (thêm 2 test Vd 1 của slide sau GATE 1).
+  Mỗi test ghi rõ ứng với đáp án số mấy ở mục 3.
 - Kiểm tra tĩnh dùng chung: [../tests/_static.py](../tests/_static.py) (cấm `@`, `np.linalg`, các hàm ở RULES mục 4),
   áp dụng cho cả `inverse_gj` và 4 hàm phụ.
 - `pytest` toàn repo: **74 passed**.
@@ -153,5 +183,5 @@ Không có lỗi ở code của bài này.
 - AI đúng ở cả 3 bước (phân tích, hướng giải, code) với bài này.
 - **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
   mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện).
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). GATE 1 đã đối chiếu slide ([Ch1-09]).
   Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.

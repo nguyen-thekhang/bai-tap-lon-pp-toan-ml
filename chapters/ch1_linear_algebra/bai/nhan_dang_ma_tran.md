@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** cài đặt bắt buộc
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07]
+**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07], [Ch1-09]
 
 ## 1. Đề bài
 
@@ -29,11 +29,15 @@
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| Định nghĩa bậc thang không cần pivot = 1 | Có | Phân biệt bậc thang / bậc thang rút gọn | ⏳ |
-| Tam giác, chéo, đối xứng chỉ cho ma trận vuông | Có | — | ⏳ |
-| Hermitian: đường chéo thực | Có | aᵢᵢ = conj(aᵢᵢ) ⇔ aᵢᵢ thực | ⏳ |
+| Định nghĩa bậc thang không cần pivot = 1 | Có | Phân biệt bậc thang / bậc thang rút gọn | ✔ tr. 4, mục 1.1.2 a: chỉ 2 điều kiện (hàng 0 ở dưới; phần tử khác 0 đầu tiên của hàng trên nằm bên trái của hàng dưới), không đòi pivot = 1 |
+| Tam giác, chéo, đối xứng chỉ cho ma trận vuông | Có | — | ✔ tr. 4, b1–b2: “Ma trận vuông A được gọi là đối xứng / tam giác trên …”; tr. 5, b3: chéo = vừa tam giác trên vừa tam giác dưới (đúng cách code cài `is_diagonal`) |
+| Hermitian: đường chéo thực | Có | aᵢᵢ = conj(aᵢᵢ) ⇔ aᵢᵢ thực | ✔ tr. 4, b1: Hermitian nếu Aᴴ = A; slide không nói riêng về đường chéo, đó là hệ quả (i = j) |
+| Ví dụ của slide | — | — | ✘ tr. 4, VD 2 có 4 ma trận A, B, C, D mà hồ sơ chưa dùng → thêm dòng 16–19 vào bảng đáp án |
+
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -69,6 +73,15 @@ bậc thang / tam giác trên / tam giác dưới / chéo / đối xứng / Herm
 
 Thêm: (13) oracle `np.allclose` với `np.triu`, `np.tril`, `np.diag`, `.T`, `.conj().T` trên ma trận ngẫu nhiên
 có/không có cấu trúc; (14) vector 1 chiều → `ValueError`; (15) không sửa input.
+
+**Thêm sau GATE 1: VD 2 của slide (tr. 4), chỉ xét cột bậc thang, đáp án suy trực tiếp từ 2 điều kiện của slide:**
+
+| # | Ma trận | BT | Lý do |
+|---|---|---|---|
+| 16 | A = [[1, 2, 3, 0], [0, 3, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]] | S | hàng 3 có phần tử khác 0 đầu tiên ở cột 1, không nằm bên phải cột 2 của hàng 2 (sai điều kiện b) |
+| 17 | B = [[1, 0, 0, 0], [0, 3, 0, 0], [0, 0, 0, 0], [0, 1, 0, 0]] | S | hàng 0 (hàng 3) nằm trên hàng khác 0 (hàng 4) (sai điều kiện a) |
+| 18 | C = [[2, 0, 1], [0, −1, 9], [0, 0, 4], [0, 0, 0]] | Đ | cột đầu khác 0 lần lượt 1, 2, 3; hàng 0 ở cuối |
+| 19 | D = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 5]] | Đ | cột đầu khác 0 lần lượt 1, 2, 4 |
 
 ## 4. Code (template T1)
 - Prompt: [Ch1-07]. Hàm trong `mlmath/ch1.py`: `is_row_echelon`, `is_upper_triangular`, `is_lower_triangular`,
@@ -106,13 +119,20 @@ cheo phuc            D     D     D     D     D     S
 0 (3x3)              D     D     D     D     D     D
 hang 0 o giua        S     S     S     S     S     S
 0 (2x3)              D     S     S     S     S     S
+slide VD2 A          S     S     S     S     S     S
+slide VD2 B          S     S     D     S     S     S
+slide VD2 C          D     S     S     S     S     S
+slide VD2 D          D     S     S     S     S     S
 [[1, 1e-15], [0, 1]] tam giac duoi: tol mac dinh -> True | tol=0 -> False
 ```
+Bốn ma trận VD 2 của slide: cột BT khớp đáp án 16–19 (A, B không bậc thang; C, D bậc thang). B của slide còn là tam
+giác dưới (mọi phần tử phía trên đường chéo bằng 0), đúng theo định nghĩa ở tr. 4.
 **Diễn giải:** bảng khớp từng ô với bảng đáp án mục 3. Hai cặp đáng chú ý: ma trận phức [[1, 2j], [2j, 1]] đối xứng
 nhưng không Hermitian; ma trận chéo [[1j, 0], [0, 2]] là chéo, đối xứng nhưng không Hermitian vì đường chéo không thực.
 
 ## 7. Test kết quả · GATE 4
-- File: [../tests/test_nhan_dang.py](../tests/test_nhan_dang.py), 28 test: bảng tính tay (10 ma trận), biên, oracle
+- File: [../tests/test_nhan_dang.py](../tests/test_nhan_dang.py), 32 test (thêm 4 test VD 2 của slide sau GATE 1):
+  bảng tính tay (10 ma trận), biên, oracle
   `np.triu`/`np.tril`/`np.diag`/`.T`/`.conj().T`, dạng bậc thang của SymPy (`echelon_form`), lỗi, không sửa input, test tĩnh.
 - Thử phá code: M15–M18 đều bị bắt. **Điểm yếu:** M18 (bỏ điều kiện “hàng 0 nằm giữa”) chỉ bị đúng 1 test bắt.
 
@@ -124,4 +144,4 @@ Không có lỗi ở bước này.
   phải sửa lại.
 - Bảng đáp án dạng “ma trận × dạng” buộc phải nghĩ tới các ô ít gặp (đối xứng nhưng không Hermitian), là chỗ dễ sai nhất
   khi làm với số phức.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

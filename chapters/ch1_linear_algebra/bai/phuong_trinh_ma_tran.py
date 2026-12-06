@@ -1,13 +1,17 @@
-"""Bài: phương trình ma trận (X − A)·Aᵀ = B và lũy thừa ma trận đường chéo (Chương 1, đề mẫu).
+"""Bài: phương trình ma trận (X − A)·Aᵀ = B và lũy thừa ma trận đường chéo (slide Chương 1, tr. 12, Vd 2 và Vd 4).
 
 Chạy từ thư mục gốc repo:  python -m chapters.ch1_linear_algebra.bai.phuong_trinh_ma_tran
 """
 import numpy as np
 from numpy.typing import ArrayLike
 
-from mlmath.ch1 import add, inverse_gj, matmul, matrix_power, transpose
+from mlmath.ch1 import add, det_triangular, inverse_gj, matmul, matrix_power, transpose
 
 np.set_printoptions(precision=4, suppress=True)
+
+# Slide Chương 1, tr. 12, Vd 1 (Vd 2 dùng lại A, B này)
+A_SLIDE = [[-1, 0, 1, -1], [2, 1, -3, 4], [1, 2, -2, 8], [-2, 0, 2, 1]]
+B_SLIDE = [[1, 1, 1, 1], [2, 2, 3, 5], [3, 3, 4, 5], [1, 1, 1, 2]]
 
 
 def solve_X(A: ArrayLike, B: ArrayLike) -> np.ndarray:
@@ -33,6 +37,11 @@ def residual(X: np.ndarray, A: ArrayLike, B: ArrayLike) -> float:
 
 
 def main() -> None:
+    print("(s) Slide Vd 2: det A =", round(float(det_triangular(A_SLIDE)), 12),
+          "| det B =", round(float(det_triangular(B_SLIDE)), 12), "(B suy bien van giai duoc, chi can A kha nghich)")
+    Xs = solve_X(A_SLIDE, B_SLIDE)
+    print("    X =\n", Xs, "\n    3X =\n", np.round(3 * Xs, 10), "\n    sai so the lai =", residual(Xs, A_SLIDE, B_SLIDE))
+
     A = [[1, 2], [3, 5]]
     B = [[1, 0], [2, 1]]
     X = solve_X(A, B)

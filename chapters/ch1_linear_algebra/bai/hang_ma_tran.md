@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** cài đặt bắt buộc + đề mẫu bài giảng
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-01], [Ch1-02], [Ch1-03]
+**Mã prompt:** [Ch1-01], [Ch1-02], [Ch1-03], [Ch1-09]
 
 ## 1. Đề bài
 
@@ -10,9 +10,15 @@
 > `np.linalg.matrix_rank`.
 >
 > Đề mẫu bài giảng: “hạng của một ma trận 3×5 bằng biến đổi sơ cấp”. File phân công không ghi số liệu cụ thể, nên tạm
-> dùng ma trận dưới đây. **Thay bằng ma trận trong slide nếu có.**
+> dùng ma trận dưới đây:
 >
 > A = [[1, 2, 0, 1, 3], [2, 4, 1, 3, 7], [3, 6, 1, 4, 10]]
+>
+> Thêm sau GATE 1, hai ví dụ của slide Chương 1:
+> - Vd 1 (tr. 10): A = [[1, 2, 3, 3], [5, 6, 7, 8], [4, 4, 4, 5]] (3×4).
+> - Vd 2 (tr. 11): A = [[1, 2, 3, 1, 2], [2, 3, 1, 2, 3], [3, 1, 2, 3, 1], [3, 5, 4, 3, 5]] (4×5), slide giải ra hạng 3.
+>
+> Slide không có ma trận 3×5 nào; ma trận 3×5 ở trên giữ lại vì nó kiểm tra trường hợp cột bị bỏ qua.
 
 ## 2. AI phân tích bài toán (template T0) · GATE 1
 
@@ -30,11 +36,16 @@
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| Định nghĩa hạng qua dạng bậc thang | Có | — | ⏳ |
-| Biến đổi sơ cấp không đổi hạng | Có | — | ⏳ |
-| Hạng của ma trận ví dụ | (AI không tính ở bước này) | R1 − 2R0 = (0, 0, 1, 1, 1); R2 − 3R0 = (0, 0, 1, 1, 1); R2 − R1 = 0 ⇒ **rank = 2** | ⏳ (và thay đề nếu slide có số liệu) |
+| Định nghĩa hạng qua dạng bậc thang | Có | — | ✘ **chưa chính xác.** Slide tr. 10, mục 1.3.1 *định nghĩa* hạng là cấp cao nhất của ma trận vuông con có định thức khác 0. “Hạng = số hàng khác 0 của dạng bậc thang” là *định lý* (tr. 10, Đ.lí (2)) và là *cách tìm* (tr. 11, mục b). Code làm theo cách tìm nên vẫn đúng; chỉ sửa cách gọi |
+| Biến đổi sơ cấp không đổi hạng | Có | — | ✔ tr. 10, Đ.lí (1): đổi chỗ 2 hàng, nhân hàng với α ≠ 0, cộng bội hàng; cả phép chuyển vị |
+| Dạng bậc thang | Hàng 0 ở dưới; pivot lệch phải | — | ✔ tr. 4, mục 1.1.2 a (2 điều kiện a, b) |
+| rank ≤ min(m, n) | Có | — | ✔ tr. 10, mục 1.3.2 |
+| Hạng của ma trận ví dụ | (AI không tính ở bước này) | R1 − 2R0 = (0, 0, 1, 1, 1); R2 − 3R0 = (0, 0, 1, 1, 1); R2 − R1 = 0 ⇒ **rank = 2** | Slide không có ma trận này; thêm Vd 1, Vd 2 của slide vào mục 1 |
+
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -64,6 +75,8 @@ làm tròn tích lũy qua các bước khử dễ làm một hàng “đáng l�
 | 8 | Biên: sai shape | vector 1 chiều | `ValueError` |
 | 9 | Không sửa input | ma trận ví dụ | A giữ nguyên |
 | 10 | Biên: cột bị bỏ qua, pivot ở hàng giữa r và c *(bổ sung ở bước 8)* | [[1, 1, 0], [0, 0, 1], [0, 0, 0]] | 2 |
+| 11 | Tính tay *(thêm sau GATE 1)* | slide Vd 1 (3×4) | R1 − 5R0 = (0, −4, −8, −7); R2 − 4R0 = (0, −4, −8, −7); R2 − R1 = 0 ⇒ **2** |
+| 12 | Lời giải trong slide *(thêm sau GATE 1)* | slide Vd 2 (4×5) | R1 − 2R0, R2 − R0 − R1, R3 − R0 − R1 rồi R2 − 4R1 ⇒ bậc thang có 3 hàng khác 0 ⇒ **3** |
 
 ## 4. Code (template T1)
 - Prompt: [Ch1-03]. Hàm `mlmath/ch1.py::rank`, dùng chung hàm phụ với hai bài kia.
@@ -96,15 +109,19 @@ A (3x5) =
  [ 3  6  1  4 10]]
 rank A = 2
 rank A^T = 2 (phai bang rank A)
+Slide Vd 1 (3x4): rank = 2 (tinh tay: 2)
+Slide Vd 2 (4x5): rank = 3 (slide: 3)
 Gan suy bien [[1, 1], [1, 1 + 1e-14]]:
   tol mac dinh (1e-10) -> rank = 1
   tol = 1e-16          -> rank = 2
 ```
-**Diễn giải:** hạng 2 khớp tính tay; hàng 3 = hàng 1 + hàng 2 nên chỉ có 2 hàng độc lập. Ví dụ gần suy biến cho thấy
-hạng **phụ thuộc ngưỡng**: về mặt số học, hai hàng “gần như” trùng nhau, nên chọn `tol` là một quyết định có chủ đích.
+**Diễn giải:** hạng 2 khớp tính tay; hàng 3 = hàng 1 + hàng 2 nên chỉ có 2 hàng độc lập. Hai ví dụ của slide ra đúng
+2 và 3 (Vd 2 khớp lời giải in trong slide). Ví dụ gần suy biến cho thấy hạng **phụ thuộc ngưỡng**: về mặt số học,
+hai hàng “gần như” trùng nhau, nên chọn `tol` là một quyết định có chủ đích.
 
 ## 7. Test kết quả · GATE 4
-- File: [../tests/test_rank.py](../tests/test_rank.py), 16 test, ứng với đáp án 1–10 ở mục 3.
+- File: [../tests/test_rank.py](../tests/test_rank.py), 18 test, ứng với đáp án 1–12 ở mục 3 (đáp án 11–12 thêm sau
+  GATE 1).
 - `pytest` toàn repo: **74 passed**.
 - Thử phá code ([../mutation_check.py](../mutation_check.py), 10 lỗi giả cho cả 3 hàm): **0/10 sống sót** sau khi
 bổ sung 1 test ở bước 8 (lần chạy đầu: 1/10 sống sót, xem hồ sơ hạng ma trận).
@@ -126,5 +143,5 @@ bổ sung 1 test ở bước 8 (lần chạy đầu: 1/10 sống sót, xem hồ 
 - Thử phá code tìm ra lỗ hổng này. Test pass toàn bộ chưa đủ để kết luận bộ test mạnh.
 - **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
   mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện).
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). GATE 1 đã đối chiếu slide ([Ch1-09]).
   Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.
