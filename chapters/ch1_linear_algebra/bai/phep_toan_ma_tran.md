@@ -2,7 +2,7 @@
 
 **Chương:** 1 · **Loại:** cài đặt bắt buộc
 **Người làm:** Khang · **Người phản biện:** Quốc Trí · **Công cụ AI:** Claude Code (Claude Opus 5.5) ·
-**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07]
+**Mã prompt:** [Ch1-05], [Ch1-06], [Ch1-07], [Ch1-09]
 
 ## 1. Đề bài
 
@@ -29,11 +29,16 @@ Phép nhân (`matmul`) đã làm ở pilot. Bài này làm 4 phép còn lại.
 
 **Nhóm đối chiếu với bài giảng:**
 
-| Ý | AI nói | Kiểm tra độc lập | Khang đối chiếu slide |
+| Ý | AI nói | Kiểm tra độc lập | Đối chiếu slide |
 |---|---|---|---|
-| (AB)ᵀ = BᵀAᵀ | Có | Tính tay 2×2 ở bảng đáp án | ⏳ |
-| A⁰ = I | Quy ước | Chuẩn trong giáo trình đại số tuyến tính | ⏳ |
-| Cộng chỉ khi cùng cỡ | Có | Định nghĩa | ⏳ |
+| Aᵀ, Aᴴ: shape n×m, bⱼᵢ = aᵢⱼ (liên hợp với Aᴴ) | Có | — | ✔ tr. 3, mục 1.1.1; tr. 4, Chú ý (2): A thực thì Aᴴ = Aᵀ |
+| (AB)ᵀ = BᵀAᵀ | Có | Tính tay 2×2 ở bảng đáp án | ✔ tr. 6, T/c 3 (cùng (Aᵀ)ᵀ = A, (A + B)ᵀ = Aᵀ + Bᵀ) |
+| A⁰ = I | Quy ước | Chuẩn trong giáo trình đại số tuyến tính | Slide chỉ định nghĩa Aᵏ là tích k nhân tử A (tr. 6, Chú ý c), không nói k = 0. A⁰ = I là quy ước nhóm chọn |
+| Cộng chỉ khi cùng cỡ | Có | Định nghĩa | ✔ tr. 5, mục 1.1.3 a: “phép cộng và phép trừ các ma trận cùng cấp” |
+| Ví dụ của slide | — | — | ✘ tr. 3 vd 1 (chuyển vị, chuyển vị liên hợp) và tr. 5 VD 3 (3A − 2B) chưa dùng → thêm dòng 13–15 |
+
+*Cột “Đối chiếu slide” do Claude Code soát theo yêu cầu của Khang ngày 06/12/2026 ([Ch1-09]), nguồn
+`Math_for_ML_chapter1,2.pdf`; Khang mở đúng trang ghi trong cột để xác nhận.*
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -64,6 +69,9 @@ Không dùng `.T`, `np.transpose`, `@`, `np.linalg.matrix_power`. Spec: [spec.md
 | 10 | Lỗi | add((2, 3), (3, 2)); add((2, 3), (1, 3)) | `ValueError` (không broadcasting) |
 | 11 | Lỗi | matrix_power ma trận 2×3; k = −1; k = 2.5; transpose vector 1 chiều | `ValueError` |
 | 12 | Không sửa input | mọi hàm | A, B giữ nguyên |
+| 13 | Slide tr. 3, vd 1 *(thêm sau GATE 1)* | transpose([[−1, 0], [3, −6], [4, 9]]) | [[−1, 3, 4], [0, −6, 9]] (đáp án in trong slide) |
+| 14 | Slide tr. 3, vd 1 *(thêm sau GATE 1)* | conj_transpose([[−1+2i, 0], [3, 6−3i], [4+i, 9−4i]]) | [[−1−2i, 3, 4−i], [0, 6+3i, 9+4i]] (đáp án in trong slide) |
+| 15 | Tính tay, slide tr. 5, VD 3 *(thêm sau GATE 1)* | 3·[[1, 0, −2], [2, 3, −1]] − 2·[[3, −4, 2], [−5, 1, 5]] bằng `add` | [[3, 0, −6], [6, 9, −3]] + [[−6, 8, −4], [10, −2, −10]] = [[−3, 8, −10], [16, 7, −13]] |
 
 ## 4. Code (template T1)
 - Prompt: [Ch1-07]. Hàm trong `mlmath/ch1.py`: `transpose`, `conj_transpose`, `add`, `matrix_power`.
@@ -127,4 +135,4 @@ ma trận (2, 3) cho một phép cộng không xác định về mặt toán h�
   đơn lẻ) phải sửa. Đây là lỗi của **công cụ kiểm tra**, phát hiện nhờ test đỏ, không phải nhờ đọc code.
 - Sau khi nới bộ kiểm tra, phải chứng minh nó **vẫn bắt được** vi phạm; nếu không, việc sửa test cho xanh có thể vô tình
   làm test mất tác dụng.
-- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.
+- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
