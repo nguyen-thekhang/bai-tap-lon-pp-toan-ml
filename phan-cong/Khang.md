@@ -57,8 +57,10 @@ Mã: `mlmath/ch1.py` · Hồ sơ: `chapters/ch1_linear_algebra/`
 - [x] GATE 1: đối chiếu mục 2 của 11 hồ sơ với slide (AI soát, ghi trang slide trong từng hồ sơ; [Ch1-09]).
       Mình mở đúng các trang slide đã ghi để xác nhận.
 
-**Còn lại cho Chương 1 (chỉ mình làm được):** GATE 3 – tự giải thích code, trả lời câu tự kiểm tra ở mục 5 mỗi hồ
-sơ, giải thích cho Quốc Trí; viết lại 3 câu phản biện trong `analysis.md` bằng lời của mình.
+- [x] Mục 5 của 11 hồ sơ có giải thích bằng lời và trả lời câu tự kiểm tra; 3 câu phản biện trong `analysis.md`
+      viết hoàn chỉnh ([Ch1-10]).
+
+**Còn lại cho Chương 1:** Quốc Trí phản biện trong PR #9 (GATE 3).
 
 **Kiểm chứng:** A·A⁻¹ ≈ I · det khớp `np.linalg.det` · det(AB) = det A · det B · rank khớp `np.linalg.matrix_rank` ·
 ma trận suy biến và gần suy biến · sai số theo số điều kiện · test tĩnh `ast` cấm hàm bị cấm (như `test_matmul.py`)

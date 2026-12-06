@@ -95,11 +95,19 @@ kiểm tra trong bài tự đặt về hệ phương trình.
 | 4. Đủ nghiệm | `sum(bội) == poly_degree(c)` |
 | 5. Kiểm tra lại | `rank(A_of(m))`, `inverse_gj(A_of(m))` tại m = 1, −2, 0 |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Theo T/c 11 (slide tr. 9), A(m) khả nghịch khi và chỉ khi det A(m) ≠ 0, nên bài quy về tìm nghiệm của đa thức det A(m). Phần tự cài không có tính toán ký hiệu nên code dùng nội suy: mỗi phần tử của A(m) có bậc không quá 1 theo m, nên det A(m) là đa thức bậc không quá 3; tính det tại m = 0, 1, 2, 3 bằng det_laplace (chính xác với số nguyên) rồi giải hệ Vandermonde 4×4 để ra 4 hệ số. Kết quả là −3m² − 3m + 6 = −3(m − 1)(m + 2), trùng lời giải tay. Nghiệm nguyên được tìm bằng cách thử các ước của hệ số tự do, sau đó kiểm tra tổng bội bằng bậc để chắc không bỏ sót nghiệm phân số. Kết luận A(m) khả nghịch khi m ≠ 1 và m ≠ −2.
+
+Câu tự kiểm tra và trả lời:
 - Vì sao cần đúng 4 giá trị m để nội suy? Nếu ma trận 4×4 chứa m ở mọi phần tử đường chéo thì cần bao nhiêu?
+  Trả lời: Mỗi số hạng của định thức là tích 3 phần tử, mỗi phần tử bậc không quá 1 theo m, nên định thức có bậc không quá 3, tức 4 hệ số và cần 4 điểm. Ma trận 4×4 có m ở cả 4 phần tử đường chéo thì định thức bậc không quá 4, cần 5 điểm.
 - Vì sao so sánh `poly_eval(c, r) == 0` ở đây không vi phạm quy tắc “không so số thực bằng ==”?
+  Trả lời: Hệ số c đã được làm tròn và kiểm tra là số nguyên, r cũng là số nguyên, nên poly_eval tính hoàn toàn bằng số nguyên của Python, không có sai số làm tròn.
 - Với m = 1 + 10⁻⁹, ma trận có khả nghịch không? Vì sao `inverse_gj` vẫn chạy được?
+  Trả lời: Có, vì det ≈ −9·10⁻⁹ ≠ 0. inverse_gj vẫn chạy vì các pivot là 2, 2 và khoảng 2,25·10⁻⁹, đều lớn hơn ngưỡng 3·10⁻¹². Tuy vậy A⁻¹ có phần tử cỡ 10⁹ và A·A⁻¹ lệch I khoảng 2·10⁻⁷, tức mất khoảng 9 chữ số chính xác.
 - Vì sao định thức của ma trận slide chỉ bậc 2 dù m xuất hiện ở 3 phần tử?
+  Trả lời: m nằm ở các vị trí (1, 1), (2, 2) và (3, 1). Mỗi số hạng của định thức lấy đúng một phần tử ở mỗi hàng và mỗi cột, mà (1, 1) và (3, 1) cùng cột 1 nên không bao giờ xuất hiện chung; một số hạng có nhiều nhất 2 thừa số chứa m.
 
 ## 6. Kết quả
 ```text
@@ -143,4 +151,4 @@ học A(1 + 10⁻⁹) khả nghịch, det ≈ −9·10⁻⁹, sai số tương �
 - Định lý nghiệm hữu tỉ chỉ tìm được nghiệm nguyên khi chỉ thử ước của hệ số tự do. Với ma trận slide hệ số bậc cao
   nhất là −3, nghiệm có thể là phân số (p/3). Vì vậy thêm bước kiểm tra tổng bội bằng bậc để chương trình không kết
   luận thiếu nghiệm.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR).

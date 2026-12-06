@@ -85,10 +85,17 @@ adj A = Cᵀ = [[−3, −3, 4], [2, 2, −2], [−1, 1, 0]].
 | 4. Phần phụ đại số | `adj[j, i] = sign * det_triangular(_minor(W, i, j), tol)` |
 | 5. Kết quả | `return adj / d` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Hàm dùng công thức A⁻¹ = adj(A)/det A của T/c 11 (slide tr. 9). Phần tử hàng i, cột j của ma trận phụ hợp là phần phụ đại số A_ji = (−1)^(i+j)·det M_ji, tức là ma trận các phần phụ đại số rồi chuyển vị. Code ghi thẳng vào vị trí chuyển vị bằng dòng adj[j, i] = …, các định thức con tính bằng det_triangular. Trước khi tính, hàm kiểm tra rank A < n để báo không khả nghịch, dùng cùng ngưỡng với inverse_gj. Với đề mẫu, các phần phụ đại số A₁₁ = −3, A₁₂ = 2, …, A₃₃ = 0 trùng slide tr. 10, và kết quả trùng tuyệt đối với inverse_gj.
+
+Câu tự kiểm tra và trả lời:
 - Vì sao kiểm tra khả nghịch bằng `rank` mà không so `abs(det) < tol`? Cho ví dụ ma trận khả nghịch có det rất nhỏ.
+  Trả lời: Định thức co giãn theo lũy thừa n của thang đo: 0,1·I₂₀ có det = 10⁻²⁰ nhưng nghịch đảo rất dễ (bằng 10·I₂₀). So |det| với một ngưỡng cố định sẽ báo nhầm là suy biến, còn rank dùng ngưỡng tương đối cho từng pivot nên không bị đánh lừa.
 - Nếu viết `adj[i, j] = ...` thì test nào đỏ? Vì sao ma trận đối xứng không phát hiện được lỗi đó?
+  Trả lời: Viết adj[i, j] thì ra ma trận phần phụ đại số chưa chuyển vị. Khi thử phá code, lỗi này (M21) bị 10 test bắt, trong đó có test đề mẫu và test 2×2 [[4, 7], [2, 6]]. Ma trận đối xứng có ma trận phần phụ đại số cũng đối xứng, chuyển vị hay không như nhau, nên test chỉ dùng ma trận đối xứng sẽ không phát hiện được.
 - Vì sao dùng `det_triangular` cho định thức con chứ không dùng `det_laplace`?
+  Trả lời: Có n² định thức con cấp n − 1. Dùng Laplace thì mỗi cái tốn O((n − 1)!), dùng khử Gauss thì mỗi cái chỉ O(n³), tổng cộng O(n⁵).
 
 ## 6. Kết quả
 ```text
@@ -124,4 +131,4 @@ Không có lỗi ở bước này.
 - Bước phân tích phát hiện “det(A) = 0” không thể kiểm tra trực tiếp với số thực (det của 10⁻³·I₄ là 10⁻¹²). Đáp án 6
   được thêm vào để giữ quyết định này.
 - Cách phụ hợp tốn O(n⁵) nên chỉ dùng để học và để đối chiếu với Gauss–Jordan.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

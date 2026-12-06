@@ -126,12 +126,21 @@ Slide tr. 10 cho đúng các phần bù này và cùng kết quả.
 | 4e. Khử trên và dưới | `for i in range(n): if i != k: M[i] = M[i] - M[i, k] * M[k]` |
 | 5. Lấy nửa phải | `return M[:, n:]` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Hàm tìm A⁻¹ bằng cách đặt A và I cạnh nhau thành (A | I) rồi dùng phép biến đổi sơ cấp hàng biến nửa trái thành I. Mỗi phép biến đổi hàng tương đương với nhân bên trái một ma trận sơ cấp, nên khi nửa trái thành I thì tích các ma trận đó chính là A⁻¹, và nửa phải (ban đầu là I) cũng biến thành A⁻¹. Ở mỗi cột k, code tìm hàng có phần tử lớn nhất về trị tuyệt đối từ hàng k trở xuống, đổi hàng đó lên, chia cho pivot để pivot bằng 1, rồi khử cột k ở tất cả các hàng còn lại. Nếu phần tử lớn nhất vẫn không vượt ngưỡng tol·max|aᵢⱼ| thì cột đó không còn pivot và hàm báo A suy biến. Slide (tr. 12) làm hai pha, đưa về tam giác trên rồi mới khử ngược lên; code gộp lại thành một pha nhưng kết quả như nhau. Với đề mẫu, ở cột đầu thuật toán đổi hàng 1 với hàng 3 vì 2 là số lớn nhất, và ra A⁻¹ = [[−3/2, −3/2, 2], [1, 1, −1], [−1/2, 1/2, 0]], trùng slide tr. 10.
+
+Câu tự kiểm tra và trả lời:
 - Bỏ dòng đổi hàng thì đề mẫu ra gì? (gợi ý: ở cột 2, M[1, 1] = 0 sau khi chia)
+  Trả lời: Cột đầu vẫn chia cho M[0, 0] = 1 nên chưa sao. Sau khi khử, hàng 2 thành (0, 0, 2 | …), tức M[1, 1] = 0, và bước chia hàng 2 cho pivot là chia cho 0, kết quả toàn inf và nan. Khi thử phá code, lỗi giả này (M1) bị 4 test bắt.
 - Vì sao `<= thr` mà không `== 0`? Vì sao ngưỡng nhân với max|a_ij|?
+  Trả lời: Do làm tròn, một số đáng lẽ bằng 0 thường ra cỡ 10⁻¹⁶ chứ không đúng bằng 0, nên so == 0 gần như không bao giờ phát hiện được suy biến. Ngưỡng nhân với max|aᵢⱼ| để kết luận không phụ thuộc đơn vị: 10⁻¹⁴·I vẫn khả nghịch, và có test riêng cho trường hợp này.
 - Vì sao `_working_copy` phải `copy=True` và đổi sang float?
+  Trả lời: Quy tắc của nhóm là không sửa mảng đầu vào nên phải làm trên bản sao. Đổi sang số thực vì nếu giữ kiểu int thì kết quả phép chia gán ngược vào mảng sẽ bị cắt thành số nguyên.
 - Vì sao bước 4e chạy cho mọi `i != k` chứ không chỉ `i > k`? Nếu chỉ `i > k` thì được ma trận gì?
+  Trả lời: Khử cả phía trên lẫn phía dưới thì nửa trái thành I ngay khi hết vòng lặp. Nếu chỉ khử i > k thì mới được ma trận tam giác trên, tức mới xong pha B1 của slide, còn phải khử ngược lên. Lỗi giả chỉ khử phía dưới (M2) bị 23 test bắt.
 - Độ phức tạp O(n³) đến từ ba vòng nào?
+  Trả lời: Vòng k chạy n lần, trong đó vòng i chạy n lần, mỗi lần trừ một hàng dài 2n phần tử, tổng cộng khoảng 2n³ phép nhân.
 
 ## 6. Kết quả
 ```text
@@ -183,5 +192,5 @@ Không có lỗi ở code của bài này.
 - AI đúng ở cả 3 bước (phân tích, hướng giải, code) với bài này.
 - **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
   mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). GATE 1 đã đối chiếu slide ([Ch1-09]).
   Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.

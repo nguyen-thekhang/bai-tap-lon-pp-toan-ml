@@ -80,10 +80,17 @@ Ma trận hệ số là A(m) = [[m, 1, 1], [1, m, 1], [1, 1, m]], ma trận nhó
 | 1. Định lý | `if r < r_ab: return "vo_nghiem"`; `return "duy_nhat" if r == n else "vo_so_nghiem"` |
 | 2. Giải khi duy nhất | `x = matmul(inverse_gj(A), b.reshape(3, 1))` (trong script) |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Bài dùng định lý Kronecker–Capelli: hệ Ax = b có nghiệm khi và chỉ khi rank A = rank (A | b); có nghiệm duy nhất khi hai hạng này cùng bằng số ẩn n, vô số nghiệm khi cùng nhỏ hơn n. Hàm classify_system tính hai hạng bằng rank rồi so sánh, chỉ phân loại chứ không giải. Với A(m) = [[m, 1, 1], [1, m, 1], [1, 1, m]] và b = (1, 1, 1): m = −2 vô nghiệm (cộng ba phương trình được 0 = 3), m = 1 vô số nghiệm (ba phương trình trùng nhau), các giá trị khác có nghiệm duy nhất x = y = z = 1/(m + 2). Định lý này không có trong slide; các khái niệm hạng và khả nghịch dùng kèm thì có ở slide tr. 10–11.
+
+Câu tự kiểm tra và trả lời:
 - Vì sao phải xét `r < r_ab` **trước** `r == n`? Cho ví dụ hệ mà đổi thứ tự sẽ cho kết quả sai.
+  Trả lời: Hệ nhiều phương trình hơn số ẩn có thể có rank A = n nhưng rank (A | b) = n + 1, ví dụ x = 1, y = 2, z = 3, x + y + z = 7. Nếu xét r == n trước thì sẽ kết luận sai là có nghiệm duy nhất. Lỗi giả đổi thứ tự này (M23) bị 4 test bắt.
 - Hệ 4 phương trình 3 ẩn có thể có nghiệm duy nhất không? Điều kiện là gì?
+  Trả lời: Có, khi rank A = rank (A | b) = 3. Ví dụ cùng ma trận đó với vế phải (1, 2, 3, 6) thì hệ có nghiệm duy nhất.
 - Với m = 1, hệ có bao nhiêu ẩn tự do?
+  Trả lời: Ba phương trình trùng nhau nên rank A = rank (A | b) = 1, số ẩn tự do là 3 − 1 = 2.
 
 ## 6. Kết quả
 ```text
@@ -114,4 +121,4 @@ Không có lỗi ở bước này.
 - Nối đề tự đặt với đề mẫu “tìm m” làm hai bài kiểm tra chéo nhau: m làm A suy biến chính là m làm hệ không có nghiệm
   duy nhất.
 - Thứ tự hai điều kiện trong định lý là chỗ dễ sai (M23); có test hệ thừa phương trình không tương thích để bắt lỗi đó.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
