@@ -115,3 +115,17 @@ Hồ sơ bài: `chapters/chN/bai/<ten_bai>.md` theo [bai_toan_template.md](bai_t
 **So sánh với lần chạy 1:**
 - Bước phân tích (T0) phát hiện tính mở S > R và nhu cầu điểm thu giả 400 trước khi có code, điều lần chạy 1 không có vì lần chạy 1 bắt đầu từ spec hàm.
 - Nếu bảo AI giải ngay từ đầu, lỗi giả định nghiệm LP duy nhất ở test biên khó bị phát hiện vì không có đáp án đối chiếu chốt trước và không có GATE 1/GATE 2 để kiểm tra.
+
+**Bảng so sánh (Khang, người phản biện):**
+
+| Tiêu chí | Lần 1 – `matmul` (flow ban đầu) | Lần 2 – VD1 vận tải (flow đã sửa) |
+|---|---|---|
+| Điểm bắt đầu | Spec của hàm do người viết | Đề bài; AI phân tích trước (T0), chưa viết code |
+| Đáp án đối chiếu | Viết cùng lúc với test, trước code | Chốt ở bước hướng giải (T0b), trước code |
+| Phát hiện quan trọng nhất | Lén dùng `@` cho kết quả đúng, chỉ test tĩnh bắt được ⇒ thêm quy tắc [Pilot-01] | Bài vận tải mở (S > R), cần điểm thu giả 400, phát hiện ở bước phân tích |
+| Lỗi tìm thấy ở bước nào | Bước 7 (thử phá code) | Bước 2 (phân tích) và bước 8 (test biên giả định nghiệm LP duy nhất) |
+| Cổng chưa đóng | GATE 3 (Anh Hoàng) | GATE 3 (Khang hỏi trong PR), GATE 5 |
+| Kết luận | Flow chạy được nhưng nghiêng về kiểm thử, thiếu bước hiểu bài toán | Lỗi hiểu đề lộ ra trước khi có code, đúng mục đích của 2 bước mới |
+
+Từ lần 2, mọi bài Chương 1 và Phần C1 đều đi theo flow đã sửa. Hai lỗi AI ở bước phân tích ([Ch1-07]: sai shape;
+[C1-02]: ngưỡng thống kê không tính) bị phát hiện ở bước 4 và bước 6 nhờ có đáp án đối chiếu chốt sẵn.
