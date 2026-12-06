@@ -27,7 +27,7 @@ người nhận tạm dùng hàm NumPy *trong test* để làm tiếp, sau đó 
 | Hàm | Người làm | Hạn (cuối tuần) | Người dùng lại | Dùng vào việc |
 |---|---|---|---|---|
 | `mlmath.ch1.matmul` | Khang | ✅ đã xong (pilot) | mọi người | phép nhân ma trận |
-| `mlmath.ch1.transpose` | Khang | Tuần 2 | mọi người | Aᵀ trong OLS, Gram, chuyển vị gradient |
+| `mlmath.ch1.transpose` | Khang | Tuần 2 · đã cài, chờ review (`khang/ch1-gauss`) | mọi người | Aᵀ trong OLS, Gram, chuyển vị gradient |
 | `mlmath.ch1.inverse_gj` | Khang | Tuần 2 · đã cài, chờ review (`khang/ch1-gauss`) | Anh Hoàng (Ch2), Thái Tuấn (Ch6) | đổi cơ sở `P⁻¹AP`; OLS `(XᵀX)⁻¹Xᵀy` |
 | `mlmath.ch1.det_triangular`, `rank` | Khang | Tuần 2 · đã cài, chờ review (`khang/ch1-gauss`) | Anh Hoàng (Ch2) | độc lập tuyến tính, Sylvester |
 | `mlmath.ch2.cholesky` | Anh Hoàng | Tuần 3 | Thái Tuấn (Ch4) | sinh mẫu chuẩn nhiều chiều |

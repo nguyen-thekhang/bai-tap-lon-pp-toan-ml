@@ -66,19 +66,65 @@ Không dùng `.T`, `np.transpose`, `@`, `np.linalg.matrix_power`. Spec: [spec.md
 | 12 | Không sửa input | mọi hàm | A, B giữ nguyên |
 
 ## 4. Code (template T1)
-_(điền sau khi có code)_
+- Prompt: [Ch1-07]. Hàm trong `mlmath/ch1.py`: `transpose`, `conj_transpose`, `add`, `matrix_power`.
+- Script giải bài: [phep_toan_ma_tran.py](phep_toan_ma_tran.py).
+- So với hướng giải: đúng 4 bước. Thêm một chi tiết lúc viết code: chỉ bình phương P **khi còn bit** (`if e > 0`).
+  Nếu bình phương cả ở bước cuối thì kết quả vẫn đúng, nhưng có một phép nhân thừa và với số nguyên có thể tràn
+  int64 (ví dụ [[2]]⁶² thì P thừa bằng 2⁶⁴).
 
 ## 5. Hiểu code · GATE 3
-_(điền sau khi có code)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Chuyển vị | `B = np.empty((n, m), dtype=A.dtype)`; hai vòng `B[j, i] = A[i, j]` |
+| 2. Chuyển vị liên hợp | `return np.conj(transpose(A))` |
+| 3. Cộng, chặn broadcasting | `if A.shape != B.shape: raise ValueError(...)`; hai vòng `C[i, j] = A[i, j] + B[i, j]` |
+| 4. Lũy thừa | kiểm tra `k` nguyên ≥ 0; `R = I`, `P = A`; vòng `while e > 0`: bit lẻ thì `R = matmul(R, P)`; `e //= 2`; còn bit thì `P = matmul(P, P)` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Với k = 10 (nhị phân 1010), R được nhân với những lũy thừa nào của A? (A² rồi A⁸.)
+- Bỏ `if e > 0` thì kết quả có đổi không? Vì sao `test_power_large_int_exact_without_overflow` vẫn đỏ?
+- Vì sao `add` phải tự kiểm tra shape trong khi `A + B` của NumPy vẫn chạy với (2, 3) + (1, 3)?
 
 ## 6. Kết quả
-_(điền sau khi chạy)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.phep_toan_ma_tran
+A^T =
+ [[1 4]
+ [2 5]
+ [3 6]]
+Z^H =
+ [[1.-2.j 0.-4.j]
+ [3.-0.j 5.+1.j]]
+[[1, 2], [3, 4]] + [[10, 20], [30, 40]] =
+ [[11 22]
+ [33 44]]
+[[1, 1], [1, 0]]^10 =
+ [[89 55]
+ [55 34]] (F11, F10, F9 = 89, 55, 34)
+[[2]]^40 = 1099511627776 (2^40 = 1099511627776)
+(BC)^T == C^T B^T: True
+NumPy tu broadcasting (2,3) + (1,3): (2, 3)
+add bao loi: Không cộng được: A có shape (2, 3), B có shape (1, 3) (phải cùng cỡ)
+```
+**Diễn giải:** mọi giá trị khớp bảng đáp án. Dòng cuối cho thấy vì sao phải tự kiểm tra shape: NumPy âm thầm trả về
+ma trận (2, 3) cho một phép cộng không xác định về mặt toán học.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau khi có test)_
+- File: [../tests/test_phep_toan.py](../tests/test_phep_toan.py), 29 test, ứng với đáp án 1–12, cộng test tĩnh (cấm cả
+  `.T`, `np.transpose`) và một test kiểm tra chính bộ kiểm tra tĩnh.
+- Thử phá code: M11 (quên liên hợp), M12 (bỏ kiểm tra shape), M13 (xét sai bit), M14 (bình phương thừa), M25 (lén dùng
+  `np.matmul`) đều bị bắt. M14 chỉ bị đúng 1 test bắt (test tràn số), M25 chỉ bị test tĩnh bắt.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+
+| Lỗi | Phát hiện ở bước | Nguyên nhân gốc | Quay về bước | Sửa |
+|---|---|---|---|---|
+| Test tĩnh báo `matrix_power: gọi matmul` dù đó là `matmul` **tự cài** của nhóm | 7 (chạy test) | Hàm kiểm tra tĩnh `_static.py` cấm theo **tên**, không phân biệt `np.matmul` với `matmul` của `mlmath.ch1` | Bộ test (code đúng) | Chỉ cho phép gọi tên trần của hàm định nghĩa trong `mlmath.ch1`; gọi qua thuộc tính (`np.matmul`, `A.dot`, `np.linalg.inv`) vẫn bị cấm. Thêm `test_static_checker_still_catches_violations` để chắc bộ kiểm tra vẫn bắt được vi phạm |
 
 ## 9. Phản tư · GATE 5
-_(điền cuối cùng)_
+- Từ Chương 1 trở đi các hàm dùng lại nhau (`matrix_power` gọi `matmul`), nên bộ kiểm tra tĩnh viết cho pilot (một hàm
+  đơn lẻ) phải sửa. Đây là lỗi của **công cụ kiểm tra**, phát hiện nhờ test đỏ, không phải nhờ đọc code.
+- Sau khi nới bộ kiểm tra, phải chứng minh nó **vẫn bắt được** vi phạm; nếu không, việc sửa test cho xanh có thể vô tình
+  làm test mất tác dụng.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.

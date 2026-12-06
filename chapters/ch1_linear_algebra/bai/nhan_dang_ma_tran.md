@@ -71,19 +71,57 @@ Thêm: (13) oracle `np.allclose` với `np.triu`, `np.tril`, `np.diag`, `.T`, `.
 có/không có cấu trúc; (14) vector 1 chiều → `ValueError`; (15) không sửa input.
 
 ## 4. Code (template T1)
-_(điền sau khi có code)_
+- Prompt: [Ch1-07]. Hàm trong `mlmath/ch1.py`: `is_row_echelon`, `is_upper_triangular`, `is_lower_triangular`,
+  `is_diagonal`, `is_symmetric`, `is_hermitian`, hàm phụ `_is_square`, `_leading_index`.
+- Script: [nhan_dang_ma_tran.py](nhan_dang_ma_tran.py) in bảng 11 ma trận × 6 dạng.
+- So với hướng giải: đúng 5 bước; `is_diagonal` dùng lại hai hàm tam giác.
 
 ## 5. Hiểu code · GATE 3
-_(điền sau khi có code)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Ngưỡng | `thr = _threshold(A, tol)` (dùng chung với các hàm khử Gauss) |
+| 2. Tam giác | `if not _is_square(A): return False`; vòng `for j in range(i)` (dưới đường chéo) hoặc `range(i + 1, n)` (trên) |
+| 3. Chéo | `return is_upper_triangular(A, tol) and is_lower_triangular(A, tol)` |
+| 4. Đối xứng / Hermitian | `abs(A[i, j] - A[j, i]) > thr` / `abs(A[i, j] - np.conj(A[j, i])) > thr`, Hermitian duyệt cả j = i |
+| 5. Bậc thang | `_leading_index` tìm pivot; `if seen_zero_row or lead <= prev: return False` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Vì sao `is_hermitian` duyệt `range(i, n)` (gồm đường chéo) còn `is_symmetric` chỉ cần `range(i + 1, n)`?
+- Ma trận [[1, 2], [0, 0], [0, 3]] sai điều kiện nào của dạng bậc thang? Dòng code nào bắt điều đó?
+- Ma trận 0 shape (2, 3) có phải bậc thang không? Có phải tam giác trên không? Vì sao?
 
 ## 6. Kết quả
-_(điền sau khi chạy)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.nhan_dang_ma_tran
+Ma tran             BT   TGT   TGD  Cheo    DX  Herm
+I3                   D     D     D     D     D     D
+tam giac tren        D     D     S     S     S     S
+tam giac duoi        S     S     D     S     S     S
+bac thang 3x5        D     S     S     S     S     S
+[[0,1],[1,0]]        S     S     S     S     D     D
+Hermitian            S     S     S     S     S     D
+doi xung phuc        S     S     S     S     D     S
+cheo phuc            D     D     D     D     D     S
+0 (3x3)              D     D     D     D     D     D
+hang 0 o giua        S     S     S     S     S     S
+0 (2x3)              D     S     S     S     S     S
+[[1, 1e-15], [0, 1]] tam giac duoi: tol mac dinh -> True | tol=0 -> False
+```
+**Diễn giải:** bảng khớp từng ô với bảng đáp án mục 3. Hai cặp đáng chú ý: ma trận phức [[1, 2j], [2j, 1]] đối xứng
+nhưng không Hermitian; ma trận chéo [[1j, 0], [0, 2]] là chéo, đối xứng nhưng không Hermitian vì đường chéo không thực.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau khi có test)_
+- File: [../tests/test_nhan_dang.py](../tests/test_nhan_dang.py), 28 test: bảng tính tay (10 ma trận), biên, oracle
+  `np.triu`/`np.tril`/`np.diag`/`.T`/`.conj().T`, dạng bậc thang của SymPy (`echelon_form`), lỗi, không sửa input, test tĩnh.
+- Thử phá code: M15–M18 đều bị bắt. **Điểm yếu:** M18 (bỏ điều kiện “hàng 0 nằm giữa”) chỉ bị đúng 1 test bắt.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+Không có lỗi ở bước này.
 
-## 9. Phản tư · GATE 5
-_(điền cuối cùng)_
+## 9. Phản tư
+- Bước phân tích chốt sớm hai quyết định (ma trận không vuông trả `False`; ngưỡng tương đối), nên code và test không
+  phải sửa lại.
+- Bảng đáp án dạng “ma trận × dạng” buộc phải nghĩ tới các ô ít gặp (đối xứng nhưng không Hermitian), là chỗ dễ sai nhất
+  khi làm với số phức.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.

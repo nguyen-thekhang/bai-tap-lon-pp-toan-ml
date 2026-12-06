@@ -63,19 +63,66 @@ triển Laplace và phần đo thời gian.
 | 12 | Thời gian | n = 1…9 | thời gian Laplace tăng khoảng n lần mỗi khi n tăng 1; khử Gauss tăng chậm, dạng đa thức |
 
 ## 4. Code (template T1)
-_(điền sau khi có code)_
+- Prompt: [Ch1-07]. Hàm trong `mlmath/ch1.py`: `det_laplace`, phần đệ quy `_det_laplace_rec`, hàm phụ `_minor` (dùng
+  chung với `inverse_adjugate`).
+- Script: [dinh_thuc_laplace.py](dinh_thuc_laplace.py), lưu hình [do_thoi_gian_dinh_thuc.png](do_thoi_gian_dinh_thuc.png).
+- So với hướng giải: đúng 4 bước. Tách phần đệ quy ra hàm riêng để không kiểm tra lại input ở mỗi lời gọi.
 
 ## 5. Hiểu code · GATE 3
-_(điền sau khi có code)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Kiểm tra vuông | `A = _as_square(A, "A")` |
+| 2. Điểm dừng | `if n == 1: return A[0, 0]` |
+| 3. Khai triển hàng 0 | `sign = 1 if j % 2 == 0 else -1`; `s = s + sign * A[0, j] * _det_laplace_rec(_minor(A, 0, j))` |
+| 4. Đo thời gian | `best_time` lấy thời gian nhỏ nhất của vài lần chạy; `semilogy` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Vì sao kết quả với ma trận số nguyên vẫn là số nguyên, còn `det_triangular` luôn ra số thực?
+- Với n = 4, hàm `_det_laplace_rec` được gọi bao nhiêu lần? (1 + 4 + 4·3 + 4·3·2 = 41.)
+- Vì sao với n ≤ 3 Laplace lại nhanh hơn khử Gauss trên hình?
 
 ## 6. Kết quả
-_(điền sau khi chạy)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.dinh_thuc_laplace
+De mau: det_laplace = 2 | det_triangular = 2.0
+[[1,2,3],[4,5,6],[7,8,10]]: det_laplace = -3 (kieu int, chinh xac)
+   n   Laplace (s)  tam giac (s)    ti le
+   1      7.00e-07      3.12e-05      0.0
+   2      1.36e-05      4.18e-05      0.3
+   3      4.94e-05      5.67e-05      0.9
+   4      2.15e-04      1.07e-04      2.0
+   5      1.13e-03      1.48e-04      7.7
+   6      7.28e-03      1.77e-04     41.0
+   7      5.03e-02      2.40e-04    209.1
+   8      4.65e-01      2.72e-04   1708.1
+   9      9.10e+00      3.65e-04  24950.3
+  10             -      3.89e-04
+  20             -      9.29e-04
+  50             -      6.44e-03
+ 100             -      2.60e-02
+ 200             -      8.27e-02
+Uoc luong Laplace n = 20: 1.9e+06 nam
+```
+![Thời gian tính định thức](do_thoi_gian_dinh_thuc.png)
+
+**Diễn giải:**
+- Từ n = 4 đến n = 8, thời gian Laplace tăng khoảng 5–9 lần mỗi khi n tăng 1, bám sát đường tỷ lệ với n!. Điểm n = 9
+  tăng khoảng 20 lần, cao hơn đường n! (chỉ đo 1 lần nên có nhiễu của máy). Khử Gauss n = 200 vẫn chỉ mất 0,08 giây.
+- Với n ≤ 3, Laplace nhanh hơn vì khử Gauss tốn chi phí cố định (sao chép, tìm pivot) lớn hơn vài phép nhân.
+- Ngoại suy theo n!: Laplace với n = 20 cần khoảng 1,9 triệu năm. Đây là câu trả lời có số liệu cho câu phản biện
+  “vì sao Laplace không dùng được khi n lớn”.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau khi có test)_
+- File: [../tests/test_det_laplace.py](../tests/test_det_laplace.py), 20 test ứng với đáp án 1–11 và test tĩnh.
+- Thử phá code: M19 (quên dấu (−1)ʲ) và M20 (bỏ nhầm hàng khi lấy ma trận con) đều bị 16 test bắt.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+Không có lỗi ở bước này. Ước lượng ở bước phân tích (n = 9 mất vài giây) khớp thực tế (9,1 giây), nên không phải dừng
+script giữa chừng.
 
-## 9. Phản tư · GATE 5
-_(điền cuối cùng)_
+## 9. Phản tư
+- Laplace chỉ có hai giá trị: (1) bám đúng định nghĩa trong bài giảng; (2) chính xác tuyệt đối với số nguyên. Khi cần
+  định thức của ma trận lớn hơn khoảng 8×8 thì luôn dùng khử Gauss.
+- Đo thời gian nên lấy giá trị nhỏ nhất của nhiều lần chạy; điểm n = 9 chỉ đo 1 lần là điểm lệch nhất trên hình.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.

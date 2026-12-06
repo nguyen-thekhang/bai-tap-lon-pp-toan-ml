@@ -57,19 +57,65 @@
 | 7 | Biên (số học) | gần cộng tuyến, δ giảm | sai số tương đối so với `lstsq` tăng xấp xỉ tỷ lệ với κ(XᵀX); δ đủ nhỏ thì `inverse_gj` báo suy biến |
 
 ## 4. Code (template T1)
-_(điền sau khi có code)_
+- Prompt: [Ch1-07]. Không thêm hàm vào `mlmath`. Script [tu_dat_hoi_quy_tuyen_tinh.py](tu_dat_hoi_quy_tuyen_tinh.py)
+  có `fit_normal_equation`, `make_data`, `collinearity_study`; lưu hình [hoi_quy_dieu_kien.png](hoi_quy_dieu_kien.png).
+- So với hướng giải: đúng 4 bước. `np.linalg.lstsq` và `np.linalg.cond` chỉ dùng để đối chiếu và phân tích, không nằm
+  trong phần tính w.
 
 ## 5. Hiểu code · GATE 3
-_(điền sau khi có code)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Dữ liệu | `make_data`: `rng = np.random.default_rng(seed)`; `X = [1, x1, x2]` |
+| 2. Hệ phương trình chuẩn | `G = matmul(Xt, X)`; `h = matmul(Xt, y)`; `w = matmul(inverse_gj(G), h)` |
+| 3. Đối chiếu | `np.linalg.lstsq(X, y)`; `X.T @ (y − Xw) ≈ 0` |
+| 4. Gần cộng tuyến | `X3 = [X, x1 + δ·ε]`; `inverse_gj` báo suy biến thì ghi `None` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Vì sao w tính được lệch w thật (3, 2, −1,5) tới 0,22 mà vẫn coi là đúng? Thế nào mới là sai?
+- Vì sao κ(XᵀX) = κ(X)²? Điều này nói gì về việc giải bằng hệ phương trình chuẩn?
+- Vì sao với δ ≤ 10⁻⁶ `inverse_gj` báo suy biến, còn `lstsq` vẫn trả về nghiệm?
 
 ## 6. Kết quả
-_(điền sau khi chạy)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.tu_dat_hoi_quy_tuyen_tinh
+w (he chuan + Gauss-Jordan tu cai) = [3.217459, 1.975116, -1.536198]
+w (np.linalg.lstsq, doi chieu)     = [3.217459, 1.975116, -1.536198]
+max |w - w_lstsq| = 6.31e-14
+w that = [3.0, 2.0, -1.5] | max |w - w_that| = 0.217
+max |X^T (y - Xw)| = 6.30e-13 (phan du truc giao voi cac cot)
+Khong nhieu: [3.0, 2.0, -1.5]
+
+   delta   cond(XtX)  sai so tuong doi
+   1e-01    1.71e+04          4.01e-13
+   1e-02    1.71e+06          3.73e-11
+   1e-03    1.71e+08          6.96e-09
+   1e-04    1.71e+10          2.45e-06
+   1e-05    1.71e+12          2.69e-04
+   1e-06    1.74e+14          suy bien
+   1e-07    1.83e+16          suy bien
+   1e-08    1.17e+16          suy bien
+```
+![Sai số theo số điều kiện](hoi_quy_dieu_kien.png)
+
+**Diễn giải:**
+- Với dữ liệu điều kiện tốt, nghiệm tự cài trùng `lstsq` tới 6·10⁻¹⁴; không nhiễu thì ra đúng (3, 2, −1,5). Độ lệch
+  0,22 so với w thật là do nhiễu của 50 mẫu, không phải do thuật toán.
+- Khi thêm đặc trưng gần cộng tuyến, sai số tương đối tăng **tỷ lệ với κ(XᵀX)**, mỗi lần δ giảm 10 lần thì κ tăng
+  100 lần và sai số tăng khoảng 100 lần, nằm quanh đường κ·10⁻¹⁶. Đây là bằng chứng cho “sai số theo số điều kiện”.
+- Từ δ = 10⁻⁶ (κ ≈ 10¹⁴), pivot rơi xuống dưới ngưỡng tương đối 10⁻¹² nên `inverse_gj` báo suy biến: hàm từ chối trả
+  kết quả không tin được, thay vì trả về số sai.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau khi có test)_
+- File: [../tests/test_bai_ch1.py](../tests/test_bai_ch1.py), 4 test cho bài này: không nhiễu ra đúng w thật; khớp
+  `lstsq` và phần dư trực giao; 3 điểm thẳng hàng; n < p báo lỗi.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+Không có lỗi ở bước này.
 
-## 9. Phản tư · GATE 5
-_(điền cuối cùng)_
+## 9. Phản tư
+- Bước phân tích dự đoán đúng hiện tượng (κ(XᵀX) = κ(X)²) trước khi chạy, nên thí nghiệm chỉ còn là kiểm chứng. Hình cho
+  thấy dự đoán khớp định lượng.
+- Hệ phương trình chuẩn đủ dùng khi dữ liệu điều kiện tốt; khi đặc trưng gần cộng tuyến thì nên dùng QR/SVD (`lstsq`)
+  hoặc thêm chính quy hóa (ridge). Đây là cầu nối sang Chương 3 (gradient của ‖Xw − y‖²) và Chương 5.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.

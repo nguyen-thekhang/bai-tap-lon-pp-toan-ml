@@ -9,7 +9,7 @@
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
 | Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
-| Ch1 | 4 | 3 | 0 | 0 | 0 | 1 (bảng đáp án thiếu 1 trường hợp, phát hiện bằng thử phá code) |
+| Ch1 | 8 | 5 | 1 (shape B trong [Ch1-05]) | 0 | 0 | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 4 | 1 | 1 | 1 | 0 | 2 (spec–mã lệch; môi trường kiểm thử) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
@@ -176,6 +176,45 @@
 - Nguyên nhân (nếu sai): —
 - Kết quả cuối: GATE 2 đủ điều kiện về nội dung; người chốt là Khang
 - Bài học: soát đáp án tính tay bằng oracle trước khi viết code rẻ hơn nhiều so với phát hiện ra test sai sau này
+
+### [Ch1-07] T1 – Viết 13 hàm và 8 script; phát hiện lỗi shape trong phân tích (AI sai)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T1
+- Mục tiêu: viết code theo đúng hướng giải đã chốt ở [Ch1-06], không dùng hàm bị cấm
+- Prompt: (cùng phiên với [Ch1-05]) chạy T1 với spec, hướng giải và bảng đáp án ở mục 3 của 8 hồ sơ
+- Kết quả AI: 13 hàm trong `mlmath/ch1.py` (phần code mỗi hàm 3–16 dòng, còn lại là docstring), hàm phụ `_minor`,
+  `_is_square`, `_leading_index`, `_det_laplace_rec`; 8 script trong `bai/`; 2 hình (thời gian định thức, sai số theo
+  số điều kiện)
+- Kiểm chứng: doctest 17/17; chạy 8 script, mọi kết quả khớp bảng đáp án (det đề mẫu = 2, adj khớp tính tay,
+  det A(m) = m³ − 3m + 2, X của (X − A)Aᵀ = B thế lại sai số 0, hồi quy khớp `lstsq` tới 6·10⁻¹⁴) → ĐÚNG
+- **Lỗi phát hiện ở bước này (AI sai ở bước phân tích [Ch1-05]):** bài phương trình ma trận, phần phân tích ghi
+  “B và X cùng shape m×n (B không cần vuông)”, bảng đáp án [Ch1-06] có dòng “A 4×4, B 3×4”. Khi ghép
+  `add(A, matmul(B, At_inv))`, `add` tự cài (không broadcasting) đòi hai ma trận cùng shape, lộ ra X − A buộc X cùng cỡ A
+  nên B phải n×n
+- Nguyên nhân: T0 suy shape từ vế phải B·(Aᵀ)⁻¹ mà bỏ qua phép trừ X − A ở vế trái (rủi ro R2)
+- Prompt sửa lỗi: quay về bước 2, 3 của hồ sơ `phuong_trinh_ma_tran.md`: giữ dòng sai có gạch ngang và ghi chú, sửa
+  bảng đáp án (B 4×4; thêm dòng B 3×2 phải báo lỗi); `solve_X` kiểm tra `B.shape == A.shape`
+- Kết quả cuối: commit `ch1: implement 13 remaining functions and 8 problem scripts`
+- Bài học: khi phân tích shape phải kiểm tra **mọi** phép toán trong phương trình, kể cả vế trái. Hàm tự cài chặn
+  broadcasting (`add`) giúp lộ lỗi shape mà `A + B` của NumPy có thể che
+
+### [Ch1-08] Test và thử phá code cho 13 hàm; bộ kiểm tra tĩnh báo nhầm (AI chưa tốt)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T5 (phản biện bộ test, làm bằng thử phá code)
+- Mục tiêu: test theo từng dòng của 8 bảng đáp án; mở rộng `mutation_check.py`
+- Prompt: (cùng phiên) viết test cho từng hàm và 3 bài ghép; tạo lỗi giả cho từng bước quan trọng; chạy lại test
+- Kết quả AI: 6 file test mới, 133 test (Chương 1 tổng 207). Lần chạy đầu: 205/206 pass, 1 test tĩnh đỏ
+  `matrix_power: gọi matmul`
+- Kiểm chứng: `matmul` ở đây là hàm **tự cài** của nhóm, không phải `np.matmul` → test tĩnh SAI (code đúng)
+- Nguyên nhân: `tests/_static.py` (viết cho pilot, một hàm đơn lẻ) cấm theo **tên** hàm, không phân biệt `np.matmul`
+  với `matmul` của `mlmath.ch1`. Từ khi các hàm dùng lại nhau thì báo nhầm
+- Prompt sửa lỗi: chỉ cho phép gọi tên trần của hàm định nghĩa trong `mlmath.ch1`; gọi qua thuộc tính (`np.matmul`,
+  `A.dot`, `np.linalg.inv`) vẫn cấm; thêm `test_static_checker_still_catches_violations` chứng minh bộ kiểm tra vẫn bắt
+  được 4 kiểu vi phạm
+- Kết quả cuối: 207 test Chương 1 pass, toàn repo 388 passed. Thử phá code 25 lỗi giả (10 cũ + 15 mới): **0/25 sống
+  sót ngay lần đầu**. Điểm yếu: M8, M14, M18 mỗi lỗi chỉ bị đúng 1 test bắt; M25 (lén dùng `np.matmul`) chỉ bị test tĩnh bắt
+- Bài học: (1) sửa một test cho xanh phải kèm bằng chứng test đó vẫn còn tác dụng; (2) bộ kiểm tra viết cho một hàm
+  đơn lẻ cần xem lại khi các hàm bắt đầu gọi nhau
 
 ## Chương 2
 

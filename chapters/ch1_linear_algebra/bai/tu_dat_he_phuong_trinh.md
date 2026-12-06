@@ -63,19 +63,52 @@
 | 10 | Lỗi | b có số phần tử khác số hàng của A; A 1 chiều | `ValueError` |
 
 ## 4. Code (template T1)
-_(điền sau khi có code)_
+- Prompt: [Ch1-07]. Hàm `mlmath/ch1.py::classify_system` (dùng `rank`). Script
+  [tu_dat_he_phuong_trinh.py](tu_dat_he_phuong_trinh.py) dùng lại `A_of` của bài tìm m và giải nghiệm duy nhất bằng
+  `inverse_gj`.
+- So với hướng giải: đúng 3 bước.
 
 ## 5. Hiểu code · GATE 3
-_(điền sau khi có code)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Chuẩn hóa b | `if b.ndim == 2 and b.shape[1] == 1: b = b[:, 0]`; kiểm tra `b.shape[0] == m` |
+| 1. Ma trận mở rộng | `Ab = np.hstack([A, b.reshape(m, 1)])` |
+| 1. Định lý | `if r < r_ab: return "vo_nghiem"`; `return "duy_nhat" if r == n else "vo_so_nghiem"` |
+| 2. Giải khi duy nhất | `x = matmul(inverse_gj(A), b.reshape(3, 1))` (trong script) |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Vì sao phải xét `r < r_ab` **trước** `r == n`? Cho ví dụ hệ mà đổi thứ tự sẽ cho kết quả sai.
+- Hệ 4 phương trình 3 ẩn có thể có nghiệm duy nhất không? Điều kiện là gì?
+- Với m = 1, hệ có bao nhiêu ẩn tự do?
 
 ## 6. Kết quả
-_(điền sau khi chạy)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.tu_dat_he_phuong_trinh
+   m  loai           nghiem / doi chieu 1/(m+2)
+  -3  duy_nhat       x = [-1.0, -1.0, -1.0]  | 1/(m+2) = -1.000000
+  -2  vo_nghiem
+   0  duy_nhat       x = [0.5, 0.5, 0.5]  | 1/(m+2) = 0.500000
+   1  vo_so_nghiem
+   2  duy_nhat       x = [0.25, 0.25, 0.25]  | 1/(m+2) = 0.250000
+   5  duy_nhat       x = [0.142857, 0.142857, 0.142857]  | 1/(m+2) = 0.142857
+4 PT 3 an, b = (1,2,3,6): duy_nhat
+4 PT 3 an, b = (1,2,3,7): vo_nghiem
+2 PT 3 an, b = (3,3)    : vo_so_nghiem
+```
+**Diễn giải:** đủ ba trường hợp đúng như biện luận tay: m = −2 vô nghiệm, m = 1 vô số nghiệm, còn lại nghiệm duy nhất
+x = y = z = 1/(m + 2). Hai hệ không vuông cho thấy hàm không giả định A vuông.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau khi có test)_
+- File: [../tests/test_classify_system.py](../tests/test_classify_system.py), 22 test: tính tay (hệ có tham số, hệ
+  không vuông), 6 hệ ngẫu nhiên so với oracle `np.linalg.matrix_rank`, b dạng cột, ma trận 0, lỗi shape, test tĩnh.
+- Thử phá code: M23 (xét duy nhất trước vô nghiệm) bị 4 test bắt; M24 (dùng rank A cho cả (A | b)) bị 10 test bắt.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+Không có lỗi ở bước này.
 
-## 9. Phản tư · GATE 5
-_(điền cuối cùng)_
+## 9. Phản tư
+- Nối đề tự đặt với đề mẫu “tìm m” làm hai bài kiểm tra chéo nhau: m làm A suy biến chính là m làm hệ không có nghiệm
+  duy nhất.
+- Thứ tự hai điều kiện trong định lý là chỗ dễ sai (M23); có test hệ thừa phương trình không tương thích để bắt lỗi đó.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.

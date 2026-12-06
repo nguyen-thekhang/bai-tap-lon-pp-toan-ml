@@ -59,19 +59,54 @@
 | 7 | Biên (số học) | m = 1 + 10⁻⁹ | về toán khả nghịch, det ≈ 3·10⁻¹⁸; `det_triangular` ≈ 3·10⁻¹⁸ (sai số tương đối cỡ 10⁻⁵) |
 
 ## 4. Code (template T1)
-_(điền sau khi có code)_
+- Prompt: [Ch1-07]. Không thêm hàm vào `mlmath`. Script [tim_m_kha_nghich.py](tim_m_kha_nghich.py) có `A_of(m)`,
+  `det_poly_coeffs` (nội suy Vandermonde bằng `inverse_gj`), `poly_eval`, `poly_deriv`, `integer_roots`.
+- So với hướng giải: đúng 4 bước. Bội của nghiệm tính bằng cách lấy đạo hàm liên tiếp cho tới khi khác 0.
 
 ## 5. Hiểu code · GATE 3
-_(điền sau khi có code)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. det tại 4 điểm | `d = [[float(det_laplace(A_of(m)))] for m in ms]` |
+| 2. Nội suy | `V[k][j] = m_k ** j`; `c = matmul(inverse_gj(V), d)`; kiểm tra gần số nguyên |
+| 3. Nghiệm nguyên và bội | thử ước của hệ số tự do; `while poly_eval(cc, r) == 0: mult += 1; cc = poly_deriv(cc)` |
+| 4. Kiểm tra lại | `rank(A_of(m))`, `inverse_gj(A_of(m))` tại m = 1, −2, 0 |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Vì sao cần đúng 4 giá trị m để nội suy? Nếu ma trận 4×4 chứa m ở mọi phần tử đường chéo thì cần bao nhiêu?
+- Vì sao so sánh `poly_eval(c, r) == 0` ở đây không vi phạm quy tắc “không so số thực bằng ==”?
+- Với m = 1 + 10⁻⁹, ma trận có khả nghịch không? Vì sao `inverse_gj` vẫn chạy được?
 
 ## 6. Kết quả
-_(điền sau khi chạy)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.tim_m_kha_nghich
+det A(0) = 2
+det A(1) = 0
+det A(2) = 4
+det A(3) = 20
+He so c0..c3 = [2, -3, 0, 1] => det A(m) = m^3 - 3m + 2
+Nghiem (gia tri, boi): [(-2, 1), (1, 2)]
+=> A(m) kha nghich khi m khong thuoc [-2, 1]
+rank A(1) = 1
+rank A(-2) = 2
+rank A(0) = 3
+inverse_gj(A(1)) bao suy bien (dung)
+inverse_gj(A(-2)) bao suy bien (dung)
+m = 1 + 1e-9: det_triangular = 3.000000499442247e-18 (ly thuyet ~ 3e-18)
+```
+**Diễn giải:** A(m) khả nghịch ⇔ m ≠ 1 và m ≠ −2, khớp lời giải tay. m = 1 là nghiệm kép (ba hàng trùng nhau, rank 1);
+m = −2 là nghiệm đơn (rank 2). Dòng cuối: về toán học A(1 + 10⁻⁹) khả nghịch, det ≈ 3·10⁻¹⁸ với sai số tương đối
+1,7·10⁻⁷. Ma trận khả nghịch nhưng điều kiện rất xấu.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau khi có test)_
+- File: [../tests/test_bai_ch1.py](../tests/test_bai_ch1.py), 4 test cho bài này: det tại 4 điểm, hệ số khớp SymPy
+  (`factor` ra (m − 1)²(m + 2)), nghiệm kèm bội, trường hợp m = 1 + 10⁻⁹.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+Không có lỗi ở bước này.
 
-## 9. Phản tư · GATE 5
-_(điền cuối cùng)_
+## 9. Phản tư
+- Bài “tìm m” thường giải bằng tay hoặc SymPy. Bước phân tích đề xuất cách làm chỉ bằng hàm tự cài (nội suy + định lý
+  nghiệm hữu tỉ), dùng lại được `det_laplace` (chính xác với số nguyên) và `inverse_gj`.
+- Đề cương không có số liệu nên ma trận do nhóm chọn. **Khang cần đối chiếu slide** và thay nếu có ma trận khác.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.

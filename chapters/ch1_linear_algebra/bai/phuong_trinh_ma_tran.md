@@ -67,19 +67,62 @@ X = [[−0,5, 3, −1,5], [−0,5, 3, 1,5], [4, 2, 0]].
 | 8 | Lỗi | B khác shape (n, n), ví dụ B 3×2 với A 2×2 *(sửa ở bước 4)* | `ValueError` |
 
 ## 4. Code (template T1)
-_(điền sau khi có code)_
+- Prompt: [Ch1-07]. Không thêm hàm vào `mlmath`. Script [phuong_trinh_ma_tran.py](phuong_trinh_ma_tran.py) có
+  `solve_X(A, B)` và `residual(X, A, B)`.
+- Khi ghép `add(A, matmul(B, At_inv))` thì thấy `add` đòi hai ma trận cùng shape, tức B·(Aᵀ)⁻¹ phải là n×n, nên B phải
+  là n×n. Phần phân tích ban đầu ghi sai (xem mục 8); đã sửa mục 2, 3 và kiểm tra shape trong `solve_X` theo B (n, n).
 
 ## 5. Hiểu code · GATE 3
-_(điền sau khi có code)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Kiểm tra shape | `A` vuông; `if B.shape != A.shape: raise ValueError(...)` |
+| 2. (Aᵀ)⁻¹ | `At_inv = inverse_gj(transpose(A))` (suy biến thì `ValueError`) |
+| 3. X | `return add(A, matmul(B, At_inv))`: nhân (Aᵀ)⁻¹ bên **phải** |
+| 4. Thế lại | `residual`: `max |(X − A)·Aᵀ − B|` |
+| 5. Dᵏ | `matrix_power(D, 5)` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Vì sao X − A buộc X cùng cỡ A? Từ đó suy ra shape của B thế nào?
+- Nếu viết `matmul(At_inv, B)` thì sai ở đâu? Với ma trận nào thì lỗi đó không lộ ra?
+- Vì sao Dᵏ của ma trận chéo chỉ là lũy thừa từng phần tử đường chéo?
 
 ## 6. Kết quả
-_(điền sau khi chạy)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.phuong_trinh_ma_tran
+(a) X =
+ [[-4.  5.]
+ [-5. 10.]]
+    sai so the lai = 0.0
+(b) X =
+ [[-0.5  3.  -1.5]
+ [-0.5  3.   1.5]
+ [ 4.   2.   0. ]]
+    sai so the lai = 0.0
+(c) D^5 =
+ [[ 32   0   0]
+ [  0  -1   0]
+ [  0   0 243]]
+A suy bien: A suy biến (không khả nghịch): cột 1 không còn pivot khác 0
+```
+**Diễn giải:** cả hai nghiệm khớp tính tay ở mục 3, sai số thế lại bằng 0. D⁵ = diag(32, −1, 243). A suy biến thì
+`inverse_gj` báo lỗi, đúng với việc phương trình không có nghiệm duy nhất.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau khi có test)_
+- File: [../tests/test_bai_ch1.py](../tests/test_bai_ch1.py), 5 test cho bài này: (a), (b) tính tay; 3 cặp A, B ngẫu
+  nhiên 4×4 so với `np.linalg.inv` và thế lại; lỗi suy biến và B sai shape; Dᵏ (k = 5, có phần tử 0, k = 0).
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
 
-## 9. Phản tư · GATE 5
-_(điền cuối cùng)_
+| Lỗi | Phát hiện ở bước | Nguyên nhân gốc | Quay về bước | Sửa |
+|---|---|---|---|---|
+| Phân tích ghi “B và X cùng shape m×n (B không cần vuông)”; bảng đáp án có dòng “A 4×4, B 3×4” | 4 (viết code), khi ghép `add(A, ·)` | Bước T0 suy shape từ vế phải B·(Aᵀ)⁻¹ mà quên vế trái X − A buộc X cùng cỡ A | 2 và 3 | Sửa mục 2, 3 (giữ dòng sai có gạch ngang và ghi chú); `solve_X` kiểm tra `B.shape == A.shape`; thêm test B 3×2 báo lỗi |
+
+## 9. Phản tư
+- **AI sai ở bước phân tích** về shape, một lỗi nhỏ nhưng đúng loại rủi ro R2 (nhầm chiều ma trận). Nếu không sửa, bảng
+  đáp án sẽ có một test (B 3×4) không thể chạy, hoặc tệ hơn, code được “nới” cho khớp test sai.
+- Lỗi được phát hiện vì code dùng `add` tự cài, vốn **từ chối broadcasting**. Với `A + ...` của NumPy, một số shape sai
+  vẫn có thể chạy qua.
+- Bài học cho RULES: khi phân tích shape, kiểm tra **mọi** phép toán trong phương trình (cả vế trái), không chỉ phép
+  toán cuối cùng. Ghi ở [Ch1-07].
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.

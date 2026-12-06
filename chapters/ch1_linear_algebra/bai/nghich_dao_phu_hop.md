@@ -68,19 +68,57 @@ adj A = Cᵀ = [[−3, −3, 4], [2, 2, −2], [−1, 1, 0]].
 | 10 | Không sửa input | đề mẫu | A giữ nguyên |
 
 ## 4. Code (template T1)
-_(điền sau khi có code)_
+- Prompt: [Ch1-07]. Hàm `mlmath/ch1.py::inverse_adjugate`, dùng `rank`, `det_triangular`, `_minor`.
+- Script: [nghich_dao_phu_hop.py](nghich_dao_phu_hop.py).
+- So với hướng giải: đúng 5 bước. Chuyển vị được làm ngay khi gán (`adj[j, i] = C_ij`).
 
 ## 5. Hiểu code · GATE 3
-_(điền sau khi có code)_
+
+| Bước hướng giải | Dòng code |
+|---|---|
+| 1. Kiểm tra vuông | `A = _as_square(A, "A")` |
+| 2. Khả nghịch | `if rank(A, tol) < n: raise ValueError("A không khả nghịch ...")` |
+| 3. Định thức | `d = det_triangular(W, tol)`; `adj = np.ones((n, n))` (n = 1 thì adj = [[1]]) |
+| 4. Phần phụ đại số | `adj[j, i] = sign * det_triangular(_minor(W, i, j), tol)` |
+| 5. Kết quả | `return adj / d` |
+
+**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+- Vì sao kiểm tra khả nghịch bằng `rank` mà không so `abs(det) < tol`? Cho ví dụ ma trận khả nghịch có det rất nhỏ.
+- Nếu viết `adj[i, j] = ...` thì test nào đỏ? Vì sao ma trận đối xứng không phát hiện được lỗi đó?
+- Vì sao dùng `det_triangular` cho định thức con chứ không dùng `det_laplace`?
 
 ## 6. Kết quả
-_(điền sau khi chạy)_
+```text
+$ python -m chapters.ch1_linear_algebra.bai.nghich_dao_phu_hop
+det A (Laplace, chinh xac) = 2
+2 * A^-1 (= adj A) =
+ [[-3. -3.  4.]
+ [ 2.  2. -2.]
+ [-1.  1.  0.]]
+A * A^-1 =
+ [[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
+max |adjugate - Gauss-Jordan| = 0.0
+[[1, 2], [2, 4]] -> adjugate: A không khả nghịch (rank A < n, tức det A = 0)
+   Gauss-Jordan cung bao suy bien (nhat quan)
+[[1, 2, 3], [4, 5, 6], [7, 8, 9]] -> adjugate: A không khả nghịch (rank A < n, tức det A = 0)
+   Gauss-Jordan cung bao suy bien (nhat quan)
+[[1, 1], [1, 1.00000000000001]] -> adjugate: A không khả nghịch (rank A < n, tức det A = 0)
+   Gauss-Jordan cung bao suy bien (nhat quan)
+```
+**Diễn giải:** adj A trùng ma trận tính tay ở mục 3; hai cách tính nghịch đảo cho kết quả trùng nhau tuyệt đối trên đề
+mẫu. Với ba ma trận suy biến hoặc gần suy biến, hai cách **luôn kết luận giống nhau**, đúng mục tiêu dùng cùng `tol`.
 
 ## 7. Test kết quả · GATE 4
-_(điền sau khi có test)_
+- File: [../tests/test_inverse_adjugate.py](../tests/test_inverse_adjugate.py), 19 test ứng với đáp án 1–10 và test tĩnh.
+- Thử phá code: M21 (quên chuyển vị) bị 10 test bắt; M22 (bỏ kiểm tra khả nghịch) bị 3 test bắt.
 
 ## 8. Gỡ lỗi
-_(điền nếu có)_
+Không có lỗi ở bước này.
 
-## 9. Phản tư · GATE 5
-_(điền cuối cùng)_
+## 9. Phản tư
+- Bước phân tích phát hiện “det(A) = 0” không thể kiểm tra trực tiếp với số thực (det của 10⁻³·I₄ là 10⁻¹²). Đáp án 6
+  được thêm vào để giữ quyết định này.
+- Cách phụ hợp tốn O(n⁵) nên chỉ dùng để học và để đối chiếu với Gauss–Jordan.
+- **Còn chờ người:** GATE 1 (Khang đối chiếu slide), GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên hai cổng này phải làm kỹ.
