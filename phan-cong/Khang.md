@@ -24,10 +24,10 @@
 - [ ] Tuần 7: chốt tỷ lệ tham gia (%) với cả nhóm, ghi vào `README.md`
 
 ## Tuần 1 – Hoàn thiện Phần A
-- [ ] **Pilot lần 2** theo flow đã sửa: `baoho545-debug` chạy trên VD1 vận tải; mình phản biện (GATE 3), rồi viết phần so sánh
-      lần chạy 1 (flow cũ) với lần chạy 2 (flow mới) trong `flow/pilot.md` §3
-- [ ] Xuất `flow/flow.png` từ `flow/flow.mmd` (https://mermaid.live)
-- [ ] Điền khai báo công cụ AI và thành viên trong `README.md`
+- [x] **Pilot lần 2** theo flow đã sửa: `baoho545-debug` chạy trên VD1 vận tải; mình phản biện (GATE 3), rồi viết phần so sánh
+      lần chạy 1 (flow cũ) với lần chạy 2 (flow mới) trong `flow/pilot.md` §3 · bảng so sánh đã thêm; GATE 3 hỏi Hồ Bảo trong PR còn chờ
+- [x] Xuất `flow/flow.png` từ `flow/flow.mmd`
+- [x] Điền khai báo công cụ AI trong `README.md` (Quốc Trí, Hồ Bảo tự điền phiên bản; MSSV cả nhóm còn trống)
 - [ ] Gom góp ý của Quốc Trí (risks) và Thái Tuấn (checklist), chốt bản cuối `flow/`
 
 ## Tuần 2–3 – Chương 1: Ma trận – Định thức
@@ -72,11 +72,12 @@ Với mỗi PR được gán:
 
 ## Tuần 5–7 – Phần C1: Mini-pipeline tích hợp
 Thư mục: `integration/`
-- [ ] Chọn dữ liệu (nhỏ, có nhãn 2 lớp), **chia train/test trước** mọi bước fit (rủi ro R6)
-- [ ] Chuẩn hóa (fit trên train) → PCA bằng `mlmath.ch2` → hồi quy logistic bằng `mlmath.ch5.gradient_descent`
-      → ước lượng tham số / khoảng tin cậy bằng `mlmath.ch6`
-- [ ] Test tích hợp `integration/test_pipeline.py`; đối chiếu với `sklearn` (chỉ làm oracle)
-- [ ] Viết `integration/README.md`: sơ đồ luồng, kết quả, hàm của chương nào được dùng ở đâu
+- [x] Chọn dữ liệu (nhỏ, có nhãn 2 lớp), **chia train/test trước** mọi bước fit (rủi ro R6)
+- [x] Chuẩn hóa (fit trên train) → PCA bằng `mlmath.ch2` → hồi quy logistic bằng `mlmath.ch5.gradient_descent`
+      → ước lượng tham số / khoảng tin cậy bằng `mlmath.ch6` · **tạm** dùng Wald CI (Hessian Ch3 + `inverse_gj`);
+      thay bằng hàm Ch6 khi Thái Tuấn merge
+- [x] Test tích hợp `integration/test_pipeline.py` (14 test); đối chiếu với `sklearn` (chỉ làm oracle)
+- [x] Viết `integration/README.md`: sơ đồ luồng, kết quả, hàm của chương nào được dùng ở đâu
 
 ## Tuần 7–8
 - [ ] Viết phần phản tư Ch1 và C1 gửi Anh Hoàng (C2)
