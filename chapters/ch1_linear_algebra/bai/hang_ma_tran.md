@@ -109,15 +109,19 @@ A (3x5) =
  [ 3  6  1  4 10]]
 rank A = 2
 rank A^T = 2 (phai bang rank A)
+Slide Vd 1 (3x4): rank = 2 (tinh tay: 2)
+Slide Vd 2 (4x5): rank = 3 (slide: 3)
 Gan suy bien [[1, 1], [1, 1 + 1e-14]]:
   tol mac dinh (1e-10) -> rank = 1
   tol = 1e-16          -> rank = 2
 ```
-**Diễn giải:** hạng 2 khớp tính tay; hàng 3 = hàng 1 + hàng 2 nên chỉ có 2 hàng độc lập. Ví dụ gần suy biến cho thấy
-hạng **phụ thuộc ngưỡng**: về mặt số học, hai hàng “gần như” trùng nhau, nên chọn `tol` là một quyết định có chủ đích.
+**Diễn giải:** hạng 2 khớp tính tay; hàng 3 = hàng 1 + hàng 2 nên chỉ có 2 hàng độc lập. Hai ví dụ của slide ra đúng
+2 và 3 (Vd 2 khớp lời giải in trong slide). Ví dụ gần suy biến cho thấy hạng **phụ thuộc ngưỡng**: về mặt số học,
+hai hàng “gần như” trùng nhau, nên chọn `tol` là một quyết định có chủ đích.
 
 ## 7. Test kết quả · GATE 4
-- File: [../tests/test_rank.py](../tests/test_rank.py), 16 test, ứng với đáp án 1–10 ở mục 3.
+- File: [../tests/test_rank.py](../tests/test_rank.py), 18 test, ứng với đáp án 1–12 ở mục 3 (đáp án 11–12 thêm sau
+  GATE 1).
 - `pytest` toàn repo: **74 passed**.
 - Thử phá code ([../mutation_check.py](../mutation_check.py), 10 lỗi giả cho cả 3 hàm): **0/10 sống sót** sau khi
 bổ sung 1 test ở bước 8 (lần chạy đầu: 1/10 sống sót, xem hồ sơ hạng ma trận).

@@ -21,9 +21,30 @@ def test_hand_computed_2x2():
 
 
 def test_de_mau_equals_adjugate_over_det():
-    # adj A tính tay từ các phần bù đại số, det A = 2
+    # adj A tính tay từ các phần bù đại số, det A = 2 (slide tr. 10 cho cùng kết quả)
     adj = np.array([[-3.0, -3.0, 4.0], [2.0, 2.0, -2.0], [-1.0, 1.0, 0.0]])
     np.testing.assert_allclose(inverse_gj(DE_MAU), adj / 2.0, atol=ATOL)
+
+
+# ---------- Đáp án 12–14: slide tr. 12, Vd 1 (thêm sau GATE 1) ----------
+A1_SLIDE = [[-1, 0, 1, -1], [2, 1, -3, 4], [1, 2, -2, 8], [-2, 0, 2, 1]]
+B1_SLIDE = [[1, 1, 1, 1], [2, 2, 3, 5], [3, 3, 4, 5], [1, 1, 1, 2]]
+
+
+def test_slide_vd1_A_matches_sympy_rational():
+    sp = pytest.importorskip("sympy")
+    A = sp.Matrix(A1_SLIDE)
+    assert A.det() == -3                                  # tính tay: hàng 4 − 2·hàng 1 = (0, 0, 0, 3), 3·(−1) = −3
+    expected = np.array(A.inv().tolist(), dtype=float)
+    np.testing.assert_allclose(inverse_gj(A1_SLIDE), expected, atol=1e-12)
+    np.testing.assert_allclose(3 * inverse_gj(A1_SLIDE),
+                               [[-4, -6, 3, -4], [7, -3, 3, -5], [-3, -6, 3, -3], [-2, 0, 0, 1]], atol=1e-11)
+
+
+def test_slide_vd1_B_singular_raises():
+    # Cột 1 = cột 2 ⇒ det B = 0 (T/c 4 trong slide)
+    with pytest.raises(ValueError):
+        inverse_gj(B1_SLIDE)
 
 
 # ---------- Đáp án 3–4: oracle thư viện (chỉ dùng trong test) ----------

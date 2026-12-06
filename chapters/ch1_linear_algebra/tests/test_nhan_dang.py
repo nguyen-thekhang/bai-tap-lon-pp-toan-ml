@@ -27,6 +27,19 @@ TABLE = [
     ("0 2x3", np.zeros((2, 3)), (D, S, S, S, S, S)),
 ]
 
+# ---------- Đáp án 16–19: slide tr. 4, VD 2 (thêm sau GATE 1), suy từ 2 điều kiện bậc thang của slide ----------
+SLIDE_VD2 = [
+    ("A", [[1, 2, 3, 0], [0, 3, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]], S),    # hàng 3 bắt đầu ở cột 1, lệch trái
+    ("B", [[1, 0, 0, 0], [0, 3, 0, 0], [0, 0, 0, 0], [0, 1, 0, 0]], S),    # hàng 0 nằm trên hàng khác 0
+    ("C", [[2, 0, 1], [0, -1, 9], [0, 0, 4], [0, 0, 0]], D),
+    ("D", [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 5]], D),
+]
+
+
+@pytest.mark.parametrize("label, A, expected", SLIDE_VD2, ids=[t[0] for t in SLIDE_VD2])
+def test_slide_vd2_row_echelon(label, A, expected):
+    assert is_row_echelon(A) == expected
+
 
 @pytest.mark.parametrize("label, A, expected", TABLE, ids=[t[0] for t in TABLE])
 def test_hand_table(label, A, expected):

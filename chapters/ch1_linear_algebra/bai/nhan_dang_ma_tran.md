@@ -119,13 +119,20 @@ cheo phuc            D     D     D     D     D     S
 0 (3x3)              D     D     D     D     D     D
 hang 0 o giua        S     S     S     S     S     S
 0 (2x3)              D     S     S     S     S     S
+slide VD2 A          S     S     S     S     S     S
+slide VD2 B          S     S     D     S     S     S
+slide VD2 C          D     S     S     S     S     S
+slide VD2 D          D     S     S     S     S     S
 [[1, 1e-15], [0, 1]] tam giac duoi: tol mac dinh -> True | tol=0 -> False
 ```
+Bốn ma trận VD 2 của slide: cột BT khớp đáp án 16–19 (A, B không bậc thang; C, D bậc thang). B của slide còn là tam
+giác dưới (mọi phần tử phía trên đường chéo bằng 0), đúng theo định nghĩa ở tr. 4.
 **Diễn giải:** bảng khớp từng ô với bảng đáp án mục 3. Hai cặp đáng chú ý: ma trận phức [[1, 2j], [2j, 1]] đối xứng
 nhưng không Hermitian; ma trận chéo [[1j, 0], [0, 2]] là chéo, đối xứng nhưng không Hermitian vì đường chéo không thực.
 
 ## 7. Test kết quả · GATE 4
-- File: [../tests/test_nhan_dang.py](../tests/test_nhan_dang.py), 28 test: bảng tính tay (10 ma trận), biên, oracle
+- File: [../tests/test_nhan_dang.py](../tests/test_nhan_dang.py), 32 test (thêm 4 test VD 2 của slide sau GATE 1):
+  bảng tính tay (10 ma trận), biên, oracle
   `np.triu`/`np.tril`/`np.diag`/`.T`/`.conj().T`, dạng bậc thang của SymPy (`echelon_form`), lỗi, không sửa input, test tĩnh.
 - Thử phá code: M15–M18 đều bị bắt. **Điểm yếu:** M18 (bỏ điều kiện “hàng 0 nằm giữa”) chỉ bị đúng 1 test bắt.
 

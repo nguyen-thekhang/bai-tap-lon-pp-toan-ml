@@ -19,6 +19,10 @@ MATRICES = [
     ("0 (3x3)", np.zeros((3, 3))),
     ("hang 0 o giua", [[1, 2], [0, 0], [0, 3]]),
     ("0 (2x3)", np.zeros((2, 3))),
+    ("slide VD2 A", [[1, 2, 3, 0], [0, 3, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]]),
+    ("slide VD2 B", [[1, 0, 0, 0], [0, 3, 0, 0], [0, 0, 0, 0], [0, 1, 0, 0]]),
+    ("slide VD2 C", [[2, 0, 1], [0, -1, 9], [0, 0, 4], [0, 0, 0]]),
+    ("slide VD2 D", [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 5]]),
 ]
 CHECKS = [("BT", is_row_echelon), ("TGT", is_upper_triangular), ("TGD", is_lower_triangular),
           ("Cheo", is_diagonal), ("DX", is_symmetric), ("Herm", is_hermitian)]

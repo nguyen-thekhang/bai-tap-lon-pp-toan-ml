@@ -102,13 +102,38 @@ kiểm tra trong bài tự đặt về hệ phương trình.
 - Vì sao định thức của ma trận slide chỉ bậc 2 dù m xuất hiện ở 3 phần tử?
 
 ## 6. Kết quả
-⏳ Chạy lại sau khi sửa code theo ma trận slide.
+```text
+$ python -m chapters.ch1_linear_algebra.bai.tim_m_kha_nghich
+det A(0) = 6
+det A(1) = 0
+det A(2) = -12
+det A(3) = -30
+He so c0..c3 = [6, -3, -3, 0] => det A(m) = -3m^2 - 3m + 6 = -3(m - 1)(m + 2)
+Nghiem (gia tri, boi): [(-2, 1), (1, 1)]
+Tong boi = 2, bac = 2: du nghiem
+=> A(m) kha nghich khi m khong thuoc [-2, 1]
+rank A(1) = 2
+rank A(-2) = 2
+rank A(0) = 3
+inverse_gj(A(1)) bao suy bien (dung)
+inverse_gj(A(-2)) bao suy bien (dung)
+m = 1 + 1e-9: det_triangular = -9.00000075666334e-09 (ly thuyet -9.000000003e-09)
+```
+**Diễn giải:** A(m) khả nghịch ⇔ m ≠ 1 và m ≠ −2, khớp lời giải tay ở mục 2 và bảng đáp án. Hệ số c₃ = 0: nội suy
+với 4 điểm vẫn đúng khi bậc thật nhỏ hơn 3. Tổng bội bằng bậc nên không còn nghiệm nào bị bỏ sót. Dòng cuối: về toán
+học A(1 + 10⁻⁹) khả nghịch, det ≈ −9·10⁻⁹, sai số tương đối so với lý thuyết khoảng 8·10⁻⁸.
 
 ## 7. Test kết quả · GATE 4
-⏳ Cập nhật sau khi sửa code.
+- File: [../tests/test_bai_ch1.py](../tests/test_bai_ch1.py), 8 test cho bài này: đúng ma trận slide; det tại 4 điểm;
+  hệ số khớp SymPy (`factor_list` ra −3·(m − 1)·(m + 2)); nghiệm kèm bội và tổng bội = bậc; rank và `inverse_gj` tại
+  m = 1, −2, 0; m = 1 + 10⁻⁹; hàm tìm nghiệm báo thiếu khi có nghiệm 1/3; ma trận cũ vẫn ra nghiệm kép m = 1.
+- `pytest chapters/ch1_linear_algebra`: **222 passed**; thử phá code: 0/25 sống sót.
 
 ## 8. Gỡ lỗi
-Không có lỗi ở bước code.
+
+| Lỗi | Phát hiện ở bước | Nguyên nhân gốc | Quay về bước | Sửa |
+|---|---|---|---|---|
+| Test `assert sp.factor(d) == -3 * (m - 1) * (m + 2)` đỏ dù hai vế bằng nhau về toán | 7 (chạy test sau GATE 1) | SymPy tự nhân hằng số vào tổng: −3·(m − 1) thành 3 − 3m, nên vế phải không còn dạng tích để so cấu trúc với kết quả `factor` | 7 | So bằng `sp.factor_list(d) == (-3, [(m - 1, 1), (m + 2, 1)])`. Lỗi ở test (AI viết), không ở code |
 
 ## 9. Phản tư
 - Bài “tìm m” thường giải bằng tay hoặc SymPy. Bước phân tích đề xuất cách làm chỉ bằng hàm tự cài (nội suy + định lý

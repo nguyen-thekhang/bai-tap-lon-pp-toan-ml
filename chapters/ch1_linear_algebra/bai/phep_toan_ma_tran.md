@@ -107,6 +107,15 @@ Z^H =
 [[1, 2], [3, 4]] + [[10, 20], [30, 40]] =
  [[11 22]
  [33 44]]
+Slide vd 1: A^T =
+ [[-1  3  4]
+ [ 0 -6  9]]
+  B^H =
+ [[-1.-2.j  3.-0.j  4.-1.j]
+ [ 0.-0.j  6.+3.j  9.+4.j]]
+Slide VD 3: 3P - 2Q =
+ [[ -3   8 -10]
+ [ 16   7 -13]]
 [[1, 1], [1, 0]]^10 =
  [[89 55]
  [55 34]] (F11, F10, F9 = 89, 55, 34)
@@ -119,7 +128,8 @@ add bao loi: Không cộng được: A có shape (2, 3), B có shape (1, 3) (ph�
 ma trận (2, 3) cho một phép cộng không xác định về mặt toán học.
 
 ## 7. Test kết quả · GATE 4
-- File: [../tests/test_phep_toan.py](../tests/test_phep_toan.py), 29 test, ứng với đáp án 1–12, cộng test tĩnh (cấm cả
+- Hai ví dụ của slide (đáp án 13–15) khớp đáp án in trong slide và phép tính tay.
+- File: [../tests/test_phep_toan.py](../tests/test_phep_toan.py), 31 test, ứng với đáp án 1–15, cộng test tĩnh (cấm cả
   `.T`, `np.transpose`) và một test kiểm tra chính bộ kiểm tra tĩnh.
 - Thử phá code: M11 (quên liên hợp), M12 (bỏ kiểm tra shape), M13 (xét sai bit), M14 (bình phương thừa), M25 (lén dùng
   `np.matmul`) đều bị bắt. M14 chỉ bị đúng 1 test bắt (test tràn số), M25 chỉ bị test tĩnh bắt.

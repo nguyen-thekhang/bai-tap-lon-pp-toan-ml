@@ -27,6 +27,21 @@ def test_add_hand():
     assert np.array_equal(add([[1, 2], [3, 4]], [[10, 20], [30, 40]]), [[11, 22], [33, 44]])
 
 
+# ---------- Đáp án 13–15: ví dụ của slide (thêm sau GATE 1) ----------
+def test_slide_vd1_transpose_and_conj_transpose():
+    # Slide tr. 3, vd 1: đáp án in sẵn trong slide
+    assert np.array_equal(transpose([[-1, 0], [3, -6], [4, 9]]), [[-1, 3, 4], [0, -6, 9]])
+    B = [[-1 + 2j, 0], [3, 6 - 3j], [4 + 1j, 9 - 4j]]
+    assert np.array_equal(conj_transpose(B), [[-1 - 2j, 3, 4 - 1j], [0, 6 + 3j, 9 + 4j]])
+
+
+def test_slide_vd3_linear_combination():
+    # Slide tr. 5, VD 3, tính tay: [[3, 0, −6], [6, 9, −3]] + [[−6, 8, −4], [10, −2, −10]]
+    P = np.array([[1, 0, -2], [2, 3, -1]])
+    Q = np.array([[3, -4, 2], [-5, 1, 5]])
+    assert np.array_equal(add(3 * P, -2 * Q), [[-3, 8, -10], [16, 7, -13]])
+
+
 def test_matrix_power_fibonacci():
     R = matrix_power([[1, 1], [1, 0]], 10)
     assert np.array_equal(R, [[89, 55], [55, 34]])     # F11, F10, F9

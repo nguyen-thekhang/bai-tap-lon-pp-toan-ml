@@ -150,12 +150,23 @@ Kiem tra A * A^-1 (lam tron 12 chu so):
  [0. 1. 0.]
  [0. 0. 1.]]
 Ma tran suy bien [[1, 2], [2, 4]] -> ValueError
+
+Slide Vd 1: det A1 = -3.0
+3 * A1^-1 (de so voi dap an huu ti) =
+[[-4. -6.  3. -4.]
+ [ 7. -3.  3. -5.]
+ [-3. -6.  3. -3.]
+ [-2. -0. -0.  1.]]
+B1 (cot 1 = cot 2) -> ValueError : A suy biến (không khả nghịch): cột 1 không còn pivot khác 0
 ```
 **Diễn giải:** det A = 2 ≠ 0 nên A khả nghịch. 2·A⁻¹ trùng adj A tính tay ở mục 3 (đáp án 2), và A·A⁻¹ = I. Ma trận
-suy biến bị từ chối bằng `ValueError` như spec. (`-0.` là số 0 âm của dấu phẩy động, bằng 0.)
+suy biến bị từ chối bằng `ValueError` như spec. (`-0.` là số 0 âm của dấu phẩy động, bằng 0.) Vd 1 của slide:
+3·A₁⁻¹ ra đúng các số nguyên của đáp án SymPy (đáp án 13); B₁ có hai cột bằng nhau nên bị từ chối ngay ở cột thứ 2
+(chỉ số 1), đúng với tiêu chí B1 của slide: A* có phần tử đường chéo bằng 0.
 
 ## 7. Test kết quả · GATE 4
-- File: [../tests/test_inverse_gj.py](../tests/test_inverse_gj.py), 18 test. Mỗi test ghi rõ ứng với đáp án số mấy ở mục 3.
+- File: [../tests/test_inverse_gj.py](../tests/test_inverse_gj.py), 20 test (thêm 2 test Vd 1 của slide sau GATE 1).
+  Mỗi test ghi rõ ứng với đáp án số mấy ở mục 3.
 - Kiểm tra tĩnh dùng chung: [../tests/_static.py](../tests/_static.py) (cấm `@`, `np.linalg`, các hàm ở RULES mục 4),
   áp dụng cho cả `inverse_gj` và 4 hàm phụ.
 - `pytest` toàn repo: **74 passed**.

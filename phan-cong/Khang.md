@@ -46,17 +46,19 @@ Mã: `mlmath/ch1.py` · Hồ sơ: `chapters/ch1_linear_algebra/`
 
 **Đề mẫu bài giảng**
 - [x] A = [[1, 2, −1], [1, 2, 1], [2, 3, 0]]: khảo sát khả nghịch, tìm A⁻¹ (det A = 2) · trong `bai/nghich_dao_gj.md`
-- [x] Hạng của một ma trận 3×5 bằng biến đổi sơ cấp · `bai/hang_ma_tran.md` (đang dùng ma trận ví dụ, **thay bằng ma trận trong slide nếu có**)
-- [x] Tìm m để ma trận 3×3 chứa m khả nghịch · `bai/tim_m_kha_nghich.md` (ma trận nhóm tự chọn, **thay bằng ma trận trong slide nếu có**)
-- [x] Giải (X − A)·Aᵀ = B; tính Aᵏ của ma trận đường chéo · `bai/phuong_trinh_ma_tran.md` (số liệu nhóm tự chọn)
+- [x] Hạng của một ma trận 3×5 bằng biến đổi sơ cấp · `bai/hang_ma_tran.md` (thêm Vd 1, Vd 2 của slide tr. 10–11)
+- [x] Tìm m để ma trận 3×3 chứa m khả nghịch · `bai/tim_m_kha_nghich.md` (đã đổi sang ma trận slide tr. 12, Vd 6)
+- [x] Giải (X − A)·Aᵀ = B; tính Aᵏ của ma trận đường chéo · `bai/phuong_trinh_ma_tran.md` (thêm A, B 4×4 của slide tr. 12, Vd 2)
 
 **Tự đặt đề (≥ 2)**
 - [x] Cơ bản: ma trận 4×4 có tham số, hoặc hệ phương trình có nghiệm duy nhất / vô nghiệm / vô số nghiệm · `bai/tu_dat_he_phuong_trinh.md`
 - [x] Ứng dụng ML: giải (XᵀX)w = Xᵀy của hồi quy tuyến tính bằng `inverse_gj` trên dữ liệu tự chọn, đối chiếu `np.linalg.lstsq` · `bai/tu_dat_hoi_quy_tuyen_tinh.md`
 
-**Còn lại cho Chương 1 (chỉ mình làm được):** GATE 1 – đối chiếu mục 2 của 11 hồ sơ với slide, thay số liệu đề
-nếu slide khác; GATE 3 – tự giải thích code, trả lời câu tự kiểm tra ở mục 5 mỗi hồ sơ; viết lại 3 câu phản biện
-trong `analysis.md` bằng lời của mình; mở PR `khang/ch1-gauss`, gán Quốc Trí phản biện.
+- [x] GATE 1: đối chiếu mục 2 của 11 hồ sơ với slide (AI soát, ghi trang slide trong từng hồ sơ; [Ch1-09]).
+      Mình mở đúng các trang slide đã ghi để xác nhận.
+
+**Còn lại cho Chương 1 (chỉ mình làm được):** GATE 3 – tự giải thích code, trả lời câu tự kiểm tra ở mục 5 mỗi hồ
+sơ, giải thích cho Quốc Trí; viết lại 3 câu phản biện trong `analysis.md` bằng lời của mình.
 
 **Kiểm chứng:** A·A⁻¹ ≈ I · det khớp `np.linalg.det` · det(AB) = det A · det B · rank khớp `np.linalg.matrix_rank` ·
 ma trận suy biến và gần suy biến · sai số theo số điều kiện · test tĩnh `ast` cấm hàm bị cấm (như `test_matmul.py`)

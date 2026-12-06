@@ -9,7 +9,7 @@
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
 | Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
-| Ch1 | 8 | 5 | 1 (shape B trong [Ch1-05]) | 0 | 0 | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
+| Ch1 | 9 | 5 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 4 | 1 | 1 | 1 | 0 | 2 (spec–mã lệch; môi trường kiểm thử) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
@@ -215,6 +215,27 @@
   sót ngay lần đầu**. Điểm yếu: M8, M14, M18 mỗi lỗi chỉ bị đúng 1 test bắt; M25 (lén dùng `np.matmul`) chỉ bị test tĩnh bắt
 - Bài học: (1) sửa một test cho xanh phải kèm bằng chứng test đó vẫn còn tác dụng; (2) bộ kiểm tra viết cho một hàm
   đơn lẻ cần xem lại khi các hàm bắt đầu gọi nhau
+
+### [Ch1-09] GATE 1: đối chiếu 11 hồ sơ với slide, thay số liệu đề theo slide (AI phát hiện 2 đề sai số liệu)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T2 (đối chiếu phân tích với bài giảng) + T1 (sửa số liệu, thêm test)
+- Mục tiêu: đóng GATE 1 cho 11 hồ sơ Chương 1; thay số liệu nhóm tự chọn bằng số liệu slide nếu slide có
+- Prompt: “làm luôn cho tôi r giảng lại sau ư / để tôi gửi silde” kèm file `Tài liệu học tập-20260921.zip` (3 file slide
+  `Math_for_ML_chapter1,2.pdf`, `…3,4.pdf`, `…5,6.pdf`) và đề cương `15_127102 - Cac phuong phap toan cho may(2024).docx`
+- Kết quả AI: điền cột “Đối chiếu slide” (có số trang) cho mọi dòng GATE 1. Phát hiện:
+  (1) **tìm m**: slide tr. 12, Vd 6 dùng A = [[m + 1, 1, 3], [2, m + 2, 0], [2m, 1, 3]], khác ma trận nhóm chọn;
+  det = −3(m − 1)(m + 2); (2) **(X − A)Aᵀ = B**: slide Vd 2 dùng A, B 4×4 của Vd 1 (det A = −3, B suy biến);
+  (3) phân tích bài hạng gọi bậc thang là *định nghĩa* hạng, slide định nghĩa qua định thức con (tr. 10);
+  (4) Kronecker–Capelli và số điều kiện không có trong slide → ghi nguồn giáo trình.
+  Thêm 7 ví dụ slide vào test; bài tự đặt hệ phương trình giữ ma trận cũ (tách `A_of` riêng); bài tìm m thêm bước kiểm
+  tra tổng bội = bậc (ma trận slide có hệ số bậc cao −3 nên nghiệm có thể là phân số)
+- Kiểm chứng: lời giải tay det A(m) = 3(m + 2)(1 − m) và det A = −3 (Vd 1) ghi trong hồ sơ trước khi sửa code; đáp án
+  4×4 lấy từ SymPy số hữu tỉ (chỉ trong test). Lần chạy đầu 1 test đỏ: `sp.factor(d) == -3*(m - 1)*(m + 2)` → **SAI ở
+  test** (SymPy tự nhân −3 vào m − 1 nên vế phải không còn dạng tích), sửa thành `sp.factor_list`. Sau đó 222 test
+  Chương 1 pass, toàn repo 403 passed, thử phá code 0/25 sống sót
+- Bài học: (1) đề cương không có số liệu không có nghĩa là slide không có, phải mở slide trước khi chốt đề;
+  (2) so sánh biểu thức SymPy nên so dạng chuẩn (`expand`, `factor_list`), không so cấu trúc cây biểu thức;
+  (3) cột đối chiếu slide do AI soát nên người làm vẫn phải mở đúng trang để xác nhận
 
 ## Chương 2
 

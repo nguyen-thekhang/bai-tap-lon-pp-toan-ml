@@ -17,6 +17,13 @@ def main() -> None:
 
     print("[[1, 2], [3, 4]] + [[10, 20], [30, 40]] =\n", add([[1, 2], [3, 4]], [[10, 20], [30, 40]]))
 
+    S = np.array([[-1, 0], [3, -6], [4, 9]])                                  # slide tr. 3, vd 1
+    T = np.array([[-1 + 2j, 0], [3, 6 - 3j], [4 + 1j, 9 - 4j]])
+    print("Slide vd 1: A^T =\n", transpose(S), "\n  B^H =\n", conj_transpose(T))
+    P = np.array([[1, 0, -2], [2, 3, -1]])                                    # slide tr. 5, VD 3
+    Q = np.array([[3, -4, 2], [-5, 1, 5]])
+    print("Slide VD 3: 3P - 2Q =\n", add(3 * P, -2 * Q))
+
     F = np.array([[1, 1], [1, 0]])
     print("[[1, 1], [1, 0]]^10 =\n", matrix_power(F, 10), "(F11, F10, F9 = 89, 55, 34)")
     print("[[2]]^40 =", matrix_power([[2]], 40)[0, 0], "(2^40 = 1099511627776)")

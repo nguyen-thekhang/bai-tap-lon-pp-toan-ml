@@ -14,6 +14,11 @@ print(A)
 print("rank A =", rank(A))
 print("rank A^T =", rank(A.T), "(phai bang rank A)")
 
+VD1_SLIDE = [[1, 2, 3, 3], [5, 6, 7, 8], [4, 4, 4, 5]]                                   # slide tr. 10
+VD2_SLIDE = [[1, 2, 3, 1, 2], [2, 3, 1, 2, 3], [3, 1, 2, 3, 1], [3, 5, 4, 3, 5]]         # slide tr. 11
+print("Slide Vd 1 (3x4): rank =", rank(VD1_SLIDE), "(tinh tay: 2)")
+print("Slide Vd 2 (4x5): rank =", rank(VD2_SLIDE), "(slide: 3)")
+
 B = [[1.0, 1.0], [1.0, 1.0 + 1e-14]]
 print("Gan suy bien [[1, 1], [1, 1 + 1e-14]]:")
 print("  tol mac dinh (1e-10) -> rank =", rank(B))

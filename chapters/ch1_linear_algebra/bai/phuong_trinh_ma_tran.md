@@ -111,6 +111,18 @@ X = [[−0,5, 3, −1,5], [−0,5, 3, 1,5], [4, 2, 0]].
 ## 6. Kết quả
 ```text
 $ python -m chapters.ch1_linear_algebra.bai.phuong_trinh_ma_tran
+(s) Slide Vd 2: det A = -3.0 | det B = 0.0 (B suy bien van giai duoc, chi can A kha nghich)
+    X =
+ [[ -4.6667   0.6667  -2.      -1.3333]
+ [ -8.3333  -1.6667 -11.       4.3333]
+ [-11.6667   1.6667 -12.       7.6667]
+ [ -7.      -1.      -2.       1.    ]]
+    3X =
+ [[-14.   2.  -6.  -4.]
+ [-25.  -5. -33.  13.]
+ [-35.   5. -36.  23.]
+ [-21.  -3.  -6.   3.]]
+    sai so the lai = 3.552713678800501e-15
 (a) X =
  [[-4.  5.]
  [-5. 10.]]
@@ -126,12 +138,16 @@ $ python -m chapters.ch1_linear_algebra.bai.phuong_trinh_ma_tran
  [  0   0 243]]
 A suy bien: A suy biến (không khả nghịch): cột 1 không còn pivot khác 0
 ```
-**Diễn giải:** cả hai nghiệm khớp tính tay ở mục 3, sai số thế lại bằng 0. D⁵ = diag(32, −1, 243). A suy biến thì
-`inverse_gj` báo lỗi, đúng với việc phương trình không có nghiệm duy nhất.
+**Diễn giải:** câu (s) của slide: 3X ra đúng các số nguyên của đáp án SymPy (X có mẫu số 3 vì det A = −3), sai số
+thế lại 3,6·10⁻¹⁵. B suy biến nhưng vẫn giải được vì công thức chỉ cần (Aᵀ)⁻¹. (a), (b) khớp tính tay ở mục 3, sai
+số thế lại bằng 0. D⁵ = diag(32, −1, 243). A suy biến thì `inverse_gj` báo lỗi, đúng với việc phương trình không có
+nghiệm duy nhất.
 
 ## 7. Test kết quả · GATE 4
-- File: [../tests/test_bai_ch1.py](../tests/test_bai_ch1.py), 5 test cho bài này: (a), (b) tính tay; 3 cặp A, B ngẫu
-  nhiên 4×4 so với `np.linalg.inv` và thế lại; lỗi suy biến và B sai shape; Dᵏ (k = 5, có phần tử 0, k = 0).
+- File: [../tests/test_bai_ch1.py](../tests/test_bai_ch1.py), 8 test cho bài này: (s) theo slide so với SymPy (số
+  hữu tỉ) và thế lại; (a), (b) tính tay; 3 cặp A, B ngẫu nhiên 4×4 so với `np.linalg.inv` và thế lại; lỗi suy biến và
+  B sai shape; Dᵏ (k = 5, có phần tử 0, k = 0).
+- `pytest chapters/ch1_linear_algebra`: **222 passed**.
 
 ## 8. Gỡ lỗi
 
