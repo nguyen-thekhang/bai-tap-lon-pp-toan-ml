@@ -65,7 +65,7 @@ thực luôn chéo hóa trực giao được? AI có nhầm P(B→S) với P(S�
 - [ ] Nghe giải thích, hỏi ≥ 1 câu trong PR, tự giải thích lại ≥ 1 hàm chính
 - [ ] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ
 
-## Tuần 4–7 – Phần C2 và báo cáo PDF
+## Tuần 4–7 – Phần C2 và báo cáo bài tập lớn
 **Thu thập (từ tuần 4, mỗi tuần một lần)**
 - [ ] Cập nhật bảng thống kê đầu `PROMPT_LOG.md`: số prompt, tỷ lệ đúng ngay lần đầu, số lỗi toán / số học / API, phát hiện ở bước nào
 - [ ] Nhắc mọi người góp “lỗi đáng nhớ của AI” và phần phản tư chương của họ
@@ -76,9 +76,13 @@ thực luôn chéo hóa trực giao được? AI có nhầm P(B→S) với P(S�
 - [ ] Những prompt hiệu quả nhất và vì sao; flow Phần A đã thay đổi gì sau khi thực hành, vì sao
 - [ ] Ranh giới: việc gì nên tự làm, việc gì nên giao AI khi học toán cho ML
 
-**Báo cáo PDF tổng hợp (≤ 30 trang, không tính phụ lục)**
-- [ ] Dựng khung từ tuần 5: Phần A → 6 chương (mỗi chương ~3–4 trang từ `analysis.md`) → Phần C
-- [ ] Ghép nội dung, thống nhất định dạng, đánh số hình/bảng; phụ lục là trích PROMPT_LOG
+**Báo cáo bài tập lớn (≤ 30 trang, không tính bìa, mục lục, phụ lục)**: thay phần tự luận. Mẫu Word đã có:
+[docs/bao-cao/bao-cao-tong-hop.docx](../docs/bao-cao/bao-cao-tong-hop.docx), cách làm trong [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md)
+- [ ] Viết B.2 (Chương 2) theo khung của B.1; rà lại số liệu đã điền sẵn (số test, thử phá code, quy ước P(B→S))
+- [ ] Viết C.2 trong báo cáo (khoảng 2,5 trang, rút gọn từ `docs/reflection.md`), Kết luận, Tài liệu tham khảo
+- [ ] Điền bìa, bảng phân công, bảng khai báo công cụ AI (khớp `README.md` và `PROMPT_LOG.md`)
+- [ ] Tuần 6: chèn phần của từng người (`docs/bao-cao/phan/<ten>.docx`) vào file chính, gửi cả nhóm đọc chéo
+- [ ] Tuần 7: chốt số liệu sau lần merge mã cuối, chạy checklist mục 7 của hướng dẫn 08, xuất PDF
 
 ## Tuần 7–8
 - [ ] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`

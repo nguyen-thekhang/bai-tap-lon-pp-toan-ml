@@ -72,5 +72,7 @@ Vì sao δ quá nhỏ làm sai số tăng trở lại?
 ## Tuần 6–8
 - [ ] Hỗ trợ Khang phần logistic trong pipeline C1
 - [ ] Viết phản tư Ch3 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
+- [ ] Báo cáo: viết B.3 (Chương 3, khoảng 3 trang) theo khung của B.1, gửi Anh Hoàng file
+      `docs/bao-cao/phan/tri.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
 - [ ] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
 - [ ] Ôn vấn đáp: mọi hàm Ch3, ít nhất `inverse_gj` của Ch1 và `gradient_descent` của Ch5

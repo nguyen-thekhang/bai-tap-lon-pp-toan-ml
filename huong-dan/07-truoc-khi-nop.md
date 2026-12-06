@@ -16,6 +16,8 @@
 - [ ] `chapters/ch4_probability/selfstudy.md`: tóm lược 1–2 trang + 3–5 câu hỏi tự đặt
 - [ ] `PROMPT_LOG.md`: bảng thống kê điền đủ 6 chương; mục nào cũng đủ các dòng
 - [ ] Phần C1 (`integration/`) chạy được; Phần C2 và báo cáo PDF nằm trong `docs/`
+- [ ] Báo cáo bài tập lớn: đạt checklist trong [08-viet-bao-cao.md](08-viet-bao-cao.md) mục 7, PDF nằm trong
+      `docs/bao-cao/`
 - [ ] Đã hỏi giảng viên cách hiểu “2 bài VD Chương 5”, cập nhật `chapters/ch5_optimization/spec.md`, bỏ dòng ⚠
 
 **README.md**
@@ -52,6 +54,7 @@ Làm như mọi việc khác: nhánh riêng, rồi mở PR.
 git switch main && git pull
 git switch -c docs/xoa-huong-dan
 git rm -r huong-dan
+git rm -r docs/bao-cao/phan      # bản nháp từng người, nếu còn
 git grep -n "huong-dan"        # tìm chỗ còn nhắc tới thư mục này
 ```
 

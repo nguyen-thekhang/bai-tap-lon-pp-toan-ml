@@ -23,6 +23,7 @@ Ba nơi, ba việc khác nhau:
 | 5 | [05-pull-request-va-review.md](05-pull-request-va-review.md) | Khi xong một việc, hoặc khi được gán phản biện |
 | 6 | [06-loi-thuong-gap.md](06-loi-thuong-gap.md) | Khi gặp lỗi |
 | 7 | [07-truoc-khi-nop.md](07-truoc-khi-nop.md) | Tuần 7–8 |
+| 8 | [08-viet-bao-cao.md](08-viet-bao-cao.md) | Khi chương mình xong: viết phần báo cáo Word, ai viết phần nào, cách ghép file |
 
 ## Tra nhanh: “Tôi muốn…”
 
@@ -38,6 +39,7 @@ Ba nơi, ba việc khác nhau:
 | bị conflict khi merge | 02, mục 5 |
 | phản biện PR của bạn | 05, mục 5 |
 | `pytest` báo lỗi lạ, in tiếng Việt bị lỗi | 06 |
+| viết phần của mình trong báo cáo | 08, mục 2–5 |
 
 ## Tóm tắt 1 trang (in ra dán cạnh máy)
 
