@@ -141,6 +141,42 @@
 - Bài học: (1) test xanh toàn bộ chưa chứng minh bộ test mạnh; (2) mỗi “điểm đặc biệt” nêu ở bước phân tích phải có
   ít nhất một đáp án đối chiếu nhắm đúng vào nó (đề xuất thêm vào RULES mục 7)
 
+### [Ch1-05] T0 – Phân tích 8 bài còn lại của Chương 1
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0
+- Mục tiêu: phân tích (chưa viết code) các bài còn lại: phép toán ma trận, nhận dạng dạng ma trận, định thức Laplace
+  và đo thời gian, nghịch đảo bằng phụ hợp, đề mẫu tìm m, phương trình ma trận và Aᵏ, 2 bài tự đặt (hệ phương trình
+  có tham số, hồi quy tuyến tính bằng hệ phương trình chuẩn)
+- Prompt: Khang: “phần tôi hoàn thành chưa” → “Làm tiếp ngay”. AI chạy T0 cho từng bài theo
+  `flow/prompt_templates.md`, ghi vào mục 2 của 8 hồ sơ mới trong `chapters/ch1_linear_algebra/bai/`
+- Kết quả AI: dạng toán, công thức, shape, giả định cho từng bài. Các điểm phải chốt mà AI tự nêu: cộng ma trận phải
+  chặn broadcasting (R2); ma trận không vuông thì các hàm nhận dạng trả `False` thay vì báo lỗi; “det = 0” với số thực
+  không so với ngưỡng cố định được (det có thang đo max|aᵢⱼ|ⁿ) nên kiểm tra khả nghịch bằng rank với cùng `tol` như
+  `inverse_gj`; adj(A) = Cᵀ dễ quên chuyển vị nên phải test bằng ma trận không đối xứng; phương trình (X − A)Aᵀ = B
+  phải nhân (Aᵀ)⁻¹ bên phải; hệ phương trình chuẩn bình phương số điều kiện
+- Kiểm chứng: đề cương không cho số liệu của đề “tìm m” và “(X − A)Aᵀ = B” → AI tự chọn số liệu và ghi rõ là suy đoán.
+  Đối chiếu slide: ⏳ Khang
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: mục 2 của 8 hồ sơ
+- Bài học: với bài đo thời gian, bước phân tích buộc phải ước lượng trước n tối đa (Laplace n = 9 khoảng 10⁶ lời gọi),
+  tránh chạy treo máy
+- ⚠ Lưu ý quy trình: như [Ch1-01], T0, T0b, T1 do cùng một phiên chạy liên tiếp; GATE 1 và GATE 3 chờ Khang
+
+### [Ch1-06] T0b – Hướng giải và đáp án đối chiếu cho 8 bài
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0b
+- Mục tiêu: các bước giải, hàm cần cài, thư viện được/bị cấm, **đáp án đối chiếu chốt trước khi có code**
+- Prompt: (cùng phiên với [Ch1-05]) chạy T0b trên phần phân tích
+- Kết quả AI: mục 3 của 8 hồ sơ; spec cho 13 hàm mới trong `spec.md` (`transpose`, `conj_transpose`, `add`,
+  `matrix_power`, 6 hàm `is_*`, `det_laplace`, `inverse_adjugate`, `classify_system`). Quyết định: `matrix_power` dùng
+  bình phương liên tiếp; `det_laplace` giữ kiểu int để chính xác; đề tìm m giải bằng nội suy Vandermonde + định lý
+  nghiệm hữu tỉ (không cần tính toán ký hiệu trong phần tự cài)
+- Kiểm chứng: toàn bộ 30 đáp án tính tay trong 8 bảng được soát lại bằng NumPy/SymPy (script ngoài repo, không dùng
+  `mlmath`) → 30/30 khớp. Commit hồ sơ và spec **trước** commit code
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: GATE 2 đủ điều kiện về nội dung; người chốt là Khang
+- Bài học: soát đáp án tính tay bằng oracle trước khi viết code rẻ hơn nhiều so với phát hiện ra test sai sau này
+
 ## Chương 2
 
 ### [Ch2-01] Sinh spec, test, mã và hồ sơ Chương 2 (phần của Anh Hoàng)
