@@ -313,3 +313,20 @@
 - Kết quả cuối: mục 1–3 của `integration/README.md`, commit trước code
 - Bài học: phụ thuộc giữa các chương (C1 cần Ch1, Ch2, Ch3, Ch5, Ch6) lộ ra ngay ở bước hướng giải; chỗ thiếu
   (Ch6) được ghi rõ là tạm thời thay vì âm thầm tự làm phần của người khác
+
+### [C1-02] T1 + test – Code mini-pipeline; kỳ vọng độ chính xác đặt theo cảm tính (AI chưa tốt)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T1, T5
+- Mục tiêu: viết `integration/pipeline.py` theo hướng giải [C1-01], test theo 9 đáp án đối chiếu
+- Prompt: (cùng phiên) chạy T1 với mục 1–3 của `integration/README.md`; viết `integration/test_pipeline.py`
+- Kết quả AI: pipeline chỉ dùng hàm `mlmath` (Ch1, Ch2, Ch3, Ch5); 14 test. Khớp scikit-learn: tỷ lệ phương sai
+  < 10⁻⁸, xác suất dự đoán 2,5·10⁻⁸; Newton trùng GD 8,9·10⁻⁸; `inverse_gj` trùng `np.linalg.inv`; độ phủ CI 95% qua
+  mô phỏng 571/600 = 95,2%
+- Kiểm chứng: đáp án 9 (“độ chính xác test > 0,75”) **không đạt**: thực tế 0,7333, scikit-learn cũng 0,7333 → code
+  đúng, **đáp án sai**
+- Nguyên nhân: ngưỡng 0,75 do AI đặt ở bước hướng giải mà không tính giới hạn Bayes và sai số theo cỡ mẫu test (90)
+- Prompt sửa lỗi: tính giới hạn Bayes bằng Monte Carlo (0,832), SE = 0,039; thay đáp án bằng khoảng
+  [Bayes − 3SE; Bayes + 3SE] và trung bình nhiều seed; ghi lỗi vào mục 8 của README, giữ dòng đáp án cũ
+- Kết quả cuối: 14 passed; toàn repo xem mục Ch1
+- Bài học: ngưỡng của kiểm tra thống kê phải được **tính** từ mô hình (giới hạn Bayes, SE), không đặt theo cảm giác.
+  Phải xem lại bằng oracle trước khi kết luận code sai: ở đây oracle cho cùng kết quả nên lỗi nằm ở đáp án
