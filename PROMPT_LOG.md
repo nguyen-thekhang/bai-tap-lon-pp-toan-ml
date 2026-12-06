@@ -295,3 +295,21 @@
 ## Chương 6
 
 ## Phần C
+
+### [C1-01] T0 + T0b – Phân tích và hướng giải mini-pipeline C1
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0, T0b
+- Mục tiêu: phân tích bài toán pipeline (chuẩn hóa → PCA → logistic bằng GD → MLE và khoảng tin cậy) trước khi viết
+  code; chốt hàm dùng lại của từng chương và bảng đáp án đối chiếu
+- Prompt: (cùng phiên “Làm tiếp ngay” với [Ch1-05]) chạy T0 rồi T0b cho Phần C1, ghi vào mục 1–3 của
+  `integration/README.md`
+- Kết quả AI: công thức và shape từng bước; 4 điểm phải chốt: (1) dấu tùy ý của vector riêng nên so xác suất dự đoán
+  với scikit-learn chứ không so hệ số; (2) scikit-learn mặc định chính quy hóa C = 1 nên phải đặt C rất lớn để so với
+  MLE; (3) Chương 6 chưa có hàm khoảng tin cậy nên tạm tính Wald CI bằng Hessian (Ch3) + `inverse_gj` (Ch1);
+  (4) dữ liệu tách được hoàn toàn thì MLE không tồn tại. Bảng 9 đáp án đối chiếu
+- Kiểm chứng: hàm dùng lại đều đã có trên `main` hoặc nhánh `khang/ch1-gauss` (`inverse_gj`) → nhánh C1 gộp nhánh Ch1.
+  Đối chiếu slide: ⏳ Khang
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: mục 1–3 của `integration/README.md`, commit trước code
+- Bài học: phụ thuộc giữa các chương (C1 cần Ch1, Ch2, Ch3, Ch5, Ch6) lộ ra ngay ở bước hướng giải; chỗ thiếu
+  (Ch6) được ghi rõ là tạm thời thay vì âm thầm tự làm phần của người khác
