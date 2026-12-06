@@ -35,22 +35,28 @@ Mã: `mlmath/ch1.py` · Hồ sơ: `chapters/ch1_linear_algebra/`
 
 **Cài đặt bắt buộc** (bản tự cài không dùng `@`, `np.dot`, `np.linalg.*`)
 - [x] `matmul` (pilot, đã xong)
-- [ ] `transpose`, `conj_transpose`, `add`, `matrix_power` (Aᵏ)
-- [ ] Nhận dạng: `is_row_echelon`, `is_upper_triangular`, `is_lower_triangular`, `is_diagonal`, `is_symmetric`, `is_hermitian`
-- [ ] Định thức 2 cách: `det_laplace` (đệ quy) và `det_triangular` (biến đổi sơ cấp, theo dõi dấu khi đổi hàng)
-- [ ] Đo thời gian 2 cách theo n, vẽ đồ thị để thấy khác biệt O(n!) và O(n³)
-- [ ] `rank` bằng biến đổi về dạng bậc thang
-- [ ] `inverse_gj` trên (A | I) **có chọn pivot**, và `inverse_adjugate` = adj(A)/det(A); báo “không khả nghịch” khi det(A) = 0
+- [x] `transpose`, `conj_transpose`, `add`, `matrix_power` (Aᵏ) · `bai/phep_toan_ma_tran.md`
+- [x] Nhận dạng: `is_row_echelon`, `is_upper_triangular`, `is_lower_triangular`, `is_diagonal`, `is_symmetric`, `is_hermitian` · `bai/nhan_dang_ma_tran.md`
+- [x] Định thức 2 cách: `det_laplace` (đệ quy) và `det_triangular` (biến đổi sơ cấp, theo dõi dấu khi đổi hàng)
+      · `bai/dinh_thuc_tam_giac.md`, `bai/dinh_thuc_laplace.md`
+- [x] Đo thời gian 2 cách theo n, vẽ đồ thị để thấy khác biệt O(n!) và O(n³) · `bai/do_thoi_gian_dinh_thuc.png`
+- [x] `rank` bằng biến đổi về dạng bậc thang (nhánh `khang/ch1-gauss`, hồ sơ `bai/hang_ma_tran.md`)
+- [x] `inverse_gj` trên (A | I) **có chọn pivot**, và `inverse_adjugate` = adj(A)/det(A); báo “không khả nghịch” khi det(A) = 0
+      · `bai/nghich_dao_gj.md`, `bai/nghich_dao_phu_hop.md`
 
 **Đề mẫu bài giảng**
-- [ ] A = [[1, 2, −1], [1, 2, 1], [2, 3, 0]]: khảo sát khả nghịch, tìm A⁻¹ (det A = 2)
-- [ ] Hạng của một ma trận 3×5 bằng biến đổi sơ cấp
-- [ ] Tìm m để ma trận 3×3 chứa m khả nghịch
-- [ ] Giải (X − A)·Aᵀ = B; tính Aᵏ của ma trận đường chéo
+- [x] A = [[1, 2, −1], [1, 2, 1], [2, 3, 0]]: khảo sát khả nghịch, tìm A⁻¹ (det A = 2) · trong `bai/nghich_dao_gj.md`
+- [x] Hạng của một ma trận 3×5 bằng biến đổi sơ cấp · `bai/hang_ma_tran.md` (đang dùng ma trận ví dụ, **thay bằng ma trận trong slide nếu có**)
+- [x] Tìm m để ma trận 3×3 chứa m khả nghịch · `bai/tim_m_kha_nghich.md` (ma trận nhóm tự chọn, **thay bằng ma trận trong slide nếu có**)
+- [x] Giải (X − A)·Aᵀ = B; tính Aᵏ của ma trận đường chéo · `bai/phuong_trinh_ma_tran.md` (số liệu nhóm tự chọn)
 
 **Tự đặt đề (≥ 2)**
-- [ ] Cơ bản: ma trận 4×4 có tham số, hoặc hệ phương trình có nghiệm duy nhất / vô nghiệm / vô số nghiệm
-- [ ] Ứng dụng ML: giải (XᵀX)w = Xᵀy của hồi quy tuyến tính bằng `inverse_gj` trên dữ liệu tự chọn, đối chiếu `np.linalg.lstsq`
+- [x] Cơ bản: ma trận 4×4 có tham số, hoặc hệ phương trình có nghiệm duy nhất / vô nghiệm / vô số nghiệm · `bai/tu_dat_he_phuong_trinh.md`
+- [x] Ứng dụng ML: giải (XᵀX)w = Xᵀy của hồi quy tuyến tính bằng `inverse_gj` trên dữ liệu tự chọn, đối chiếu `np.linalg.lstsq` · `bai/tu_dat_hoi_quy_tuyen_tinh.md`
+
+**Còn lại cho Chương 1 (chỉ mình làm được):** GATE 1 – đối chiếu mục 2 của 11 hồ sơ với slide, thay số liệu đề
+nếu slide khác; GATE 3 – tự giải thích code, trả lời câu tự kiểm tra ở mục 5 mỗi hồ sơ; viết lại 3 câu phản biện
+trong `analysis.md` bằng lời của mình; mở PR `khang/ch1-gauss`, gán Quốc Trí phản biện.
 
 **Kiểm chứng:** A·A⁻¹ ≈ I · det khớp `np.linalg.det` · det(AB) = det A · det B · rank khớp `np.linalg.matrix_rank` ·
 ma trận suy biến và gần suy biến · sai số theo số điều kiện · test tĩnh `ast` cấm hàm bị cấm (như `test_matmul.py`)
