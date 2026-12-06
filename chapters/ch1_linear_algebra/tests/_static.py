@@ -3,9 +3,16 @@ import ast
 import inspect
 import textwrap
 
+from mlmath import ch1
+
 # flow/RULES.md mục 4, Chương 1
 FORBIDDEN_CALLS = {"dot", "matmul", "einsum", "tensordot", "inner", "vdot",
                    "inv", "det", "solve", "matrix_rank", "matrix_power"}
+
+# Hàm tự cài của chính module được phép gọi theo tên trần, ví dụ matrix_power gọi matmul của nhóm.
+# Gọi qua thuộc tính (np.matmul, np.linalg.inv, A.dot) vẫn bị cấm.
+OWN_FUNCTIONS = {name for name, obj in vars(ch1).items()
+                 if inspect.isfunction(obj) and obj.__module__ == ch1.__name__}
 
 
 def forbidden_uses(*funcs) -> list[str]:
@@ -19,7 +26,8 @@ def forbidden_uses(*funcs) -> list[str]:
             if isinstance(node, ast.Attribute) and node.attr == "linalg":
                 found.append(f"{f.__name__}: np.linalg")
             if isinstance(node, ast.Call):
-                name = getattr(node.func, "attr", None) or getattr(node.func, "id", None)
-                if name in FORBIDDEN_CALLS:
-                    found.append(f"{f.__name__}: gọi {name}")
+                if isinstance(node.func, ast.Attribute) and node.func.attr in FORBIDDEN_CALLS:
+                    found.append(f"{f.__name__}: gọi .{node.func.attr}")
+                if isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_CALLS - OWN_FUNCTIONS:
+                    found.append(f"{f.__name__}: gọi {node.func.id}")
     return found
