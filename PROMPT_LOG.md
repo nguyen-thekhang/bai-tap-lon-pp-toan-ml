@@ -9,7 +9,7 @@
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
 | Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
-| Ch1 | | | | | | |
+| Ch1 | 8 | 5 | 1 (shape B trong [Ch1-05]) | 0 | 0 | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 4 | 1 | 1 | 1 | 0 | 2 (spec–mã lệch; môi trường kiểm thử) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
@@ -77,6 +77,144 @@
 - Bài học: phân biệt giá trị tối ưu duy nhất với nghiệm tối ưu duy nhất khi viết test.
 
 ## Chương 1
+
+### [Ch1-01] T0 – Phân tích 3 bài: inverse_gj, det_triangular, rank
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0
+- Mục tiêu: AI phân tích 3 bài “Cài đặt bắt buộc” của Chương 1 (nghịch đảo Gauss–Jordan, định thức về dạng tam giác,
+  hạng bằng dạng bậc thang) **trước khi viết code**: dạng toán, định nghĩa, công thức, shape, giả định
+- Prompt: sau khi AI đề xuất làm theo thứ tự `inverse_gj` → `det_triangular` → `rank` (vì 3 hàm này đang trễ hạn bàn
+  giao cho Anh Hoàng và Thái Tuấn), Khang trả lời: “làm giúp tôi đi”, rồi “làm giúp tôi xong, giải thích lại cho tôi
+  từng phần như giảng bài”. AI tự chạy bước T0 cho từng bài theo `flow/prompt_templates.md`.
+- Kết quả AI: mục 2 của 3 hồ sơ trong `chapters/ch1_linear_algebra/bai/`. Đã tách phần đọc được từ đề với phần suy
+  đoán (ngưỡng “bằng 0” cho cả 3 bài; số liệu đề mẫu hạng 3×5 không có trong file phân công nên AI tự chọn ma trận ví dụ)
+- Kiểm chứng: det đề mẫu = 2 bằng khai triển theo hàng 1; pivot cột 2 của đề mẫu bằng 0 sau khi khử (tính tay);
+  hạng ma trận ví dụ = 2 (tính tay). Đối chiếu với slide: ⏳ Khang
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: phân tích dùng cho bước 3 (hướng giải)
+- Bài học: T0 làm lộ ngay hai điểm mà nếu bảo AI “viết hàm nghịch đảo” sẽ bị bỏ qua: (1) đề mẫu **bắt buộc** đổi hàng
+  ở cột 2; (2) với `det` thì suy biến là kết quả hợp lệ (trả 0), còn với `inverse` là lỗi (`ValueError`)
+- ⚠ Lưu ý quy trình: T0, T0b, T1 do **cùng một phiên** Claude Code chạy liên tiếp. GATE 1 (đối chiếu slide) và
+  GATE 3 (tự giải thích code) **chưa có người kiểm tra**, Khang phải tự làm trước khi mở PR
+
+### [Ch1-02] T0b – Hướng giải và đáp án đối chiếu cho 3 bài
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0b
+- Mục tiêu: các bước giải, hàm cần cài, thư viện được/bị cấm, cách kiểm tra kết quả, **đáp án đối chiếu chốt trước khi
+  có code**
+- Prompt: (cùng phiên với [Ch1-01]) chạy T0b trên phần phân tích đã chốt
+- Kết quả AI: mục 3 của 3 hồ sơ + 3 mục spec trong `chapters/ch1_linear_algebra/spec.md`. Quyết định chung: ngưỡng
+  **tương đối** tol·max|aᵢⱼ|; 4 hàm phụ dùng chung (`_as_square`, `_working_copy`, `_threshold`, `_pivot_row`);
+  `rank` dùng `tol` mặc định lớn hơn (1e-10) vì sai số tích lũy
+- Kiểm chứng: bảng đáp án lấy từ nguồn độc lập với code sẽ viết: tính tay (2×2, adj/det đề mẫu, chạy tay khử Gauss
+  đề mẫu ra det = 2), `np.linalg.inv/det/matrix_rank` (chỉ trong test), tính chất (A·A⁻¹ = I, det(AB) = det A·det B,
+  rank A = rank Aᵀ) → ĐÚNG (chờ Khang xác nhận)
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: GATE 2 đủ điều kiện về mặt nội dung; người chốt là Khang
+- Bài học: viết bảng đáp án trước buộc phải quyết định sớm `det` của ma trận suy biến trả về gì, và ma trận thang đo
+  rất nhỏ (1e-14·I) có được coi là khả nghịch không
+
+### [Ch1-03] T1 – Viết code inverse_gj, det_triangular, rank
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T1
+- Mục tiêu: viết 3 hàm + hàm phụ dùng chung theo đúng hướng giải đã chốt ở [Ch1-02], không dùng hàm bị cấm
+- Prompt: (cùng phiên với [Ch1-01]) chạy T1 với hướng giải, spec và bảng đáp án ở mục 3 của 3 hồ sơ
+- Kết quả AI: `mlmath/ch1.py`: `_as_square`, `_working_copy`, `_threshold`, `_pivot_row`, `inverse_gj`,
+  `det_triangular`, `rank` (phần code mỗi hàm 16–19 dòng, còn lại là docstring); 3 script giải bài trong `bai/`
+- Kiểm chứng: doctest 4/4; script trên số liệu đề cho det = 2, 2·A⁻¹ = adj A, rank = 2, khớp đáp án đã chốt;
+  test viết ở bước 7: `pytest` 74 passed → ĐÚNG
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: commit `ch1: implement inverse_gj, det_triangular, rank with partial pivoting`
+- Bài học: hàm phụ dùng chung (`_pivot_row`, `_threshold`) giúp 3 hàm ngắn và cùng một quy ước ngưỡng
+
+### [Ch1-04] Thử phá code: bộ test của rank thiếu một trường hợp (AI chưa tốt)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T5 (phản biện bộ test, làm bằng thử phá code)
+- Mục tiêu: kiểm tra bộ test có bắt được lỗi không, bằng 10 lỗi giả (`chapters/ch1_linear_algebra/mutation_check.py`)
+- Prompt: (cùng phiên) tạo lỗi giả cho từng bước quan trọng của 3 thuật toán, chạy lại test
+- Kết quả AI: lần đầu **1/10 lỗi giả sống sót**: M7, `rank` tìm pivot từ hàng `c` thay vì hàng `r`
+- Kiểm chứng: không test nào có ma trận mà cột bị bỏ qua làm r < c → SAI (bộ test thiếu, code vẫn đúng)
+- Nguyên nhân: bảng đáp án ở bước hướng giải ([Ch1-02]) không có dòng nào nhắm vào “bỏ cột, giữ hàng”, dù bước phân
+  tích ([Ch1-01]) đã nêu đó là điểm đặc biệt
+- Prompt sửa lỗi: thêm đáp án 10 [[1, 1, 0], [0, 0, 1], [0, 0, 0]] → hạng 2 và `test_skipped_column_keeps_row`
+- Kết quả cuối: 0/10 sống sót, 74 passed
+- Bài học: (1) test xanh toàn bộ chưa chứng minh bộ test mạnh; (2) mỗi “điểm đặc biệt” nêu ở bước phân tích phải có
+  ít nhất một đáp án đối chiếu nhắm đúng vào nó (đề xuất thêm vào RULES mục 7)
+
+### [Ch1-05] T0 – Phân tích 8 bài còn lại của Chương 1
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0
+- Mục tiêu: phân tích (chưa viết code) các bài còn lại: phép toán ma trận, nhận dạng dạng ma trận, định thức Laplace
+  và đo thời gian, nghịch đảo bằng phụ hợp, đề mẫu tìm m, phương trình ma trận và Aᵏ, 2 bài tự đặt (hệ phương trình
+  có tham số, hồi quy tuyến tính bằng hệ phương trình chuẩn)
+- Prompt: Khang: “phần tôi hoàn thành chưa” → “Làm tiếp ngay”. AI chạy T0 cho từng bài theo
+  `flow/prompt_templates.md`, ghi vào mục 2 của 8 hồ sơ mới trong `chapters/ch1_linear_algebra/bai/`
+- Kết quả AI: dạng toán, công thức, shape, giả định cho từng bài. Các điểm phải chốt mà AI tự nêu: cộng ma trận phải
+  chặn broadcasting (R2); ma trận không vuông thì các hàm nhận dạng trả `False` thay vì báo lỗi; “det = 0” với số thực
+  không so với ngưỡng cố định được (det có thang đo max|aᵢⱼ|ⁿ) nên kiểm tra khả nghịch bằng rank với cùng `tol` như
+  `inverse_gj`; adj(A) = Cᵀ dễ quên chuyển vị nên phải test bằng ma trận không đối xứng; phương trình (X − A)Aᵀ = B
+  phải nhân (Aᵀ)⁻¹ bên phải; hệ phương trình chuẩn bình phương số điều kiện
+- Kiểm chứng: đề cương không cho số liệu của đề “tìm m” và “(X − A)Aᵀ = B” → AI tự chọn số liệu và ghi rõ là suy đoán.
+  Đối chiếu slide: ⏳ Khang
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: mục 2 của 8 hồ sơ
+- Bài học: với bài đo thời gian, bước phân tích buộc phải ước lượng trước n tối đa (Laplace n = 9 khoảng 10⁶ lời gọi),
+  tránh chạy treo máy
+- ⚠ Lưu ý quy trình: như [Ch1-01], T0, T0b, T1 do cùng một phiên chạy liên tiếp; GATE 1 và GATE 3 chờ Khang
+
+### [Ch1-06] T0b – Hướng giải và đáp án đối chiếu cho 8 bài
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T0b
+- Mục tiêu: các bước giải, hàm cần cài, thư viện được/bị cấm, **đáp án đối chiếu chốt trước khi có code**
+- Prompt: (cùng phiên với [Ch1-05]) chạy T0b trên phần phân tích
+- Kết quả AI: mục 3 của 8 hồ sơ; spec cho 13 hàm mới trong `spec.md` (`transpose`, `conj_transpose`, `add`,
+  `matrix_power`, 6 hàm `is_*`, `det_laplace`, `inverse_adjugate`, `classify_system`). Quyết định: `matrix_power` dùng
+  bình phương liên tiếp; `det_laplace` giữ kiểu int để chính xác; đề tìm m giải bằng nội suy Vandermonde + định lý
+  nghiệm hữu tỉ (không cần tính toán ký hiệu trong phần tự cài)
+- Kiểm chứng: toàn bộ 30 đáp án tính tay trong 8 bảng được soát lại bằng NumPy/SymPy (script ngoài repo, không dùng
+  `mlmath`) → 30/30 khớp. Commit hồ sơ và spec **trước** commit code
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: GATE 2 đủ điều kiện về nội dung; người chốt là Khang
+- Bài học: soát đáp án tính tay bằng oracle trước khi viết code rẻ hơn nhiều so với phát hiện ra test sai sau này
+
+### [Ch1-07] T1 – Viết 13 hàm và 8 script; phát hiện lỗi shape trong phân tích (AI sai)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T1
+- Mục tiêu: viết code theo đúng hướng giải đã chốt ở [Ch1-06], không dùng hàm bị cấm
+- Prompt: (cùng phiên với [Ch1-05]) chạy T1 với spec, hướng giải và bảng đáp án ở mục 3 của 8 hồ sơ
+- Kết quả AI: 13 hàm trong `mlmath/ch1.py` (phần code mỗi hàm 3–16 dòng, còn lại là docstring), hàm phụ `_minor`,
+  `_is_square`, `_leading_index`, `_det_laplace_rec`; 8 script trong `bai/`; 2 hình (thời gian định thức, sai số theo
+  số điều kiện)
+- Kiểm chứng: doctest 17/17; chạy 8 script, mọi kết quả khớp bảng đáp án (det đề mẫu = 2, adj khớp tính tay,
+  det A(m) = m³ − 3m + 2, X của (X − A)Aᵀ = B thế lại sai số 0, hồi quy khớp `lstsq` tới 6·10⁻¹⁴) → ĐÚNG
+- **Lỗi phát hiện ở bước này (AI sai ở bước phân tích [Ch1-05]):** bài phương trình ma trận, phần phân tích ghi
+  “B và X cùng shape m×n (B không cần vuông)”, bảng đáp án [Ch1-06] có dòng “A 4×4, B 3×4”. Khi ghép
+  `add(A, matmul(B, At_inv))`, `add` tự cài (không broadcasting) đòi hai ma trận cùng shape, lộ ra X − A buộc X cùng cỡ A
+  nên B phải n×n
+- Nguyên nhân: T0 suy shape từ vế phải B·(Aᵀ)⁻¹ mà bỏ qua phép trừ X − A ở vế trái (rủi ro R2)
+- Prompt sửa lỗi: quay về bước 2, 3 của hồ sơ `phuong_trinh_ma_tran.md`: giữ dòng sai có gạch ngang và ghi chú, sửa
+  bảng đáp án (B 4×4; thêm dòng B 3×2 phải báo lỗi); `solve_X` kiểm tra `B.shape == A.shape`
+- Kết quả cuối: commit `ch1: implement 13 remaining functions and 8 problem scripts`
+- Bài học: khi phân tích shape phải kiểm tra **mọi** phép toán trong phương trình, kể cả vế trái. Hàm tự cài chặn
+  broadcasting (`add`) giúp lộ lỗi shape mà `A + B` của NumPy có thể che
+
+### [Ch1-08] Test và thử phá code cho 13 hàm; bộ kiểm tra tĩnh báo nhầm (AI chưa tốt)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T5 (phản biện bộ test, làm bằng thử phá code)
+- Mục tiêu: test theo từng dòng của 8 bảng đáp án; mở rộng `mutation_check.py`
+- Prompt: (cùng phiên) viết test cho từng hàm và 3 bài ghép; tạo lỗi giả cho từng bước quan trọng; chạy lại test
+- Kết quả AI: 6 file test mới, 133 test (Chương 1 tổng 207). Lần chạy đầu: 205/206 pass, 1 test tĩnh đỏ
+  `matrix_power: gọi matmul`
+- Kiểm chứng: `matmul` ở đây là hàm **tự cài** của nhóm, không phải `np.matmul` → test tĩnh SAI (code đúng)
+- Nguyên nhân: `tests/_static.py` (viết cho pilot, một hàm đơn lẻ) cấm theo **tên** hàm, không phân biệt `np.matmul`
+  với `matmul` của `mlmath.ch1`. Từ khi các hàm dùng lại nhau thì báo nhầm
+- Prompt sửa lỗi: chỉ cho phép gọi tên trần của hàm định nghĩa trong `mlmath.ch1`; gọi qua thuộc tính (`np.matmul`,
+  `A.dot`, `np.linalg.inv`) vẫn cấm; thêm `test_static_checker_still_catches_violations` chứng minh bộ kiểm tra vẫn bắt
+  được 4 kiểu vi phạm
+- Kết quả cuối: 207 test Chương 1 pass, toàn repo 388 passed. Thử phá code 25 lỗi giả (10 cũ + 15 mới): **0/25 sống
+  sót ngay lần đầu**. Điểm yếu: M8, M14, M18 mỗi lỗi chỉ bị đúng 1 test bắt; M25 (lén dùng `np.matmul`) chỉ bị test tĩnh bắt
+- Bài học: (1) sửa một test cho xanh phải kèm bằng chứng test đó vẫn còn tác dụng; (2) bộ kiểm tra viết cho một hàm
+  đơn lẻ cần xem lại khi các hàm bắt đầu gọi nhau
 
 ## Chương 2
 
