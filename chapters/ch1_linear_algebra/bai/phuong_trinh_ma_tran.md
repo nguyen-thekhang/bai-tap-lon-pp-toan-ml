@@ -21,8 +21,9 @@
   (X − A)·Aᵀ·(Aᵀ)⁻¹ = B·(Aᵀ)⁻¹ ⇒ **X = A + B·(Aᵀ)⁻¹**.
 - **Hay nhầm:** phép nhân ma trận không giao hoán, nên phải nhân (Aᵀ)⁻¹ **bên phải** (không phải bên trái) và giữ đúng
   thứ tự B·(Aᵀ)⁻¹. Viết thành (Aᵀ)⁻¹·B là sai.
-- **Shape:** A n×n; B và X cùng shape m×n (B không cần vuông). Nghiệm duy nhất khi A khả nghịch. A suy biến thì
-  phương trình vô nghiệm hoặc vô số nghiệm; bài này chỉ xét trường hợp khả nghịch và báo lỗi nếu không.
+- **Shape:** ~~A n×n; B và X cùng shape m×n (B không cần vuông).~~ **Sai, sửa ở bước 4 (xem mục 8):** X − A chỉ xác
+  định khi X cùng cỡ với A, nên X là n×n và B = (X − A)·Aᵀ cũng **phải là n×n**. Nghiệm duy nhất khi A khả nghịch.
+  A suy biến thì phương trình vô nghiệm hoặc vô số nghiệm; bài này chỉ xét trường hợp khả nghịch và báo lỗi nếu không.
 - **Lũy thừa ma trận chéo:** D = diag(d₁, …, dₙ) thì Dᵏ = diag(d₁ᵏ, …, dₙᵏ) (chứng minh quy nạp: tích hai ma trận chéo
   là ma trận chéo của tích từng phần tử).
 
@@ -37,7 +38,7 @@
 ## 3. Hướng giải (template T0b) · GATE 2
 
 **Các bước giải:**
-1. Kiểm tra shape: A vuông, số cột của B bằng n.
+1. Kiểm tra shape: A vuông n×n, B **cùng shape (n, n)** (sửa ở bước 4, ban đầu ghi “số cột của B bằng n”).
 2. At = transpose(A); At_inv = inverse_gj(At) (A suy biến thì `inverse_gj` báo `ValueError`).
 3. X = add(A, matmul(B, At_inv)).
 4. Kiểm tra: R = matmul(add(X, −A), At) phải bằng B.
@@ -58,12 +59,12 @@ X = [[−0,5, 3, −1,5], [−0,5, 3, 1,5], [4, 2, 0]].
 |---|---|---|---|
 | 1 | Tính tay | (a) | X = [[−4, 5], [−5, 10]] |
 | 2 | Tính tay | (b) | X = [[−0,5, 3, −1,5], [−0,5, 3, 1,5], [4, 2, 0]] |
-| 3 | Thư viện oracle | A 4×4 ngẫu nhiên, B 3×4 ngẫu nhiên | X bằng A + B·`np.linalg.inv`(Aᵀ), sai số 1e-8 |
+| 3 | Thư viện oracle | A 4×4 ngẫu nhiên, B 4×4 ngẫu nhiên *(ban đầu ghi B 3×4, sửa ở bước 4)* | X bằng A + B·`np.linalg.inv`(Aᵀ), sai số 1e-8 |
 | 4 | Tính chất | mọi trường hợp | (X − A)·Aᵀ = B |
 | 5 | Tính tay | D⁵ với D = diag(2, −1, 3) | diag(32, −1, 243) |
 | 6 | Biên | D⁰; diag có phần tử 0 | I; phần tử 0 giữ 0 |
 | 7 | Lỗi | A = [[1, 2], [2, 4]] (suy biến) | `ValueError` |
-| 8 | Lỗi | B có số cột khác n | `ValueError` |
+| 8 | Lỗi | B khác shape (n, n), ví dụ B 3×2 với A 2×2 *(sửa ở bước 4)* | `ValueError` |
 
 ## 4. Code (template T1)
 _(điền sau khi có code)_
