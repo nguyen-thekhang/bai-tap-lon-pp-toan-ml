@@ -22,6 +22,13 @@ import numpy as np
 from numpy.typing import ArrayLike
 
 from mlmath.ch1 import matmul
+<<<<<<< HEAD
+=======
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from matplotlib.figure import Figure
+>>>>>>> origin/main
 
 DEFAULT_TOL = 1e-10
 
@@ -31,6 +38,10 @@ DEFAULT_TOL = 1e-10
 # ======================================================================================
 
 def _as_matrix(X: ArrayLike, name: str) -> np.ndarray:
+<<<<<<< HEAD
+=======
+    """Chuyển đầu vào thành mảng và kiểm tra là ma trận 2 chiều."""
+>>>>>>> origin/main
     X = np.asarray(X)
     if X.ndim != 2:
         raise ValueError(f"{name} phải là ma trận 2 chiều, nhận ndim={X.ndim}")
@@ -38,6 +49,10 @@ def _as_matrix(X: ArrayLike, name: str) -> np.ndarray:
 
 
 def _as_vector(x: ArrayLike, name: str) -> np.ndarray:
+<<<<<<< HEAD
+=======
+    """Chuyển đầu vào thành mảng và kiểm tra là vector 1 chiều."""
+>>>>>>> origin/main
     x = np.asarray(x)
     if x.ndim != 1:
         raise ValueError(f"{name} phải là vector 1 chiều, nhận ndim={x.ndim}")
@@ -45,6 +60,10 @@ def _as_vector(x: ArrayLike, name: str) -> np.ndarray:
 
 
 def _as_square(A: ArrayLike, name: str) -> np.ndarray:
+<<<<<<< HEAD
+=======
+    """Chuyển đầu vào thành ma trận và kiểm tra là ma trận vuông."""
+>>>>>>> origin/main
     A = _as_matrix(A, name)
     if A.shape[0] != A.shape[1]:
         raise ValueError(f"{name} phải là ma trận vuông, nhận shape={A.shape}")
@@ -62,7 +81,11 @@ def _scale(X: np.ndarray) -> float:
     return float(np.max(np.abs(X))) if X.size else 0.0
 
 
+<<<<<<< HEAD
 def _inner(a: np.ndarray, b: np.ndarray):
+=======
+def _inner(a: np.ndarray, b: np.ndarray) -> complex:
+>>>>>>> origin/main
     """⟨a, b⟩ = Σ conj(a_i)·b_i (không dùng np.vdot/np.dot)."""
     return np.sum(np.conj(a) * b)
 
@@ -135,6 +158,10 @@ def _det(A: np.ndarray) -> float:
 
 
 def _check_hermitian(W: np.ndarray, name: str = "A") -> None:
+<<<<<<< HEAD
+=======
+    """Báo ValueError nếu W không đối xứng (Hermite) theo ngưỡng tương đối."""
+>>>>>>> origin/main
     if np.max(np.abs(W - np.conj(W.T)), initial=0.0) > 1e-10 * max(1.0, _scale(W)):
         raise ValueError(f"{name} không đối xứng (Hermite)")
 
@@ -237,7 +264,11 @@ def unit_ball_points(p: float, n: int = 720) -> np.ndarray:
     return pts
 
 
+<<<<<<< HEAD
 def plot_unit_balls(ps=(1, 1.5, 2, 4, math.inf), path: str | None = None, n: int = 720):
+=======
+def plot_unit_balls(ps=(1, 1.5, 2, 4, math.inf), path: str | None = None, n: int = 720) -> "Figure":
+>>>>>>> origin/main
     """Vẽ hình cầu đơn vị trong ℝ² cho nhiều chuẩn; lưu ra `path` nếu có. Trả về figure matplotlib."""
     import matplotlib.pyplot as plt
 

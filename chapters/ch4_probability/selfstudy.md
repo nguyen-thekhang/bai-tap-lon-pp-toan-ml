@@ -10,8 +10,8 @@
 ### Vector ngẫu nhiên, hiệp phương sai, chuẩn nhiều chiều
 
 ## 2. Câu hỏi tự đặt (3–5) kèm trả lời
-1. **Hỏi:**
-   **Đáp:**
+1. **Hỏi (Hồ Bảo):** Nếu X ~ Poisson(λ) và quan sát mẫu độc lập x1..xn, vì sao MLE của λ là trung bình mẫu, và điều gì xảy ra khi mẫu toàn số 0?
+   **Đáp:** log-likelihood ℓ(λ) = −nλ + (Σxi) ln λ − Σ ln(xi!), đạo hàm bằng 0 cho λ̂ = x̄; mẫu toàn 0 cho λ̂ = 0 ở biên không gian tham số.
 
 ## 3. Nguồn đã đối chiếu
 - 

@@ -1,9 +1,60 @@
 # A3. Mẫu prompt
 
 Cách dùng: copy mẫu, thay phần `[...]`, dán vào AI **sau khi** AI đã nhận `RULES.md`.
-Ghi prompt thực tế vào `PROMPT_LOG.md` kèm mã mẫu (T1, T2, ...).
+Ghi prompt thực tế vào `PROMPT_LOG.md` kèm mã mẫu (T0, T1, ...).
+
+| Bước flow | Template |
+|---|---|
+| 2. Phân tích bài toán | **T0** |
+| 3. Phân tích hướng giải | **T0b** |
+| 4. Viết code | T1 |
+| 5. Hiểu code | T2 |
+| 8. Gỡ lỗi | T3 |
+| 9. Làm sạch | T4 |
+| Kiểm tra bộ test, đề tự đặt, tự học | T5, T6, T7 |
 
 ---
+
+## T0. Phân tích bài toán (bước 2, CHƯA viết code)
+
+```text
+Vai trò: trợ giảng môn Phương pháp toán cho Máy học. Tuân thủ RULES.md.
+
+Đề bài (chép nguyên văn):
+[dán đề + số liệu]
+
+Bối cảnh: bài thuộc phần [Chương N – tên chương] của học phần. [Nếu có: trích định nghĩa/công thức trong slide.]
+
+Yêu cầu: CHỈ phân tích, KHÔNG viết code, KHÔNG giải ra đáp án.
+1. Đây là dạng bài toán gì? Thuộc kiến thức nào của học phần?
+2. Xác định các đại lượng: ký hiệu, ý nghĩa, shape/kích thước, đơn vị.
+3. Viết mô hình toán / công thức sẽ dùng (hàm mục tiêu, ràng buộc, phương trình...).
+4. Các giả định và điều kiện áp dụng. Đề có điểm nào đặc biệt cần xử lý (vd. không cân bằng, suy biến)?
+5. Chỗ nào dễ nhầm quy ước? (gradient cột/hàng, ddof, chiều ma trận chuyển cơ sở...)
+6. Tách riêng: điều đọc được từ đề / điều bạn đang suy đoán.
+```
+
+> Người làm **đối chiếu với bài giảng** (GATE 1) và ghi nhận xét: AI đúng ở đâu, sai hoặc thiếu ở đâu.
+
+## T0b. Phân tích hướng giải (bước 3, CHƯA viết code)
+
+```text
+Phân tích bài toán đã được nhóm xác nhận như sau:
+[dán phần phân tích đã sửa sau GATE 1]
+
+Yêu cầu: CHỈ nêu hướng giải, KHÔNG viết code.
+1. Các bước giải, đánh số. Bước nào cần một hàm tự cài? Đặt tên và chữ ký dự kiến cho từng hàm
+   (input/output, shape).
+2. Được dùng lại hàm tự cài nào của chương trước? Thư viện nào bị cấm / được phép cho bài này:
+   [dán danh sách hàm bị cấm của chương từ RULES.md mục 4].
+3. Kết quả cuối cần trình bày gồm những gì, diễn giải ý nghĩa ra sao?
+4. Cách KIỂM TRA kết quả từ nguồn độc lập với code sẽ viết: ví dụ nhỏ tính tay, công thức đóng,
+   hàm thư viện làm oracle, tính chất toán học phải thỏa.
+5. Các trường hợp biên cần xử lý và rủi ro số học.
+```
+
+> Sau bước này người làm **chốt** spec và **đáp án đối chiếu**, ghi vào hồ sơ bài toán (GATE 2). Đáp án phải có
+> **trước** khi AI viết code.
 
 ## T1. Sinh hàm mới
 
@@ -14,11 +65,14 @@ Bối cảnh: tôi đang cài đặt [tên phương pháp] từ đầu trong mlm
 chỉ dùng NumPy cơ bản. KHÔNG dùng: [danh sách hàm bị cấm].
 Được dùng lại: [hàm tự cài của chương trước, nếu có].
 
-Spec (đã chốt, không tự thay đổi):
-[dán nội dung spec.md của hàm: công thức, input/shape/dtype, output, biên, Raises]
+Hướng giải đã chốt (bước [k] trong các bước giải):
+[dán phần hướng giải sau GATE 2]
 
-Test đã có (hàm của bạn phải pass):
-[dán file test hoặc liệt kê test case]
+Spec (đã chốt, không tự thay đổi):
+[dán spec của hàm: công thức, input/shape/dtype, output, biên, Raises]
+
+Đáp án đối chiếu nhóm đã có (để bạn biết kết quả phải đạt, KHÔNG dùng để "chỉnh" code cho khớp):
+[liệt kê vài cặp input → output kỳ vọng]
 
 Yêu cầu:
 1. TRƯỚC khi viết mã: nhắc lại công thức + shape, nêu giả định, quy ước, các bước thuật toán.

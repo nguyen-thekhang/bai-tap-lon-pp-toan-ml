@@ -6,10 +6,18 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 
 | Họ tên | MSSV | GitHub | Phụ trách chính | Tỷ lệ tham gia (%) |
 |---|---|---|---|---|
+<<<<<<< HEAD
 | Khang (trưởng nhóm) | | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
 | Anh Hoàng | | `sklshiro12345-create` | Chương 2, Phần C2, báo cáo PDF | |
 | Quốc Trí | | | Chương 3, Chương 5 | |
 | Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6, video | |
+=======
+| NGUYỄN THẾ KHANG|068207001032 | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
+| Anh Hoàng |056207001229 | `anhhoang1212` | Chương 2, Phần C2, báo cáo PDF | |
+| Quốc Trí | | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
+| Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6 | |
+| Hồ Bảo | | `baoho545-debug` | Chương 5, pilot lần 2 | |
+>>>>>>> origin/main
 | **Tổng** | | | | **100%** |
 
 > Điểm cá nhân = điểm nhóm × tỷ lệ tham gia. Chi tiết phân công và lịch: [phan-cong/](phan-cong/README.md).
@@ -18,8 +26,16 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 
 | Công cụ | Phiên bản / model | Dùng cho việc gì | Người dùng |
 |---|---|---|---|
+<<<<<<< HEAD
 | Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul` | |
 | Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
+=======
+| Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul`, Chương 1, Phần C.1, mẫu báo cáo | Khang |
+| Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
+| Claude | _(Quốc Trí điền phiên bản)_ | Mã, test, hồ sơ bài Chương 3 | Quốc Trí |
+| Muse | Không có số phiên bản công khai | Pilot lần 2, Chương 5 | Hồ Bảo |
+| _(chưa dùng)_ | | Chương 4, Chương 6 | Thái Tuấn |
+>>>>>>> origin/main
 
 Toàn bộ prompt nằm trong [PROMPT_LOG.md](PROMPT_LOG.md).
 
@@ -58,7 +74,7 @@ Bỏ qua test chậm: `pytest -m "not slow"`.
 │   └── chN_xxx/              # spec.md, tests/, prompts.md, analysis.md (ch4 có thêm selfstudy.md)
 ├── integration/              # PHẦN C1 – mini-pipeline
 ├── notebooks/                # Thử nghiệm, vẽ hình
-└── docs/                     # Báo cáo PDF tổng hợp, reflection (Phần C2)
+└── docs/                     # bao-cao/ (mẫu Word, báo cáo PDF nộp), reflection (Phần C2)
 ```
 
 **Vì sao mã nguồn để trong `mlmath/` chứ không phải `chapters/chN/src/`?** Các chương dùng lại hàm của nhau
@@ -68,12 +84,13 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
 
 ## 5. Quy ước làm việc
 
-- Làm theo flow trong [flow/flow.md](flow/flow.md): **spec → oracle/test → prompt → sinh mã → hiểu → kiểm chứng → …**
-- Mỗi hàm đạt [Definition of Done](flow/checklist.md) mới được coi là xong.
+- Làm theo flow trong [flow/flow.md](flow/flow.md): **đề bài → AI phân tích bài toán → AI phân tích hướng giải → code → hiểu code → chạy ra kết quả → test → phản tư**.
+- Mỗi bài toán có một hồ sơ theo [flow/bai_toan_template.md](flow/bai_toan_template.md); mỗi hàm đạt [Definition of Done](flow/checklist.md) mới được coi là xong.
 - Commit nhỏ, thông điệp theo mẫu `chN: <động từ> <nội dung>`, ví dụ:
+  - `ch1: add analysis and solution plan for bai nghich_dao_gj (PROMPT_LOG Ch1-01, Ch1-02)`
   - `ch1: add spec for inverse_gj`
-  - `ch1: add failing tests for inverse_gj (oracle np.linalg.inv)`
   - `ch1: implement inverse_gj with partial pivoting`
+  - `ch1: add tests for inverse_gj (oracle np.linalg.inv)`
   - `ch1: fix sign error when swapping rows (see PROMPT_LOG Ch1-04)`
 - Mỗi lần dùng AI → ghi một mục vào `PROMPT_LOG.md` theo mẫu có sẵn.
 - Hướng dẫn thao tác chi tiết (nội bộ nhóm, xoá dòng này cùng thư mục khi nộp): [huong-dan/](huong-dan/README.md)

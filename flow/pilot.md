@@ -4,9 +4,11 @@
 **Lý do chọn:** đủ nhỏ để đi trọn 9 bước trong một buổi, nhưng vẫn có đủ trường hợp biên (shape sai, `n = 0`,
 số nguyên lớn, số phức) và một rủi ro đặc thù (lén dùng `@`).
 
-> **Lần chạy 1** do Claude Code (Claude Opus 5.5) thực hiện khi dựng khung repo, ghi đúng những gì đã xảy ra.
-> **Lần chạy 2** để nhóm tự chạy lại bằng công cụ AI của mình, có thể trên `mean`/`variance`, rồi điền vào mục 3.
-> Giảng viên chấm pilot của **nhóm**, nên lần chạy 2 là bắt buộc.
+> **Lần chạy 1** do Claude Code (Claude Opus 5.5) thực hiện khi dựng khung repo, theo **flow phiên bản đầu**
+> (spec → test → code; đơn vị là hàm). Ghi đúng những gì đã xảy ra.
+> **Lần chạy 2** chạy theo **flow đã sửa** (phân tích → hướng giải → code → kết quả → test; đơn vị là bài toán),
+> do nhóm tự làm bằng công cụ AI của mình, điền vào mục 3. Giảng viên chấm pilot của **nhóm**, nên lần chạy 2 là
+> bắt buộc. So sánh hai lần chạy là chất liệu tốt cho phần phản tư (vì sao nhóm đổi flow).
 
 ## 1. Lần chạy 1 – `matmul`
 
@@ -91,18 +93,39 @@ Người giải thích: ______ · Người nghe/hỏi: ______
 5. Độ phức tạp là bao nhiêu? Ước lượng thời gian khi m = n = p = 200 so với `np.matmul`.
    > _tự trả lời và đo thử_
 
-## 3. Lần chạy 2 – nhóm tự chạy (bắt buộc)
+## 3. Lần chạy 2 – nhóm tự chạy theo flow đã sửa (bắt buộc)
 
-**Bài:** `mean` và `variance(ddof)` *(gợi ý)* · **Công cụ AI:** ______ · **Ngày:** ______
+**Bài gợi ý:** VD1 – Nhà xuất bản (bài toán vận tải, [chapters/ch5_optimization/spec.md](../chapters/ch5_optimization/spec.md)),
+hoặc một bài Chương 1 · **Công cụ AI:** Muse · **Ngày:** 02/12/2026 · **Người chạy:** Hồ Bảo · **Người phản biện:** Khang
+
+Hồ sơ bài: `chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md` theo [bai_toan_template.md](bai_toan_template.md).
 
 | Bước | Đã làm | Bằng chứng (file / commit / mã prompt) | Gate |
 |---|---|---|---|
-| 1. Đặc tả | | | |
-| 2. Oracle + test (đỏ) | | | |
-| 3. Prompt | | | |
-| 4. Sinh mã | | | |
-| 5. Hiểu mã | | | |
-| 6. Kiểm chứng | | | |
-| 7. Gỡ lỗi | | | |
-| 8. Tái cấu trúc | | | |
-| 9. Phản tư | | | |
+| 1. Đề bài | VD1 từ spec | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 1 | |
+| 2. AI phân tích bài toán (T0) | Nhận ra bài vận tải mở S > R và cần điểm thu giả 400 | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 2; [Pilot-02] | GATE 1: người làm xác nhận |
+| 3. AI hướng giải (T0b) + chốt đáp án đối chiếu | Chốt f* = 64 000 trước khi có code | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 3 | GATE 2 |
+| 4. AI viết code (T1) | Cài solve_transportation và script VD1 | mlmath/ch5.py; chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.py | |
+| 5. Hiểu code | Chờ Khang hỏi trong PR | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 5 | GATE 3 |
+| 6. Chạy ra kết quả + diễn giải | f* = 64 000 ở cả mô hình 4 biến và 6 biến | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 6 | |
+| 7. Test kết quả | pytest pass | chapters/ch5_optimization/tests/test_van_tai_nha_xuat_ban.py | GATE 4 |
+| 8. Gỡ lỗi | Sửa test biên nghiệm không duy nhất | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 8; [Pilot-02] | |
+| 9. Phản tư | Chờ đối chiếu checklist | chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md mục 9; [Pilot-02] | GATE 5 |
+
+**So sánh với lần chạy 1:**
+- Bước phân tích (T0) phát hiện tính mở S > R và nhu cầu điểm thu giả 400 trước khi có code, điều lần chạy 1 không có vì lần chạy 1 bắt đầu từ spec hàm.
+- Nếu bảo AI giải ngay từ đầu, lỗi giả định nghiệm LP duy nhất ở test biên khó bị phát hiện vì không có đáp án đối chiếu chốt trước và không có GATE 1/GATE 2 để kiểm tra.
+
+**Bảng so sánh (Khang, người phản biện):**
+
+| Tiêu chí | Lần 1 – `matmul` (flow ban đầu) | Lần 2 – VD1 vận tải (flow đã sửa) |
+|---|---|---|
+| Điểm bắt đầu | Spec của hàm do người viết | Đề bài; AI phân tích trước (T0), chưa viết code |
+| Đáp án đối chiếu | Viết cùng lúc với test, trước code | Chốt ở bước hướng giải (T0b), trước code |
+| Phát hiện quan trọng nhất | Lén dùng `@` cho kết quả đúng, chỉ test tĩnh bắt được ⇒ thêm quy tắc [Pilot-01] | Bài vận tải mở (S > R), cần điểm thu giả 400, phát hiện ở bước phân tích |
+| Lỗi tìm thấy ở bước nào | Bước 7 (thử phá code) | Bước 2 (phân tích) và bước 8 (test biên giả định nghiệm LP duy nhất) |
+| Cổng chưa đóng | GATE 3 (Anh Hoàng) | GATE 3 (Khang hỏi trong PR), GATE 5 |
+| Kết luận | Flow chạy được nhưng nghiêng về kiểm thử, thiếu bước hiểu bài toán | Lỗi hiểu đề lộ ra trước khi có code, đúng mục đích của 2 bước mới |
+
+Từ lần 2, mọi bài Chương 1 và Phần C1 đều đi theo flow đã sửa. Hai lỗi AI ở bước phân tích ([Ch1-07]: sai shape;
+[C1-02]: ngưỡng thống kê không tính) bị phát hiện ở bước 4 và bước 6 nhờ có đáp án đối chiếu chốt sẵn.
