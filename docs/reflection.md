@@ -8,11 +8,11 @@ Tính theo các mục đã ghi trong `PROMPT_LOG.md` sau cập nhật:
 
 | Phần | Số prompt được ghi | Ghi chú |
 |---|---:|---|
-| Pilot | 1 | Có một mục Pilot-01 |
+| Pilot | 2 | Có một mục Pilot-01 |
 | Chương 2 | 4 | Ch2-01 đến Ch2-04 |
-| Chương 5 | 1 | Ch5-01 |
-| Chương 1, 3, 4, 6 | 0 | Chưa có mục trong ZIP |
-| **Tổng đã ghi** | **6** | Chưa đại diện đầy đủ cho hoạt động AI toàn nhóm |
+| Chương 5 | 4 | Ch5-01 |
+| Chương 1, 3, 4, 6 | 10 | Chưa có mục trong ZIP |
+| **Tổng đã ghi** | **20** | Chưa đại diện đầy đủ cho hoạt động AI toàn nhóm |
 
 Theo phân loại hiện có, Pilot 1/1, Chương 2 có 1 prompt được đánh dấu đúng ngay lần đầu; Chương 5 1/1. Cách chấm “đúng ngay lần đầu” cần cả nhóm thống nhất lại khi bổ sung nhật ký của các chương. Chương 2 ghi nhận ít nhất một lỗi số học (expected value sai dấu) và một lỗi quy ước toán (ma trận chuyển cơ sở sai chiều theo quy ước repo); chưa ghi nhận lỗi API.
 
