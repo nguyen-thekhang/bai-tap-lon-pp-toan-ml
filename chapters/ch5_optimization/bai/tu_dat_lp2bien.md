@@ -38,4 +38,4 @@ Không phát sinh lỗi.
 
 ## 9. Phản tư — GATE 5
 
-(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi: nghiệm (2, 2), giá trị −10, khớp bảng đỉnh tính tay ngay lần đầu. Bài học: vẽ miền chấp nhận giúp thấy ngay vì sao nghiệm LP nằm ở đỉnh — miền là đa giác lồi bị chặn nên LP đạt tối ưu tại một đỉnh, và tính tay giá trị tại 5 đỉnh (0, −6, −10, −9, −6) chốt đáp án trước khi giải lại bằng linprog để đối chiếu.
+Bài này không phát sinh lỗi: nghiệm (2, 2), giá trị −10, khớp bảng đỉnh tính tay ngay lần đầu. Bài học: vẽ miền chấp nhận giúp thấy ngay vì sao nghiệm LP nằm ở đỉnh — miền là đa giác lồi bị chặn nên LP đạt tối ưu tại một đỉnh, và tính tay giá trị tại 5 đỉnh (0, −6, −10, −9, −6) chốt đáp án trước khi giải lại bằng linprog để đối chiếu.
