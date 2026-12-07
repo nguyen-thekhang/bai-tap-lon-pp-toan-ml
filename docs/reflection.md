@@ -64,10 +64,11 @@ Flow mới yêu cầu đơn vị làm việc là **một bài toán**, mỗi bà
 
 **Kết luận tạm thời:** code Chương 2 hiện vượt qua 129 test của repository và demo chạy được. Hồ sơ Chương 2 đã được mở rộng theo flow 9 mục, đồng thời sửa các kết luận phản tư sai trước đây. Tuy vậy, C2 chưa thể coi là bản cuối của cả nhóm cho đến khi có số liệu các chương còn lại và xác nhận cá nhân của Anh Hoàng.
 
-## 6. Phản tư Chương 5 (bản nháp)
+## 6. Phản tư Chương 5
+Chương 5 để lại hai lỗi đáng nhớ, cả hai đều lộ ra nhờ có đáp án đối chiếu chốt trước khi viết code.
 
-> BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.
+Lỗi thứ nhất nằm ở test biên S = R trong [Pilot-02]: AI giả định nghiệm LP là duy nhất nên test chốt một nghiệm cụ thể, trong khi bài toán có hai nghiệm tối ưu cùng giá trị. Test biên được sửa lại để chỉ kiểm giá trị tối ưu và các ràng buộc, không chốt một nghiệm cụ thể nào. Bài học rút ra là phải phân biệt giá trị tối ưu duy nhất với nghiệm tối ưu duy nhất khi viết test: chốt đáp án là chốt giá trị, không phải chốt nghiệm.
 
-- **Lỗi 1 — test biên S = R ở [Pilot-02]:** AI giả định nghiệm LP duy nhất nên test chốt một nghiệm cụ thể; thực tế bài có hai nghiệm tối ưu cùng giá trị. Đã sửa: test biên chỉ kiểm giá trị tối ưu và ràng buộc. Bài học: phân biệt giá trị tối ưu duy nhất với nghiệm tối ưu duy nhất khi viết test.
-- **Lỗi 2 — cấu hình test decay ở [Ch5-03]:** decay = 0.99 tắt bước quá nhanh nên GD không hội tụ; sửa decay = 0.999 thì hội tụ. Bài học: bước giảm dần phải giảm đủ chậm để tổng quãng đường không bị chặn trước khi tới đích.
-- **Bài học chung:** chốt đáp án tính tay trước code — đáp án f* = 64 000 (VD1) và f* = 700 (VD2) được chốt trước khi có code, nhờ đó test có chuẩn độc lập để đối chiếu thay vì biến đầu ra của thư viện thành đáp án.
+Lỗi thứ hai là cấu hình test decay ở [Ch5-03]: decay = 0.99 tắt bước quá nhanh nên gradient descent không hội tụ; đổi sang decay = 0.999 thì hội tụ. Bài học là bước giảm dần phải giảm đủ chậm để tổng quãng đường không bị chặn trước khi tới đích, và tiêu chí hội tụ phải kiểm bằng chuẩn gradient chứ không chỉ đếm số vòng lặp.
+
+Bài học chung xuyên suốt chương là chốt đáp án tính tay trước khi viết code. Đáp án f* = 64 000 (VD1) và f* = 700 (VD2) đều được chốt trước khi có code, nhờ đó test có chuẩn độc lập để đối chiếu thay vì biến đầu ra của thư viện thành đáp án.
