@@ -38,4 +38,4 @@ Không phát sinh lỗi.
 
 ## 9. Phản tư — GATE 5
 
-(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi: điểm gần nhất (2, 1), khoảng cách 1, khớp đáp án tính tay ngay lần đầu. Bài học: bài hình học "gần nhất" dịch trực tiếp thành QP nhờ mục tiêu khoảng cách bình phương — mục tiêu bậc hai lồi chặt và ràng buộc tuyến tính nên QP có nghiệm duy nhất; biên cũng rõ ràng: điểm đã ở trong vùng thì nghiệm là chính nó. Số liệu là số liệu tự chọn, chưa có xác nhận của Khang.
+Bài này không phát sinh lỗi: điểm gần nhất (2, 1), khoảng cách 1, khớp đáp án tính tay ngay lần đầu. Bài học: bài hình học "gần nhất" dịch trực tiếp thành QP nhờ mục tiêu khoảng cách bình phương — mục tiêu bậc hai lồi chặt và ràng buộc tuyến tính nên QP có nghiệm duy nhất; biên cũng rõ ràng: điểm đã ở trong vùng thì nghiệm là chính nó. Số liệu là số liệu tự chọn, chưa có xác nhận của Khang.
