@@ -85,12 +85,12 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
 
 ## 6. Tiến độ
 
-Cập nhật ngày 07/12/2026. Toàn repo: 417 test qua trên `main`.
+Cập nhật ngày 07/12/2026.
 
 | Tuần | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Phần A: flow, rules, template, pilot | xong (PR #1, #6); còn gom góp ý để chốt bản cuối `flow/` |
-| 2 | Chương 1, 2 | Chương 1 xong (PR #8, #9, #11). Chương 2 có mã và hồ sơ trên `main` (PR #2, #3); PR #12 đang xung đột với `main` |
+| 2 | Chương 1, 2 | Chương 1 xong (PR #8, #9, #11). Chương 2 có mã và hồ sơ trên `main` (PR #2, #3, #12) |
 | 3 | Chương 3 | mã và hồ sơ trên `main` (PR #5); 2 commit bằng chứng AI trên nhánh `tri/ch3-test-spec` chưa merge |
 | 4 | Chương 4 (tự học + lập trình) | chưa có mã, mới có khung `spec.md`, `analysis.md`, `prompts.md`, `selfstudy.md` |
 | 5 | Chương 5 | xong (PR #4, #14) |
