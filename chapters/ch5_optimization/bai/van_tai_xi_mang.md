@@ -44,4 +44,4 @@ Không phát sinh lỗi mới; hàm dùng chung của VD1 chạy đúng ngay cho
 
 ## 9. Phản tư — GATE 5
 
-(Bản nháp cho Hồ Bảo chỉnh lại.) VD1 và VD2 là hai phía của cùng một cơ chế đóng bài toán; viết hàm tổng quát từ VD1 giúp VD2 chỉ còn là dữ liệu mới.
+(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi mới: hàm dùng chung viết từ VD1 chạy đúng ngay cho trường hợp S < R, chỉ cần thêm hàng phát giả. Bài học: viết hàm tổng quát một lần rồi dùng lại cho cả hai phía của bài toán mở (S > R và S < R) thì đổi phía điểm giả không cần sửa code; đáp án f* = 700 và phần thiếu (B1 thiếu 20, B3 thiếu 10) đã chốt bằng tính tay trước code nên test vẫn có mốc độc lập.
