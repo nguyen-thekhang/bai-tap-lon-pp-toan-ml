@@ -1,7 +1,7 @@
 # Gradient, Hessian (đề mẫu 1) và Jacobian bằng số
 
 **Chương:** 3 · **Loại:** đề mẫu
-**Người làm:** Quốc Trí (phamquoctri-vsc) · **Người phản biện:** (điền) · **Công cụ AI:** Claude, phiên bản: (điền) · **Mã prompt:** [Ch3-xx] (điền từ PROMPT_LOG.md)
+**Người làm:** Quốc Trí (phamquoctri-vsc) · **Người phản biện:** (điền) · **Công cụ AI:** Claude Sonnet 5.5 (giao diện claude.ai, ghi theo thông tin phiên bản hiển thị trong cuộc trò chuyện; nếu bạn đã đổi model giữa chừng, sửa lại cho đúng) · **Mã prompt:** [Ch3-02], [Ch3-04]
 
 > **Lưu ý hồ sơ (bổ sung 04/12/2026):** hồ sơ này được dựng lại từ `spec.md`, mã, test và script hiện có; mục 2–3 **không phải transcript nguyên văn** của lúc làm. Mã `mlmath/ch3.py` được sinh bằng Claude trước khi viết test và spec, nên đáp án ở mục 3 được hệ thống hóa **sau** khi code đã tồn tại, không phải chốt trước code như GATE 2 yêu cầu. Người làm cần đối chiếu bài giảng gốc và xác nhận phần hiểu mã bằng lời của mình (mục 5).
 
@@ -9,7 +9,7 @@
 f(x₁, x₂) = x₁² − 2x₁x₂ + 2x₂²: tính gradient và Hessian, kiểm tra bằng số. (Cài đặt bắt buộc: Jacobian và Hessian bằng số cho hàm nhiều biến.)
 
 ## 2. AI phân tích bài toán (template T0) · GATE 1
-**Prompt:** (điền mã [Ch3-xx] trong PROMPT_LOG.md)
+**Prompt:** xem [Ch3-02], [Ch3-04] trong PROMPT_LOG.md
 
 **AI trả lời (tóm tắt các ý chính):** *(dựng lại)*
 - Dạng toán / kiến thức: Đạo hàm bậc 1, bậc 2 của hàm n biến; Jacobian của hàm vector.
@@ -48,7 +48,7 @@ f(x₁, x₂) = x₁² − 2x₁x₂ + 2x₂²: tính gradient và Hessian, ki�
 ## 4. Code (template T1)
 - Hàm: `mlmath/ch3.py::numerical_hessian`, `numerical_jacobian`
 - Script giải bài: `chapters/ch3_matrix_calculus/bai/jacobian_hessian_de_mau1.py`
-- AI có sai lệch so với hướng giải không? (điền) 
+- AI có sai lệch so với hướng giải không? Không phát hiện sai lệch về công thức (đã kiểm bằng test và tính tay). 
 
 ## 5. Hiểu code · GATE 3
 Bản nháp: vòng lặp chỉ chạy j ≥ i rồi gán đối xứng `H[i,j] = H[j,i]` để giảm một nửa số lần gọi f. Jacobian xếp mỗi đạo hàm riêng theo biến j thành cột j, nên hàng i là gradient của fᵢ.
@@ -78,7 +78,7 @@ Jacobian g=(x+z, y−z):
 - `test_ch3_examples.py::test_sample1_grad_hessian`
 - `test_ch3_numerical.py::test_hessian_lecture_example`, `test_jacobian_known`
 - Mỗi đáp án đối chiếu ở mục 3 ứng với một test ở trên.
-- Kết quả `pytest`: (điền: `... passed`)
+- Kết quả `pytest` (toàn repo, 04/12/2026): `200 passed`
 
 ## 8. Gỡ lỗi (nếu có)
 | Lỗi | Phát hiện ở bước | Nguyên nhân gốc | Quay về bước | Sửa |
@@ -86,7 +86,7 @@ Jacobian g=(x+z, y−z):
 | (chưa ghi nhận) | | | | |
 
 ## 9. Phản tư · GATE 5
-- AI đúng/sai ở **bước nào** của quy trình (phân tích / hướng giải / code)? (điền)
-- Prompt nào hiệu quả, prompt nào không? (điền)
-- Nếu bảo AI “giải bài này” ngay từ đầu thì sẽ bỏ sót điều gì? (điền)
-- Cần thêm quy tắc vào RULES.md không? (điền)
+- AI đúng/sai ở **bước nào** của quy trình (phân tích / hướng giải / code)? Công thức toán đúng ngay lần đầu; chỗ sai nằm ở bước **code**, vì AI chưa biết quy tắc nhóm (RULES §4: `np.linalg.*` chỉ làm oracle) và tên hàm theo khung nhóm. Xem [Ch3-03].
+- Prompt nào hiệu quả, prompt nào không? Hiệu quả: dán nguyên `RULES.md`, `spec_template.md`, `checklist.md` của nhóm vào prompt rồi yêu cầu sửa theo ([Ch3-04]). Kém hiệu quả: yêu cầu "làm hết" khi chưa đưa quy tắc nhóm ([Ch3-02], [Ch3-03]).
+- Nếu bảo AI “giải bài này” ngay từ đầu thì sẽ bỏ sót điều gì? Đã xảy ra: bỏ sót quy tắc §4, quy ước tên hàm của nhóm, test tĩnh `ast`, và thứ tự phân tích → hướng giải → code (GATE 1, 2).
+- Cần thêm quy tắc vào RULES.md không? Có, đã thêm vào `flow/RULES.md` mục 7: luôn dán RULES vào đầu phiên và chạy test `ast` cho mọi hàm tự cài.

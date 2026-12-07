@@ -78,3 +78,4 @@ Nếu cần một hàm NumPy mà không chắc có tồn tại: ghi rõ chữ k�
 - [Pilot-01] Mỗi hàm tự cài có một test tĩnh (dùng `ast`) cấm các hàm/toán tử bị cấm. Test so giá trị
   **không** phát hiện được `return A @ B`, vì kết quả vẫn đúng. Mẫu: `test_no_forbidden_operations_in_source`
   trong `chapters/ch1_linear_algebra/tests/test_matmul.py`.
+- [Ch3-03] AI viết `grad_det` bằng `np.linalg.det/inv` vì chưa được cung cấp RULES §4; test so giá trị không phát hiện được. Luôn dán `RULES.md` vào đầu phiên làm việc và thêm test tĩnh `ast` cho mọi hàm tự cài (mẫu: `chapters/ch3_matrix_calculus/tests/test_ch3_no_forbidden.py`).

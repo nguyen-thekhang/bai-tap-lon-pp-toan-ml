@@ -1,7 +1,7 @@
 # Bảng đạo hàm 10 hàm (gồm đề mẫu 4)
 
 **Chương:** 3 · **Loại:** cài đặt bắt buộc + đề mẫu
-**Người làm:** Quốc Trí (phamquoctri-vsc) · **Người phản biện:** (điền) · **Công cụ AI:** Claude, phiên bản: (điền) · **Mã prompt:** [Ch3-xx] (điền từ PROMPT_LOG.md)
+**Người làm:** Quốc Trí (phamquoctri-vsc) · **Người phản biện:** (điền) · **Công cụ AI:** Claude Sonnet 5.5 (giao diện claude.ai, ghi theo thông tin phiên bản hiển thị trong cuộc trò chuyện; nếu bạn đã đổi model giữa chừng, sửa lại cho đúng) · **Mã prompt:** [Ch3-03], [Ch3-04]
 
 > **Lưu ý hồ sơ (bổ sung 04/12/2026):** hồ sơ này được dựng lại từ `spec.md`, mã, test và script hiện có; mục 2–3 **không phải transcript nguyên văn** của lúc làm. Mã `mlmath/ch3.py` được sinh bằng Claude trước khi viết test và spec, nên đáp án ở mục 3 được hệ thống hóa **sau** khi code đã tồn tại, không phải chốt trước code như GATE 2 yêu cầu. Người làm cần đối chiếu bài giảng gốc và xác nhận phần hiểu mã bằng lời của mình (mục 5).
 
@@ -9,7 +9,7 @@
 Cài đặt công thức giải tích cho ≥ 8 hàm (aᵀx, Ax, xᵀAx, ‖Ax−b‖², tr(AX), tr(XᵀAX), aᵀXb, ‖X‖_F², det X), kiểm tra tất cả bằng đạo hàm số, gom thành bảng có test tự động. Đề mẫu 4: ∇‖Ax−b‖² = 2Aᵀ(Ax−b) và ∇‖X‖_F² = 2X.
 
 ## 2. AI phân tích bài toán (template T0) · GATE 1
-**Prompt:** (điền mã [Ch3-xx] trong PROMPT_LOG.md)
+**Prompt:** xem [Ch3-03], [Ch3-04] trong PROMPT_LOG.md
 
 **AI trả lời (tóm tắt các ý chính):** *(dựng lại)*
 - Dạng toán / kiến thức: Đạo hàm theo vector và theo ma trận.
@@ -49,7 +49,7 @@ Cài đặt công thức giải tích cho ≥ 8 hàm (aᵀx, Ax, xᵀAx, ‖Ax�
 ## 4. Code (template T1)
 - Hàm: `mlmath/ch3.py` (bản đầu: commit ee39b4d; bản sửa `grad_det`: điền hash)
 - Script giải bài: `chapters/ch3_matrix_calculus/bai/bang_dao_ham.py`
-- AI có sai lệch so với hướng giải không? (điền) Có: `grad_det` ban đầu dùng `np.linalg` (xem mục 8).
+- AI có sai lệch so với hướng giải không? Có: `grad_det` ban đầu dùng `np.linalg` (xem mục 8).
 
 ## 5. Hiểu code · GATE 3
 Bản nháp: ∇xᵀAx có hai số hạng vì x xuất hiện ở cả hai vị trí (đạo hàm theo vị trí trái cho Ax, theo vị trí phải cho Aᵀx), nên khi A không đối xứng là (A+Aᵀ)x chứ không phải 2Ax. `grad_det` dùng ma trận phụ hợp thay cho det(X)·X⁻ᵀ vì công thức này còn đúng khi X suy biến và không cần nghịch đảo.
@@ -81,7 +81,7 @@ sai số nếu dùng '2Ax' cho xᵀAx: 6.40e-01 (phải lớn)
 - `test_ch3_derivative_table.py::test_1_…` đến `test_10_composite`, `test_known_wrong_answers_are_rejected`
 - `test_ch3_hand_values.py::test_hand_*`, `test_det_gradient_singular_matrix`, `test_det_gradient_n1`, `test_shape_errors_raise_valueerror`
 - Mỗi đáp án đối chiếu ở mục 3 ứng với một test ở trên.
-- Kết quả `pytest`: (điền: `... passed`)
+- Kết quả `pytest` (toàn repo, 04/12/2026): `200 passed`
 
 ## 8. Gỡ lỗi (nếu có)
 | Lỗi | Phát hiện ở bước | Nguyên nhân gốc | Quay về bước | Sửa |
@@ -89,7 +89,7 @@ sai số nếu dùng '2Ax' cho xᵀAx: 6.40e-01 (phải lớn)
 | `grad_det` dùng `np.linalg.det` và `np.linalg.inv` | Đối chiếu `flow/RULES.md` §4 (bảng: `np.linalg.*` chỉ làm oracle trong test); test tĩnh `ast` xác nhận | Dùng thư viện bị cấm khi cài đặt (AI không biết quy tắc nhóm) | Bước 4 Code | Đổi sang công thức ma trận phụ hợp với `_det` tự cài; thêm `test_ch3_no_forbidden.py` |
 
 ## 9. Phản tư · GATE 5
-- AI đúng/sai ở **bước nào** của quy trình (phân tích / hướng giải / code)? (điền)
-- Prompt nào hiệu quả, prompt nào không? (điền)
-- Nếu bảo AI “giải bài này” ngay từ đầu thì sẽ bỏ sót điều gì? (điền)
-- Cần thêm quy tắc vào RULES.md không? (điền)
+- AI đúng/sai ở **bước nào** của quy trình (phân tích / hướng giải / code)? Công thức toán đúng ngay lần đầu; chỗ sai nằm ở bước **code**, vì AI chưa biết quy tắc nhóm (RULES §4: `np.linalg.*` chỉ làm oracle) và tên hàm theo khung nhóm. Xem [Ch3-03].
+- Prompt nào hiệu quả, prompt nào không? Hiệu quả: dán nguyên `RULES.md`, `spec_template.md`, `checklist.md` của nhóm vào prompt rồi yêu cầu sửa theo ([Ch3-04]). Kém hiệu quả: yêu cầu "làm hết" khi chưa đưa quy tắc nhóm ([Ch3-02], [Ch3-03]).
+- Nếu bảo AI “giải bài này” ngay từ đầu thì sẽ bỏ sót điều gì? Đã xảy ra: bỏ sót quy tắc §4, quy ước tên hàm của nhóm, test tĩnh `ast`, và thứ tự phân tích → hướng giải → code (GATE 1, 2).
+- Cần thêm quy tắc vào RULES.md không? Có, đã thêm vào `flow/RULES.md` mục 7: luôn dán RULES vào đầu phiên và chạy test `ast` cho mọi hàm tự cài.
