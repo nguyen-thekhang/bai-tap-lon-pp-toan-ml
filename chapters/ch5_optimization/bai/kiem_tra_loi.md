@@ -1,7 +1,7 @@
 # Kiểm tra tính lồi
 
 - Chương: 5 · Loại bài: cài đặt bắt buộc (lồi)
-- Người làm: Hồ Bảo · Người phản biện: Khang · Mã prompt: [Ch5-03]
+- Người làm: Hồ Bảo · Người phản biện: Khang · Công cụ AI: Muse · Mã prompt: [Ch5-03]
 
 ## 1. Đề bài
 
@@ -40,4 +40,4 @@ Không phát sinh lỗi.
 
 ## 9. Phản tư — GATE 5
 
-(Bản nháp cho Hồ Bảo chỉnh lại.) Lấy mẫu là công cụ tìm phản ví dụ, Hessian mới là chứng cứ cấu trúc; hai cách bổ trợ nhau.
+(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi: cả hai phương pháp khớp nhau trên cả 6 hàm, kể cả trường hợp x³ bị bác bỏ ở cả hai. Bài học: lấy mẫu là công cụ tìm phản ví dụ, Hessian mới là chứng cứ cấu trúc; hai cách bổ trợ nhau — lấy mẫu bác bỏ được tính lồi nhưng không chứng minh được, còn Hessian nửa xác định dương mới là điều kiện đủ.
