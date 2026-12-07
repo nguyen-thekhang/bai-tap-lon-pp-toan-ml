@@ -60,7 +60,8 @@ Mã: `mlmath/ch1.py` · Hồ sơ: `chapters/ch1_linear_algebra/`
 - [x] Mục 5 của 11 hồ sơ có giải thích bằng lời và trả lời câu tự kiểm tra; 3 câu phản biện trong `analysis.md`
       viết hoàn chỉnh ([Ch1-10]).
 
-**Còn lại cho Chương 1:** Quốc Trí phản biện trong PR #9 (GATE 3).
+**Còn lại cho Chương 1:** Quốc Trí phản biện (GATE 3). PR #9 và #11 đã merge khi chưa có câu hỏi phản biện, nên
+câu hỏi và câu trả lời ghi vào phần bình luận của PR #11.
 
 **Kiểm chứng:** A·A⁻¹ ≈ I · det khớp `np.linalg.det` · det(AB) = det A · det B · rank khớp `np.linalg.matrix_rank` ·
 ma trận suy biến và gần suy biến · sai số theo số điều kiện · test tĩnh `ast` cấm hàm bị cấm (như `test_matmul.py`)
@@ -85,8 +86,8 @@ Thư mục: `integration/`
 
 ## Tuần 7–8
 - [ ] Viết phần phản tư Ch1 và C1 gửi Anh Hoàng (C2)
-- [ ] Báo cáo: viết Mở đầu, Phần A, C.1; rà lại B.1 (Chương 1) khi các hàm còn lại xong, điền phần đối chiếu slide
-      và câu trả lời phản biện. Gửi Anh Hoàng file `docs/bao-cao/phan/khang.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
+- [x] Báo cáo: viết Mở đầu, Phần A, C.1; rà lại B.1 (Chương 1) khi các hàm còn lại xong, điền phần đối chiếu slide
+      và câu trả lời phản biện · viết thẳng vào `docs/bao-cao/bao-cao-tong-hop.docx` (PR #10) thay vì gửi file riêng
 - [ ] Góp ≥ 1 “lỗi đáng nhớ của AI” và 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
 - [ ] Rà `README.md` lần cuối, nộp link Git, ôn vấn đáp (giải thích được mọi hàm Ch1 + ít nhất 1 hàm Ch4, Ch5)
 - [ ] Xoá thư mục `huong-dan/` theo checklist trong `huong-dan/07-truoc-khi-nop.md` (mục 3), mời giảng viên vào repo

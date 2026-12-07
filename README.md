@@ -85,13 +85,15 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
 
 ## 6. Tiến độ
 
+Cập nhật ngày 07/12/2026. Toàn repo: 417 test qua trên `main`.
+
 | Tuần | Nội dung | Trạng thái |
 |---|---|---|
-| 1 | Phần A: flow, rules, template, pilot | đang làm |
-| 2 | Chương 1, 2 | |
-| 3 | Chương 3 | |
-| 4 | Chương 4 (tự học + lập trình) | |
-| 5 | Chương 5 | |
-| 6 | Chương 6 | |
-| 7 | Phần C: tích hợp, phản tư, báo cáo | |
-| 8 | Nộp bài, vấn đáp | |
+| 1 | Phần A: flow, rules, template, pilot | xong (PR #1, #6); còn gom góp ý để chốt bản cuối `flow/` |
+| 2 | Chương 1, 2 | Chương 1 xong (PR #8, #9, #11). Chương 2 có mã và hồ sơ trên `main` (PR #2, #3); PR #12 đang xung đột với `main` |
+| 3 | Chương 3 | mã và hồ sơ trên `main` (PR #5); 2 commit bằng chứng AI trên nhánh `tri/ch3-test-spec` chưa merge |
+| 4 | Chương 4 (tự học + lập trình) | chưa có mã, mới có khung `spec.md`, `analysis.md`, `prompts.md`, `selfstudy.md` |
+| 5 | Chương 5 | xong (PR #4, #14) |
+| 6 | Chương 6 | chưa có mã, mới có khung `spec.md`, `analysis.md`, `prompts.md` |
+| 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6), tạm dùng khoảng tin cậy Wald chờ Chương 6. Báo cáo: xong Mở đầu, Phần A, B.1, B.2, C.1; còn B.3–B.6, C.2, phụ lục |
+| 8 | Nộp bài, vấn đáp | chưa |
