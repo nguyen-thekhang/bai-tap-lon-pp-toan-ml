@@ -33,7 +33,8 @@ print("max|QᵀQ − I| =", np.max(np.abs(Q.T @ Q - np.eye(3))))
 print("max||Q| − |Q_numpy|| =", np.max(np.abs(np.abs(Q) - np.abs(np.linalg.qr(V)[0]))))
 
 title("3. Ma trận chuyển cơ sở trong R³")
-B = np.array([[1, 1, 0], [0, 1, 1], [1, 0, 1]], dtype=float)
+# Mỗi CỘT của B là một vector cơ sở, theo đúng thứ tự trong đề: (1,1,0), (0,1,1), (1,0,1)
+B = np.array([[1, 1, 0], [0, 1, 1], [1, 0, 1]], dtype=float).T
 S = np.eye(3)
 u = np.array([2.0, 3.0, 5.0])
 P = ch2.change_of_basis_matrix(B, S)
