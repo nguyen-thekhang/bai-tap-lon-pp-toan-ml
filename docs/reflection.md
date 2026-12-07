@@ -7,14 +7,14 @@
 Tính theo các mục đã ghi trong `PROMPT_LOG.md` sau cập nhật:
 
 | Phần | Số prompt được ghi | Ghi chú |
-|---|---|---|
+|---|---:|---|
 | Pilot | 1 | Có một mục Pilot-01 |
 | Chương 2 | 4 | Ch2-01 đến Ch2-04 |
 | Chương 5 | 1 | Ch5-01 |
 | Chương 1, 3, 4, 6 | 0 | Chưa có mục trong ZIP |
 | **Tổng đã ghi** | **6** | Chưa đại diện đầy đủ cho hoạt động AI toàn nhóm |
 
-Theo phân loại hiện có, Pilot 1/1, Chương 2 có 1 prompt được đánh dấu đúng ngay lần đầu; Chương 5 1/1. Cách chấm "đúng ngay lần đầu" cần cả nhóm thống nhất lại khi bổ sung nhật ký của các chương. Chương 2 ghi nhận ít nhất một lỗi số học (expected value sai dấu) và một lỗi quy ước toán (ma trận chuyển cơ sở sai chiều theo quy ước repo); chưa ghi nhận lỗi API.
+Theo phân loại hiện có, Pilot 1/1, Chương 2 có 1 prompt được đánh dấu đúng ngay lần đầu; Chương 5 1/1. Cách chấm “đúng ngay lần đầu” cần cả nhóm thống nhất lại khi bổ sung nhật ký của các chương. Chương 2 ghi nhận ít nhất một lỗi số học (expected value sai dấu) và một lỗi quy ước toán (ma trận chuyển cơ sở sai chiều theo quy ước repo); chưa ghi nhận lỗi API.
 
 **Lưu ý kiểm chứng:** `python -m pytest` vừa chạy lại thành công: **129 passed**. `python notebooks/ch2_demo.py` cũng chạy thành công. Script mutation testing không hoàn tất trong lần rà soát này (timeout khi chạy mutant M11; lần chạy cũng báo bỏ qua M08), do đó báo cáo này không khẳng định đã tái xác nhận 32/32 mutant ở đợt hiện tại.
 
@@ -25,14 +25,14 @@ Hiện prompt log chỉ đủ căn cứ để phân loại **4 vấn đề** dư
 | # | Vấn đề có bằng chứng | Nguyên nhân / nơi phát hiện | Cách xử lý và bài học |
 |---|---|---|---|
 | 1 | **Ch2-02: expected matrix của `similar_matrix` sai dấu**, AI đưa `[[2,1],[0,3]]` thay vì `[[2,-1],[0,3]]`. | AI tính tay nhầm dấu ở cột biến đổi; người làm kiểm tra lại trước lần chạy test. | Sửa expected value, không sửa hàm. Luôn kiểm đáp án tính tay bằng phép biến đổi độc lập hoặc oracle. |
-| 2 | **Ch2-03: ma trận chuyển cơ sở sai chiều theo quy ước dự án.** | Prompt không nêu định nghĩa P; AI trả `S⁻¹B`, trong khi `spec.md` quy định `P(B+S)=B⁻¹S`. Tọa độ `[u]B` AI tính riêng vẫn đúng. | Viết quan hệ `u[B]=P[u]S` trong spec và prompt; kiểm tra bằng một vector cụ thể. |
-| 3 | **Ch2-01: spec và code không khớp về bước Newton.** | Spec ban đầu mô tả "chỉnh Newton", nhưng implementation dùng Durand-Kerner. | Sửa spec cho đúng thuật toán thật, đồng thời ghi rõ hạn chế hội tụ với nghiệm bội. |
-| 4 | **Ch5-01: AI không đọc chắc ký hiệu trên ảnh slide mờ và phải đoán nội dung.** | Nhật ký ghi lần đầu chỉ đọc được nội dung chung; ảnh rõ hơn mới phân biệt được ký hiệu. | Gửi ảnh rõ, yêu cầu AI tách phần đọc được khỏi phần suy đoán; chưa xác nhận cách hiểu "2 bài VD" với giảng viên thì không coi là yêu cầu đã chốt. |
+| 2 | **Ch2-03: ma trận chuyển cơ sở sai chiều theo quy ước dự án.** | Prompt không nêu định nghĩa P; AI trả `S⁻¹B`, trong khi `spec.md` quy định `P(B→S)=B⁻¹S`. Tọa độ `[u]B` AI tính riêng vẫn đúng. | Viết quan hệ `[u]B=P[u]S` trong spec và prompt; kiểm tra bằng một vector cụ thể. |
+| 3 | **Ch2-01: spec và code không khớp về bước Newton.** | Spec ban đầu mô tả “chỉnh Newton”, nhưng implementation dùng Durand-Kerner. | Sửa spec cho đúng thuật toán thật, đồng thời ghi rõ hạn chế hội tụ với nghiệm bội. |
+| 4 | **Ch5-01: AI không đọc chắc ký hiệu trên ảnh slide mờ và phải đoán nội dung.** | Nhật ký ghi lần đầu chỉ đọc được nội dung chung; ảnh rõ hơn mới phân biệt được ký hiệu. | Gửi ảnh rõ, yêu cầu AI tách phần đọc được khỏi phần suy đoán; chưa xác nhận cách hiểu “2 bài VD” với giảng viên thì không coi là yêu cầu đã chốt. |
 | 5 | **Chưa có bằng chứng trong ZIP – chờ nhóm bổ sung.** | Không tự chuyển các mutant M07/M28/M29/M30 thành lỗi AI: đó là các lỗi giả được cố ý cấy trong mutation testing. | Mỗi người gửi một mục có prompt gốc và kết quả thực tế; chỉ sau đó mới chốt bảng 5 lỗi. |
 
 ### Phân biệt lỗi AI và mutation testing
 
-M07 (đảo chiều P), M28 (chia N thay N−1), M29 (không trừ trung bình), M30 (chọn trị riêng nhỏ nhất) là các **mutant** trong `mutation_check.py`. Chúng chứng minh bộ test có thể bắt một số lỗi giả, nhưng không chứng minh AI đã từng sinh đúng các lỗi đó. Tương tự, mutant Gram-Schmidt bỏ chuẩn hóa không phải là lỗi AI được ghi trong prompt log.
+M07 (đảo chiều P), M28 (chia N thay N−1), M29 (không trừ trung bình), M30 (chọn trị riêng nhỏ nhất) là các **mutant** trong `mutation_check.py`. Chúng chứng minh bộ test có thể bắt một số lỗi giả, nhưng không chứng minh AI đã từng sinh đúng các lỗi đó. Tương tự, mutant Gram–Schmidt bỏ chuẩn hóa không phải là lỗi AI được ghi trong prompt log.
 
 ## 3. Prompt hiệu quả và điều cần thay đổi
 
