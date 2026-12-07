@@ -38,4 +38,4 @@ Không phát sinh lỗi.
 
 ## 9. Phản tư — GATE 5
 
-(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi: cả ba cách (GD 70 vòng, Newton 4 vòng, oracle 8 vòng) cho cùng w ≈ (0.7378, −0.7862), loss 0.547682. Bài học: cùng một hàm GD dùng cho MLE ở Chương 6 bằng cách cực tiểu hoá log-likelihood âm — nhưng Newton dùng độ cong nên cần ít vòng lặp hơn GD, và w ước lượng lệch trọng số thật do mẫu nhỏ và phạt L2 kéo về 0.
+Bài này không phát sinh lỗi: cả ba cách (GD 70 vòng, Newton 4 vòng, oracle 8 vòng) cho cùng w ≈ (0.7378, −0.7862), loss 0.547682. Bài học: cùng một hàm GD dùng cho MLE ở Chương 6 bằng cách cực tiểu hoá log-likelihood âm — nhưng Newton dùng độ cong nên cần ít vòng lặp hơn GD, và w ước lượng lệch trọng số thật do mẫu nhỏ và phạt L2 kéo về 0.
