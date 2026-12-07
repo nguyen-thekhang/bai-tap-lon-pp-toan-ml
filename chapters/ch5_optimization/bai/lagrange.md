@@ -38,4 +38,4 @@ Không phát sinh lỗi.
 
 ## 9. Phản tư — GATE 5
 
-(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi: nghiệm x = (0.5, 0.5), λ = −1, f* = 0.5 khớp nghiệm hình học ngay lần đầu. Bài học: Lagrange biến bài có ràng buộc thành một hệ tuyến tính duy nhất khi mục tiêu là bậc hai — nhưng hệ KKT chỉ có nghiệm duy nhất khi Q xác định dương trên không gian null của A và A đủ hạng hàng, nên test biên suy biến phải ném ValueError.
+Bài này không phát sinh lỗi: nghiệm x = (0.5, 0.5), λ = −1, f* = 0.5 khớp nghiệm hình học ngay lần đầu. Bài học: Lagrange biến bài có ràng buộc thành một hệ tuyến tính duy nhất khi mục tiêu là bậc hai — nhưng hệ KKT chỉ có nghiệm duy nhất khi Q xác định dương trên không gian null của A và A đủ hạng hàng, nên test biên suy biến phải ném ValueError.
