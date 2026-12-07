@@ -8,12 +8,21 @@
 
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
+<<<<<<< HEAD
+| Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
+| Ch1 | | | | | | |
+| Ch2 | 2 | 0 | 1 | 0 | 0 | 2 (spec–mã lệch; công cụ) |
+| Ch3 | | | | | | |
+| Ch4 | | | | | | |
+| Ch5 | 1 | 1 | 0 | 0 | 0 | 0 |
+=======
 | Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
 | Ch1 | 10 | 6 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 4 | 1 | 1 | 1 | 0 | 2 (spec–mã lệch; môi trường kiểm thử) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
 | Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình test decay 0.99 ở [Ch5-03]) |
+>>>>>>> origin/main
 | Ch6 | | | | | | |
 
 ---
@@ -64,6 +73,14 @@
 - Kết quả cuối: đúng ngay lần đầu
 - Bài học: test so với `np.matmul` không bắt được việc lén dùng `@`; cần test tĩnh bằng `ast`. Xem `flow/pilot.md` §1.1.
 
+<<<<<<< HEAD
+## Chương 1
+
+## Chương 2
+
+### [Ch2-01] Sinh spec, test, mã và hồ sơ Chương 2 (phần của Anh Hoàng)
+- Người thực hiện / công cụ: Anh Hoàng / Claude Sonnet 5.5 – claude.ai (không phải Claude Code)
+=======
 ## [Pilot-02] Pilot lần 2 — VD1 vận tải nhà xuất bản
 - Người thực hiện / công cụ: Hồ Bảo / Muse
 - Template: T0 (phân tích) → T0b (hướng giải) → T1 (code)
@@ -255,6 +272,7 @@
 
 ### [Ch2-01] Sinh spec, test, mã và hồ sơ Chương 2 (phần của Anh Hoàng)
 - Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
+>>>>>>> origin/main
 - Template: T1 (có chạy lại theo T6 để kiểm chứng)
 - Mục tiêu: hoàn thành Chương 2 theo `phan-cong/Anh Hoàng.md`: spec, test, `mlmath/ch2.py`, prompts, analysis
 - Prompt: "làm phần của anh hoàng" (đính kèm ZIP repo)
@@ -270,7 +288,11 @@
   phiên, trái RULES §3 → người nhận phải tự đọc hiểu từng hàm (GATE 3).
 
 ### [Ch2-02] AI tính tay sai dấu trong test `similar_matrix`
+<<<<<<< HEAD
+- Người thực hiện / công cụ: Anh Hoàng / Claude Sonnet 5.5 – claude.ai
+=======
 - Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
+>>>>>>> origin/main
 - Template: T3 (gỡ lỗi, AI tự phát hiện)
 - Mục tiêu: test `P⁻¹AP` với A = diag(2, 3), P = [[1,1],[0,1]]
 - Prompt: — (không có prompt riêng; AI tự kiểm lại khi viết hàm)
@@ -281,6 +303,8 @@
 - Kết quả cuối: test được sửa trước lần chạy đầu
 - Bài học: đáp án “tính tay” do AI viết phải được người kiểm lại; luôn có thêm oracle độc lập (trace, `solve`).
 
+<<<<<<< HEAD
+=======
 ### [Ch2-03] Thí nghiệm P(B→S) trong không nêu quy ước
 - Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Sonnet 5.5 – claude.ai
 - Template: T3 (gỡ lỗi / thử thách AI)
@@ -303,6 +327,7 @@
 - Kết quả cuối: bản hồ sơ và phản tư đã được chỉnh cho nhất quán; còn cần Anh Hoàng đối chiếu slide, ghi câu trả lời GATE 3 và nhóm bổ sung các lỗi AI từ chương khác.
 - Bài học: không gán lỗi giả trong mutation testing thành lỗi AI đã quan sát; không đánh đồng expected value sai với hàm implementation sai.
 
+>>>>>>> origin/main
 ## Chương 3
 
 ## Chương 4
@@ -327,6 +352,11 @@
 - Kết quả cuối: đề + đáp án trong `chapters/ch5_optimization/spec.md`; Quốc Trí làm phần mã và test theo flow
 - Bài học: với đề lấy từ ảnh, phải gửi ảnh rõ, và bắt AI tách bạch phần “đọc được” với phần “đoán”
 
+<<<<<<< HEAD
+## Chương 6
+
+## Phần C
+=======
 ### [Ch5-02] VD2 vận tải xi măng
 - Người thực hiện / công cụ: Hồ Bảo / Muse
 - Template: T0 → T0b → T1
@@ -392,3 +422,4 @@
 - Kết quả cuối: 14 passed; toàn repo xem mục Ch1
 - Bài học: ngưỡng của kiểm tra thống kê phải được **tính** từ mô hình (giới hạn Bayes, SE), không đặt theo cảm giác.
   Phải xem lại bằng oracle trước khi kết luận code sai: ở đây oracle cho cùng kết quả nên lỗi nằm ở đáp án
+>>>>>>> origin/main

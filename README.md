@@ -6,11 +6,18 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 
 | Họ tên | MSSV | GitHub | Phụ trách chính | Tỷ lệ tham gia (%) |
 |---|---|---|---|---|
+<<<<<<< HEAD
+| Khang (trưởng nhóm) | | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
+| Anh Hoàng | | `sklshiro12345-create` | Chương 2, Phần C2, báo cáo PDF | |
+| Quốc Trí | | | Chương 3, Chương 5 | |
+| Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6, video | |
+=======
 | NGUYỄN THẾ KHANG|068207001032 | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
 | Anh Hoàng |056207001229 | `anhhoang1212` | Chương 2, Phần C2, báo cáo PDF | |
 | Quốc Trí | | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
 | Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6 | |
 | Hồ Bảo | | `baoho545-debug` | Chương 5, pilot lần 2 | |
+>>>>>>> origin/main
 | **Tổng** | | | | **100%** |
 
 > Điểm cá nhân = điểm nhóm × tỷ lệ tham gia. Chi tiết phân công và lịch: [phan-cong/](phan-cong/README.md).
@@ -19,11 +26,16 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 
 | Công cụ | Phiên bản / model | Dùng cho việc gì | Người dùng |
 |---|---|---|---|
+<<<<<<< HEAD
+| Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul` | |
+| Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
+=======
 | Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul`, Chương 1, Phần C.1, mẫu báo cáo | Khang |
 | Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
 | Claude | _(Quốc Trí điền phiên bản)_ | Mã, test, hồ sơ bài Chương 3 | Quốc Trí |
 | Muse | Không có số phiên bản công khai | Pilot lần 2, Chương 5 | Hồ Bảo |
 | _(chưa dùng)_ | | Chương 4, Chương 6 | Thái Tuấn |
+>>>>>>> origin/main
 
 Toàn bộ prompt nằm trong [PROMPT_LOG.md](PROMPT_LOG.md).
 
