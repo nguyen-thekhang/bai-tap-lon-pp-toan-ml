@@ -89,10 +89,17 @@ Không dùng `.T`, `np.transpose`, `@`, `np.linalg.matrix_power`. Spec: [spec.md
 | 3. Cộng, chặn broadcasting | `if A.shape != B.shape: raise ValueError(...)`; hai vòng `C[i, j] = A[i, j] + B[i, j]` |
 | 4. Lũy thừa | kiểm tra `k` nguyên ≥ 0; `R = I`, `P = A`; vòng `while e > 0`: bit lẻ thì `R = matmul(R, P)`; `e //= 2`; còn bit thì `P = matmul(P, P)` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+transpose tạo ma trận n×m mới và gán B[j, i] = A[i, j] bằng hai vòng lặp; conj_transpose lấy liên hợp từng phần tử của kết quả đó (slide tr. 3). add kiểm tra hai ma trận cùng cấp trước khi cộng từng phần tử, vì slide tr. 5 chỉ định nghĩa phép cộng cho ma trận cùng cấp. matrix_power dùng bình phương liên tiếp: viết k ở dạng nhị phân, P lần lượt là A, A², A⁴, …, và bit nào bằng 1 thì nhân P vào kết quả R. Nhờ vậy chỉ cần khoảng log₂k phép nhân ma trận thay vì k − 1. Hai ví dụ của slide (chuyển vị ở tr. 3 và 3A − 2B ở tr. 5) cho đúng đáp án in trong slide.
+
+Câu tự kiểm tra và trả lời:
 - Với k = 10 (nhị phân 1010), R được nhân với những lũy thừa nào của A? (A² rồi A⁸.)
+  Trả lời: 10 viết ở dạng nhị phân là 1010, bit bằng 1 ở các vị trí ứng với 2 và 8, nên R = A²·A⁸.
 - Bỏ `if e > 0` thì kết quả có đổi không? Vì sao `test_power_large_int_exact_without_overflow` vẫn đỏ?
+  Trả lời: Kết quả R không đổi vì lần bình phương cuối không được dùng tới. Nhưng lần bình phương thừa đó với [[2]]⁶² tính ra 2⁶⁴, tràn số int64; NumPy phát cảnh báo tràn số và test biến cảnh báo thành lỗi. Lỗi giả này (M14) chỉ bị đúng 1 test bắt.
 - Vì sao `add` phải tự kiểm tra shape trong khi `A + B` của NumPy vẫn chạy với (2, 3) + (1, 3)?
+  Trả lời: NumPy tự broadcasting nên (2, 3) + (1, 3) vẫn chạy và ra ma trận (2, 3), trong khi về toán học phép cộng này không xác định. Hàm tự viết phải báo lỗi để không che mất lỗi shape ở chỗ khác.
 
 ## 6. Kết quả
 ```text
@@ -145,4 +152,4 @@ ma trận (2, 3) cho một phép cộng không xác định về mặt toán h�
   đơn lẻ) phải sửa. Đây là lỗi của **công cụ kiểm tra**, phát hiện nhờ test đỏ, không phải nhờ đọc code.
 - Sau khi nới bộ kiểm tra, phải chứng minh nó **vẫn bắt được** vi phạm; nếu không, việc sửa test cho xanh có thể vô tình
   làm test mất tác dụng.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

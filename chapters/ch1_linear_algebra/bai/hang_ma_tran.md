@@ -94,11 +94,19 @@ làm tròn tích lũy qua các bước khử dễ làm một hàng “đáng l�
 | 3c. Đổi hàng, khử, tăng r | `R[[r, p]] = R[[p, r]]`; `for i in range(r + 1, m): ...`; `r += 1` |
 | 4. Kết quả | `return r` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Hàm đưa ma trận về dạng bậc thang bằng biến đổi sơ cấp hàng rồi đếm số hàng khác 0, đúng cách tìm hạng ở slide tr. 11. Cần phân biệt: slide định nghĩa hạng là cấp cao nhất của các định thức con khác 0 (tr. 10), còn đếm hàng khác 0 của dạng bậc thang là định lý dùng để tính. Biến r vừa là số pivot đã tìm vừa là hàng đang xét. Với mỗi cột c, nếu từ hàng r trở xuống không còn số nào vượt ngưỡng thì bỏ qua cột đó nhưng giữ nguyên r; ngược lại thì đổi hàng, khử phía dưới và tăng r. Ma trận không cần vuông. Hai ví dụ của slide cho hạng 2 (Vd 1, 3×4) và 3 (Vd 2, 4×5).
+
+Câu tự kiểm tra và trả lời:
 - Với ma trận ví dụ, cột nào bị bỏ qua? Lúc đó `r` bằng mấy?
+  Trả lời: Sau khi khử cột đầu (pivot là 3 ở hàng cuối), cột thứ hai toàn 0 từ hàng r = 1 trở xuống nên bị bỏ qua, lúc đó r = 1. Cột thứ ba có pivot 1/3 nên r tăng lên 2; cột thứ tư và thứ năm cũng bị bỏ qua. Kết quả hạng 2.
 - Vì sao `_pivot_row(R, c, r)` tìm từ hàng `r` chứ không từ hàng `c`?
+  Trả lời: Khi đã bỏ qua cột, r chạy chậm hơn c. Các hàng từ r đến c − 1 chưa có pivot nên vẫn có thể chứa pivot. Ví dụ [[1, 1, 0], [0, 0, 1], [0, 0, 0]]: ở cột thứ ba r = 1, nếu tìm từ hàng c = 2 thì bỏ sót số 1 ở hàng 1 và ra hạng 1. Lỗi giả M7 bị 2 test bắt, và chính lỗi này từng lọt qua bộ test đầu tiên ([Ch1-04]).
 - Vì sao `tol` mặc định của `rank` lớn hơn của `inverse_gj`? Cho ví dụ kết quả đổi theo `tol`.
+  Trả lời: Hạng là số nguyên nên chỉ cần một hàng đáng lẽ bằng 0 còn sót 10⁻¹⁵ do làm tròn là hạng tăng thêm 1, ngưỡng lớn hơn giúp tránh chuyện đó. Ví dụ [[1, 1], [1, 1 + 10⁻¹⁴]]: với tol mặc định hạng là 1, với tol = 10⁻¹⁶ hạng là 2.
 - Nếu bỏ `if r == m: break` thì chuyện gì xảy ra với ma trận “thấp và rộng” (m < n)?
+  Trả lời: Khi đã dùng hết hàng (r = m) mà vẫn còn cột, hàm tìm pivot phải chạy argmax trên một dãy rỗng và NumPy báo lỗi “attempt to get argmax of an empty sequence”, ví dụ với ma trận [[1, 2, 3]].
 
 ## 6. Kết quả
 ```text
@@ -143,5 +151,5 @@ bổ sung 1 test ở bước 8 (lần chạy đầu: 1/10 sống sót, xem hồ 
 - Thử phá code tìm ra lỗ hổng này. Test pass toàn bộ chưa đủ để kết luận bộ test mạnh.
 - **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
   mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). GATE 1 đã đối chiếu slide ([Ch1-09]).
   Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.

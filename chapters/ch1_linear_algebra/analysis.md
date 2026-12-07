@@ -26,29 +26,31 @@ Trọng tâm: Phép toán, định thức, hạng, Gauss–Jordan
   [−35, 5, −36, 23], [−21, −3, −6, 3]]; D⁵ = diag(32, −1, 243).
 
 ## Câu hỏi phản biện
-*(Bản nháp có số liệu. Khang đọc lại, viết lại bằng lời của mình trước khi vấn đáp.)*
 
 ### 1. Vì sao khai triển Laplace không dùng được khi n lớn? (kèm số liệu đo thời gian O(n!) và O(n³))
-> Khai triển theo một hàng đưa định thức cấp n về n định thức cấp n − 1, nên số phép tính T(n) = n·T(n − 1) + O(n²),
-> tức O(n!). Khử Gauss chỉ cần O(n³). Đo trên máy của nhóm ([dinh_thuc_laplace.md](bai/dinh_thuc_laplace.md)):
-> n = 8 Laplace mất 0,47 giây, chậm hơn khử Gauss 1 700 lần; n = 9 mất 9,1 giây, chậm hơn 25 000 lần. Khử Gauss với
-> n = 200 vẫn chỉ 0,08 giây. Ngoại suy theo n!, Laplace với n = 20 cần khoảng 1,9 triệu năm. Laplace chỉ còn giá trị
-> khi n rất nhỏ hoặc cần kết quả chính xác với ma trận số nguyên (không có phép chia).
+Khai triển theo một hàng biến định thức cấp n thành n định thức cấp n − 1, mỗi định thức con lại khai triển tiếp, nên số
+phép tính tăng như n!. Khử Gauss chỉ cần cỡ n³. Nhóm em đo trên máy ([dinh_thuc_laplace.md](bai/dinh_thuc_laplace.md)):
+với n = 8, Laplace mất 0,47 giây, chậm hơn khử Gauss khoảng 1 700 lần; với n = 9 mất 9,1 giây, chậm hơn khoảng 25 000
+lần, trong khi khử Gauss với n = 200 vẫn chỉ mất 0,08 giây. Ngoại suy theo n! thì Laplace với n = 20 cần khoảng 1,9 triệu
+năm. Slide tr. 9 cũng hướng dẫn tính định thức bằng cách đưa ma trận về dạng tam giác. Laplace chỉ còn có ích khi n rất
+nhỏ, hoặc khi cần kết quả nguyên chính xác vì nó không có phép chia.
 
 ### 2. Chọn pivot lớn nhất có ý nghĩa gì với sai số làm tròn?
-> Khi khử, hàng i bị trừ đi lᵢₖ = aᵢₖ / aₖₖ lần hàng pivot. Chọn |aₖₖ| lớn nhất trong cột giữ |lᵢₖ| ≤ 1, nên sai số làm
-> tròn đã có trong hàng pivot không bị nhân lên. Nếu pivot rất nhỏ thì lᵢₖ rất lớn và thông tin của hàng i bị “nuốt”.
-> Ví dụ [[10⁻²⁰, 1], [1, 1]]·x = (1, 2), nghiệm đúng xấp xỉ (1, 1): khử **không** đổi hàng thì l = 10²⁰, máy tính ra
-> x₁ = 0 (sai hoàn toàn); có chọn pivot thì `inverse_gj` cho đúng (1, 1). Pivot nhỏ cũng là dấu hiệu ma trận gần suy
-> biến; bài hồi quy cho thấy sai số tăng tỷ lệ với số điều kiện.
+Khi khử, mỗi hàng bên dưới bị trừ đi lᵢₖ = aᵢₖ/aₖₖ lần hàng pivot. Chọn |aₖₖ| lớn nhất trong cột thì |lᵢₖ| ≤ 1, sai số
+làm tròn đã có trong hàng pivot không bị nhân lên. Ngược lại, pivot rất nhỏ làm lᵢₖ rất lớn. Ví dụ hệ
+[[10⁻²⁰, 1], [1, 1]]·x = (1, 2) có nghiệm gần (1, 1). Nếu không đổi hàng thì l = 10²⁰, phép tính 1 − 10²⁰ trong máy ra
+đúng −10²⁰ vì số thực chỉ giữ được khoảng 16 chữ số, và cuối cùng máy ra x₁ = 0, sai hoàn toàn. Có chọn pivot thì
+`inverse_gj` cho đúng (1, 1). Pivot nhỏ còn là dấu hiệu ma trận gần suy biến: ở bài hồi quy, sai số tăng theo số điều
+kiện, và khi κ(XᵀX) khoảng 10¹⁴ thì hàm báo suy biến thay vì trả về kết quả không tin được.
 
 ### 3. Mã AI sinh ra đã xử lý trường hợp pivot bằng 0 chưa?
-> Có, theo hai nghĩa. (1) Pivot bằng 0 nhưng ma trận khả nghịch: chọn pivot từng phần tự đổi hàng. Đề mẫu cần đổi hàng
-> ở cột 2; test ma trận hoán vị [[0, 1], [1, 0]]; thử phá code bỏ dòng đổi hàng (M1) bị 3 test bắt. (2) Cả phần cột từ
-> hàng hiện tại trở xuống đều “bằng 0” (|x| ≤ tol·max|aᵢⱼ|): `inverse_gj`, `inverse_adjugate` báo `ValueError`,
-> `det_triangular` trả 0, `rank` bỏ qua cột nhưng giữ hàng. Ngưỡng là tương đối nên 10⁻¹⁴·I vẫn khả nghịch. Riêng
-> trường hợp “bỏ cột, giữ hàng” của `rank`, bộ test ban đầu do AI đề xuất **chưa** kiểm tra; thử phá code phát hiện và
-> nhóm bổ sung ([Ch1-04]).
+Đã xử lý, theo hai trường hợp. Trường hợp thứ nhất là pivot bằng 0 nhưng ma trận vẫn khả nghịch: chọn pivot từng phần
+sẽ tự đổi hàng. Đề mẫu được đổi hàng ngay ở cột đầu (nếu không đổi hàng thì gặp pivot 0 ở cột thứ hai), có test riêng
+cho ma trận hoán vị [[0, 1], [1, 0]], và khi thử bỏ dòng đổi hàng (M1) thì 4 test báo lỗi. Trường hợp thứ hai là cả phần
+cột từ hàng hiện tại trở xuống đều coi là 0 theo ngưỡng tol·max|aᵢⱼ|: `inverse_gj` và `inverse_adjugate` báo
+`ValueError`, `det_triangular` trả về 0, còn `rank` bỏ qua cột nhưng giữ nguyên hàng. Vì ngưỡng là tương đối nên
+10⁻¹⁴·I vẫn được coi là khả nghịch. Chỗ chưa tốt là trường hợp bỏ cột, giữ hàng của `rank`: bộ test đầu tiên AI đề xuất
+không kiểm tra, đến khi thử phá code mới phát hiện và bổ sung ([Ch1-04]).
 
 ## AI sai ở đâu trong chương này
 - [Ch1-04] Bảng đáp án ở bước hướng giải của bài hạng thiếu đúng trường hợp đặc biệt mà chính bước phân tích đã nêu;

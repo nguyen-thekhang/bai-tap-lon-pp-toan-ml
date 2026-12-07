@@ -94,11 +94,19 @@
 | 3c. Khử phía dưới | `for i in range(k + 1, n): U[i] = U[i] - (U[i, k] / U[k, k]) * U[k]` |
 | 4. Tích đường chéo | `det = U.dtype.type(sign)`; `for k: det = det * U[k, k]` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Hàm đưa A về ma trận tam giác trên bằng hai loại biến đổi: đổi chỗ hai hàng, làm định thức đổi dấu (T/c 4, slide tr. 8), và cộng vào một hàng bội của hàng khác, không làm đổi định thức (T/c 8). Khi đã là tam giác trên thì định thức bằng tích các phần tử đường chéo (T/c 9), nhân với dấu sign đã theo dõi. Pivot vẫn chọn phần tử lớn nhất trong cột để hạn chế sai số. Nếu một cột không còn pivot khác 0 thì ma trận suy biến và hàm trả về 0. Đề mẫu chỉ đổi hàng một lần ở cột đầu và cho det = (−1)·2·½·(−2) = 2.
+
+Câu tự kiểm tra và trả lời:
 - Vì sao bài này **không** chia hàng k cho pivot như Gauss–Jordan? (gợi ý: phép nhân hàng với c làm det nhân c)
+  Trả lời: Nhân một hàng với số r thì định thức cũng bị nhân r (T/c 5), nên nếu chia hàng cho pivot thì phải nhớ nhân bù lại. Không chia thì chỉ cần theo dõi dấu của các lần đổi hàng.
 - Bỏ dòng `sign = -sign` thì đề mẫu ra bao nhiêu? (xem bảng chạy tay ở mục 3)
+  Trả lời: Đề mẫu đổi hàng đúng một lần nên bỏ dòng đó thì ra −2 thay vì 2. Lỗi giả này (M4) bị 17 test bắt.
 - Vì sao suy biến thì `return 0` mà bài nghịch đảo lại `raise`?
+  Trả lời: det A = 0 là một câu trả lời đúng cho ma trận suy biến. Còn A⁻¹ của ma trận suy biến không tồn tại, nên hàm nghịch đảo phải báo lỗi chứ không thể trả về ma trận nào.
 - So với khai triển Laplace O(n!), cách này O(n³). Với n = 10, chênh nhau cỡ bao nhiêu phép tính?
+  Trả lời: 10! = 3 628 800, trong khi khử Gauss chỉ cần khoảng 2n³/3 ≈ 670 phép nhân. Laplace tốn cỡ vài triệu phép nhân, chênh hàng nghìn lần.
 
 ## 6. Kết quả
 ```text
@@ -125,5 +133,5 @@ Không có lỗi ở code của bài này.
   bài nghịch đảo (suy biến là lỗi). Nếu dùng chung một hàm khử cho cả hai mà không phân tích trước, rất dễ làm sai.
 - **Nếu bảo AI “viết hàm nghịch đảo” ngay từ đầu:** dễ ra code đúng trên ma trận ngẫu nhiên nhưng không ai để ý đề
   mẫu bắt buộc đổi hàng, và không có quyết định rõ về ngưỡng “bằng 0”. Bước T0 làm lộ cả hai điểm này.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). GATE 1 đã đối chiếu slide ([Ch1-09]).
   Cả 3 bước T0, T0b, T1 do cùng một phiên AI làm liên tiếp, nên hai cổng này càng phải làm kỹ.

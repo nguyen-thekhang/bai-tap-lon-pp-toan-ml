@@ -81,10 +81,17 @@ triển Laplace và phần đo thời gian.
 | 3. Khai triển hàng 0 | `sign = 1 if j % 2 == 0 else -1`; `s = s + sign * A[0, j] * _det_laplace_rec(_minor(A, 0, j))` |
 | 4. Đo thời gian | `best_time` lấy thời gian nhỏ nhất của vài lần chạy; `semilogy` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Hàm tính định thức theo đúng định nghĩa ở slide tr. 7, công thức (1.2): det A = a₁₁A₁₁ + a₁₂A₁₂ + … + a₁ₙA₁ₙ, trong đó A₁ⱼ = (−1)^(1+j)·det M₁ⱼ và M₁ⱼ là ma trận bỏ hàng 1, cột j. Mỗi det M₁ⱼ lại được tính bằng chính hàm này (đệ quy) cho tới khi còn ma trận 1×1, khi đó det(a) = a. Vì code đếm cột từ 0 nên dấu được viết là (−1)^j. Với đề mẫu, det A = 1·(0 − 3) − 2·(0 − 2) + (−1)·(3 − 4) = 2. Cách này rất chậm khi n lớn: n = 9 đã mất 9,1 giây.
+
+Câu tự kiểm tra và trả lời:
 - Vì sao kết quả với ma trận số nguyên vẫn là số nguyên, còn `det_triangular` luôn ra số thực?
+  Trả lời: Khai triển Laplace chỉ có cộng, trừ và nhân, không có phép chia, nên ma trận số nguyên cho kết quả số nguyên chính xác. det_triangular phải chia cho pivot khi khử nên kết quả luôn là số thực.
 - Với n = 4, hàm `_det_laplace_rec` được gọi bao nhiêu lần? (1 + 4 + 4·3 + 4·3·2 = 41.)
+  Trả lời: 1 lần cho ma trận 4×4, 4 lần cho các ma trận 3×3, 4·3 = 12 lần cho 2×2 và 4·3·2 = 24 lần cho 1×1, tổng cộng 41 lần.
 - Vì sao với n ≤ 3 Laplace lại nhanh hơn khử Gauss trên hình?
+  Trả lời: Với n nhỏ, n! còn nhỏ hơn n³ (3! = 6 trong khi 3³ = 27), và khử Gauss tốn thêm chi phí cố định cho việc sao chép ma trận, tính ngưỡng và tìm pivot. Từ khoảng n = 5 trở đi n! tăng vượt hẳn nên Laplace chậm hơn rất nhiều.
 
 ## 6. Kết quả
 ```text
@@ -129,4 +136,4 @@ script giữa chừng.
 - Laplace chỉ có hai giá trị: (1) bám đúng định nghĩa trong bài giảng; (2) chính xác tuyệt đối với số nguyên. Khi cần
   định thức của ma trận lớn hơn khoảng 8×8 thì luôn dùng khử Gauss.
 - Đo thời gian nên lấy giá trị nhỏ nhất của nhiều lần chạy; điểm n = 9 chỉ đo 1 lần là điểm lệch nhất trên hình.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

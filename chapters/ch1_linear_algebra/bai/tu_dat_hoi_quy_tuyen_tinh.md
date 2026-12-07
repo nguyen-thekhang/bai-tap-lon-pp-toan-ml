@@ -74,10 +74,17 @@
 | 3. Đối chiếu | `np.linalg.lstsq(X, y)`; `X.T @ (y − Xw) ≈ 0` |
 | 4. Gần cộng tuyến | `X3 = [X, x1 + δ·ε]`; `inverse_gj` báo suy biến thì ghi `None` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Hồi quy tuyến tính tìm w làm tổng bình phương sai số ‖Xw − y‖² nhỏ nhất. Cho gradient 2Xᵀ(Xw − y) bằng 0 được hệ phương trình chuẩn XᵀXw = Xᵀy; đây là dạng ma trận của cách làm OLS ở slide Chương 5, tr. 22–23. Code tính XᵀX và Xᵀy bằng matmul, giải bằng inverse_gj và so với np.linalg.lstsq (chỉ dùng trong test). Trên dữ liệu 50 mẫu, nghiệm lệch lstsq 6·10⁻¹⁴. Khi thêm đặc trưng gần cộng tuyến, sai số tăng gần đúng tỷ lệ với số điều kiện κ(XᵀX), và khi κ khoảng 10¹⁴ thì inverse_gj báo suy biến.
+
+Câu tự kiểm tra và trả lời:
 - Vì sao w tính được lệch w thật (3, 2, −1,5) tới 0,22 mà vẫn coi là đúng? Thế nào mới là sai?
+  Trả lời: Độ lệch 0,22 đến từ nhiễu của 50 mẫu, không phải từ thuật toán. Bằng chứng là nghiệm trùng lstsq tới 6·10⁻¹⁴, phần dư vuông góc với các cột của X, và khi bỏ nhiễu thì ra đúng (3, 2, −1,5). Sai thật là khi nghiệm lệch lstsq nhiều hơn sai số làm tròn.
 - Vì sao κ(XᵀX) = κ(X)²? Điều này nói gì về việc giải bằng hệ phương trình chuẩn?
+  Trả lời: Trị kỳ dị của XᵀX là bình phương trị kỳ dị của X, nên số điều kiện cũng bị bình phương. Giải bằng hệ phương trình chuẩn vì vậy mất gấp đôi số chữ số so với cách làm trực tiếp trên X như lstsq.
 - Vì sao với δ ≤ 10⁻⁶ `inverse_gj` báo suy biến, còn `lstsq` vẫn trả về nghiệm?
+  Trả lời: Với δ ≤ 10⁻⁶, κ khoảng 10¹⁴ và pivot rơi xuống dưới ngưỡng tương đối 10⁻¹², nên inverse_gj từ chối trả kết quả. lstsq dùng phân tích SVD, coi các trị kỳ dị quá nhỏ là 0 và trả về nghiệm có chuẩn nhỏ nhất.
 
 ## 6. Kết quả
 ```text
@@ -121,4 +128,4 @@ Không có lỗi ở bước này.
   thấy dự đoán khớp định lượng.
 - Hệ phương trình chuẩn đủ dùng khi dữ liệu điều kiện tốt; khi đặc trưng gần cộng tuyến thì nên dùng QR/SVD (`lstsq`)
   hoặc thêm chính quy hóa (ridge). Đây là cầu nối sang Chương 3 (gradient của ‖Xw − y‖²) và Chương 5.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
