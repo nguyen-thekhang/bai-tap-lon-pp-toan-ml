@@ -1,7 +1,7 @@
 # Tự đặt cơ bản: LP 2 biến
 
 - Chương: 5 · Loại bài: tự đặt đề (cơ bản)
-- Người làm: Hồ Bảo · Người phản biện: Khang · Mã prompt: [Ch5-04]
+- Người làm: Hồ Bảo · Người phản biện: Khang · Công cụ AI: Muse · Mã prompt: [Ch5-04]
 
 ## 1. Đề bài
 
@@ -38,4 +38,4 @@ Không phát sinh lỗi.
 
 ## 9. Phản tư — GATE 5
 
-(Bản nháp cho Hồ Bảo chỉnh lại.) Vẽ miền chấp nhận giúp thấy ngay vì sao nghiệm LP nằm ở đỉnh.
+(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi: nghiệm (2, 2), giá trị −10, khớp bảng đỉnh tính tay ngay lần đầu. Bài học: vẽ miền chấp nhận giúp thấy ngay vì sao nghiệm LP nằm ở đỉnh — miền là đa giác lồi bị chặn nên LP đạt tối ưu tại một đỉnh, và tính tay giá trị tại 5 đỉnh (0, −6, −10, −9, −6) chốt đáp án trước khi giải lại bằng linprog để đối chiếu.
