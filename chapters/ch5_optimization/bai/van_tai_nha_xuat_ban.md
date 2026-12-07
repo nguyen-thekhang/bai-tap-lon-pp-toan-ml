@@ -50,4 +50,4 @@ Test biên S = R lúc đầu chốt một nghiệm duy nhất nhưng bài chọn
 
 ## 9. Phản tư — GATE 5
 
-(Bản nháp cho Hồ Bảo chỉnh lại bằng lời của mình.) Việc chốt đáp án tính tay trước code giúp test có mốc độc lập; điểm dễ sai nhất là thêm điểm giả sai phía khi S ≠ R và tưởng nghiệm LP luôn duy nhất.
+(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Lỗi đáng nhớ nhất ở bài này là test biên S = R: AI giả định nghiệm LP duy nhất nên test chốt một nghiệm cụ thể, trong khi bài có hai nghiệm tối ưu cùng giá trị; đã sửa thành chỉ kiểm giá trị tối ưu và ràng buộc. Bài học: chốt đáp án tính tay trước code để test có mốc độc lập, và khi S ≠ R phải kiểm kỹ phía điểm giả vì thêm sai phía sẽ đổi cả bài toán.
