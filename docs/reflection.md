@@ -26,7 +26,7 @@ Hiện prompt log chỉ đủ căn cứ để phân loại **4 vấn đề** dư
 |---|---|---|---|
 | 1 | **Ch2-02: expected matrix của `similar_matrix` sai dấu**, AI đưa `[[2,1],[0,3]]` thay vì `[[2,-1],[0,3]]`. | AI tính tay nhầm dấu ở cột biến đổi; người làm kiểm tra lại trước lần chạy test. | Sửa expected value, không sửa hàm. Luôn kiểm đáp án tính tay bằng phép biến đổi độc lập hoặc oracle. |
 | 2 | **Ch2-03: ma trận chuyển cơ sở sai chiều theo quy ước dự án.** | Prompt không nêu định nghĩa P; AI trả `S⁻¹B`, trong khi `spec.md` quy định `P(B→S)=B⁻¹S`. Tọa độ `[u]B` AI tính riêng vẫn đúng. | Viết quan hệ `[u]B=P[u]S` trong spec và prompt; kiểm tra bằng một vector cụ thể. |
-| 3 | **Ch2-01: spec và code không khớp về bước Newton.** | Spec ban đầu mô tả “chỉnh Newton”, nhưng implementation dùng Durand-Kerner. | Sửa spec cho đúng thuật toán thật, đồng thời ghi rõ hạn chế hội tụ với nghiệm bội. |
+| 3 | **Ch2-01: spec và code không khớp về bước Newton.** | Spec ban đầu mô tả “chỉnh Newton”, nhưng implementation dùng Durand–Kerner. | Sửa spec cho đúng thuật toán thật, đồng thời ghi rõ hạn chế hội tụ với nghiệm bội. |
 | 4 | **Ch5-01: AI không đọc chắc ký hiệu trên ảnh slide mờ và phải đoán nội dung.** | Nhật ký ghi lần đầu chỉ đọc được nội dung chung; ảnh rõ hơn mới phân biệt được ký hiệu. | Gửi ảnh rõ, yêu cầu AI tách phần đọc được khỏi phần suy đoán; chưa xác nhận cách hiểu “2 bài VD” với giảng viên thì không coi là yêu cầu đã chốt. |
 | 5 | **Chưa có bằng chứng trong ZIP – chờ nhóm bổ sung.** | Không tự chuyển các mutant M07/M28/M29/M30 thành lỗi AI: đó là các lỗi giả được cố ý cấy trong mutation testing. | Mỗi người gửi một mục có prompt gốc và kết quả thực tế; chỉ sau đó mới chốt bảng 5 lỗi. |
 
