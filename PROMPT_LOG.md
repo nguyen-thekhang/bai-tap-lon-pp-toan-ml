@@ -332,16 +332,6 @@
 
 ## Chương 4
 
-### [Ch4-01] Câu hỏi tự đặt cho bản tự học: sinh mẫu chuẩn nhiều chiều bằng Cholesky
-- Người thực hiện / công cụ: Anh Hoàng / Claude Opus 5.5 (claude.ai)
-- Template: T7
-- Mục tiêu: góp 1 câu hỏi tự đặt cho `chapters/ch4_probability/selfstudy.md`, nối Ch4 với hàm `cholesky` của Ch2
-- Prompt: "bạn cứ tự ghi" (sau khi AI nêu quy định viết bằng lời của chính mình ở đầu file)
-- Kết quả AI: soạn câu hỏi số 2 và câu trả lời: X = μ + L·Z có E[X] = μ, Cov(X) = L·Lᵀ = Σ; khi Σ chỉ nửa xác định dương thì dùng Σ = P·D·Pᵀ, L = P·D^(1/2)
-- Kiểm chứng: chạy `mlmath.ch2.cholesky` và `orthogonal_diagonalize`, 200 000 mẫu, seed 0: trung bình (1,000; −2,000), hiệp phương sai [[4,01; 2,00], [2,00; 3,00]] so với μ = (1, −2), Σ = [[4, 2], [2, 3]]; với Σ = [[1, 1], [1, 1]] thì `cholesky` báo lỗi, cách chéo hóa cho hiệp phương sai mẫu [[1,00; 1,00], [1,00; 1,00]] → ĐÚNG
-- Kết quả cuối: câu 2 trong `selfstudy.md`, nội dung do AI soạn
-- Bài học: câu hỏi tự học nối được hai chương (Ch2 → Ch4) dễ dùng khi vấn đáp; cần tự giải thích lại được vì sao Cov(L·Z) = L·Lᵀ
-
 ## Chương 5
 
 ### [Ch5-01] Soạn 2 ví dụ vận tải cho bài tập lớn (từ slide 16)
