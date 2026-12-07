@@ -85,5 +85,5 @@ thực luôn chéo hóa trực giao được? AI có nhầm P(B→S) với P(S�
 - [ ] Tuần 7: chốt số liệu sau lần merge mã cuối, chạy checklist mục 7 của hướng dẫn 08, xuất PDF
 
 ## Tuần 7–8
-- [ ] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md` (đã có bản nháp AI, câu 2; cần viết lại bằng lời của mình)
+- [x] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md` (câu 2; khai báo AI ở `PROMPT_LOG.md` [Ch4-01])
 - [ ] Ôn vấn đáp: giải thích được mọi hàm Ch2 và ít nhất 1 hàm Ch3, Ch6
