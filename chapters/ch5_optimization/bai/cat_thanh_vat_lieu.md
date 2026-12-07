@@ -1,7 +1,7 @@
 # Cắt thanh vật liệu
 
 - Chương: 5 · Loại bài: đề mẫu LP (mô hình hoá LP thực tế)
-- Người làm: Hồ Bảo · Người phản biện: Khang · Mã prompt: [Ch5-04]
+- Người làm: Hồ Bảo · Người phản biện: Khang · Công cụ AI: Muse · Mã prompt: [Ch5-04]
 
 ## 1. Đề bài
 
@@ -38,4 +38,4 @@ Không phát sinh lỗi; ghi nhận nghiệm không duy nhất nên test không 
 
 ## 9. Phản tư — GATE 5
 
-(Bản nháp cho Hồ Bảo chỉnh lại.) Đếm mẫu biến bài cắt rời rạc thành bài chọn số lượng nguyên quen thuộc.
+(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi: đáp án tính tay (tổng nhu cầu dài 24 > 20 nên cần ít nhất 3 thanh) khớp kết quả solver, 3 thanh, phần dư 6. Bài học: nghiệm tối ưu không duy nhất — tổ hợp solver chọn và tổ hợp tính tay cùng tối ưu như nhau — nên test chỉ chốt số thanh, phần dư và sản lượng khớp nhu cầu, không chốt một tổ hợp mẫu cụ thể. Số liệu là số liệu tự chọn, chưa có xác nhận của Khang.
