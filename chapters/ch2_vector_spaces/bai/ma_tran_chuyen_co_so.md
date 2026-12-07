@@ -28,12 +28,18 @@ Nếu B* và S* chứa các vector cơ sở theo cột, `coordinates(B,u)` giả
 Lệnh `python notebooks/ch2_demo.py` cho: 
 
 ```text
-P(B→S) = [[ 0.5, -0.5,  0.5],
-          [ 0.5,  0.5, -0.5],
-          [-0.5,  0.5,  0.5]]
-[u]B = [2, 0, 3]
+P(B→S) = [[ 0.5,  0.5, -0.5],
+          [-0.5,  0.5,  0.5],
+          [ 0.5, -0.5,  0.5]]
+[u]B = [0, 3, 2]
 max|B·[u]B - u| = 0
 ```
+
+Tính tay: 0·(1,1,0) + 3·(0,1,1) + 2·(1,0,1) = (2,3,5).
+
+**Sửa ngày 08/12/2026:** bản trước ghi `[u]B = [2, 0, 3]` vì demo nhập B theo hàng (mỗi hàng một vector), trong khi
+`coordinates` và `change_of_basis_matrix` coi mỗi **cột** là một vector cơ sở. Kết quả cũ là tọa độ theo thứ tự cơ sở
+(1,0,1), (1,1,0), (0,1,1), không đúng thứ tự trong đề. Demo đã đổi thành `B = np.array([...]).T`.
 
 **Lỗi AI đã ghi:** ở Ch2-03, khi prompt không nêu quy ước, AI trả `S⁻¹B` thay vì `B⁻¹S` theo spec dự án. Tọa độ `[u]B` mà AI tính độc lập vẫn đúng; ma trận P của AI không đúng theo quy ước dự án.
 
