@@ -99,10 +99,17 @@ có/không có cấu trúc; (14) vector 1 chiều → `ValueError`; (15) không 
 | 4. Đối xứng / Hermitian | `abs(A[i, j] - A[j, i]) > thr` / `abs(A[i, j] - np.conj(A[j, i])) > thr`, Hermitian duyệt cả j = i |
 | 5. Bậc thang | `_leading_index` tìm pivot; `if seen_zero_row or lead <= prev: return False` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Các hàm kiểm tra trực tiếp định nghĩa ở slide tr. 4–5, so với ngưỡng tương đối thay vì so bằng 0. Tam giác trên kiểm tra mọi phần tử dưới đường chéo, tam giác dưới kiểm tra phía trên, còn ma trận chéo là ma trận vừa tam giác trên vừa tam giác dưới, đúng như slide định nghĩa. Đối xứng so aᵢⱼ với aⱼᵢ, Hermitian so aᵢⱼ với liên hợp của aⱼᵢ. Các dạng này chỉ định nghĩa cho ma trận vuông nên ma trận không vuông trả về False. Bậc thang kiểm tra hai điều kiện của slide: hàng 0 phải nằm dưới cùng, và phần tử khác 0 đầu tiên của hàng dưới phải nằm bên phải của hàng trên. Bốn ma trận VD 2 của slide cho đúng kết quả: A và B không phải bậc thang, C và D là bậc thang.
+
+Câu tự kiểm tra và trả lời:
 - Vì sao `is_hermitian` duyệt `range(i, n)` (gồm đường chéo) còn `is_symmetric` chỉ cần `range(i + 1, n)`?
+  Trả lời: Hermitian đòi aᵢᵢ bằng liên hợp của chính nó, tức đường chéo phải là số thực, nên phải xét cả i = j. Với đối xứng thì aᵢᵢ = aᵢᵢ luôn đúng nên chỉ cần xét j > i.
 - Ma trận [[1, 2], [0, 0], [0, 3]] sai điều kiện nào của dạng bậc thang? Dòng code nào bắt điều đó?
+  Trả lời: Hàng 0 nằm trên hàng khác 0, sai điều kiện thứ nhất của slide. Code bắt bằng biến seen_zero_row trong dòng if seen_zero_row or lead <= prev. Lỗi giả bỏ điều kiện này (M18) chỉ bị 1 test bắt, đây là chỗ nên thêm test.
 - Ma trận 0 shape (2, 3) có phải bậc thang không? Có phải tam giác trên không? Vì sao?
+  Trả lời: Là bậc thang, vì không có hàng nào khác 0 nên cả hai điều kiện đều thỏa. Không phải tam giác trên vì slide chỉ định nghĩa ma trận tam giác cho ma trận vuông.
 
 ## 6. Kết quả
 ```text
@@ -144,4 +151,4 @@ Không có lỗi ở bước này.
   phải sửa lại.
 - Bảng đáp án dạng “ma trận × dạng” buộc phải nghĩ tới các ô ít gặp (đối xứng nhưng không Hermitian), là chỗ dễ sai nhất
   khi làm với số phức.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). T0, T0b, T1 do cùng một phiên AI làm liên tiếp nên cổng này phải làm kỹ. GATE 1 đã đối chiếu slide ([Ch1-09]).

@@ -9,7 +9,7 @@
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
 | Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
-| Ch1 | 9 | 5 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
+| Ch1 | 10 | 6 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 4 | 1 | 1 | 1 | 0 | 2 (spec–mã lệch; môi trường kiểm thử) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
@@ -236,6 +236,20 @@
 - Bài học: (1) đề cương không có số liệu không có nghĩa là slide không có, phải mở slide trước khi chốt đề;
   (2) so sánh biểu thức SymPy nên so dạng chuẩn (`expand`, `factor_list`), không so cấu trúc cây biểu thức;
   (3) cột đối chiếu slide do AI soát nên người làm vẫn phải mở đúng trang để xác nhận
+
+### [Ch1-10] T2 – Giải thích code bằng lời cho 11 hồ sơ, hoàn thiện 3 câu trả lời phản biện
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T2 (giải thích code)
+- Mục tiêu: hoàn thiện mục 5 “Hiểu code” của 11 hồ sơ Chương 1 (giải thích bằng lời, trả lời câu tự kiểm tra) và 3 câu
+  phản biện trong `analysis.md`; Khang dùng phần này để ôn lại từng hàm
+- Prompt (tóm tắt): soạn phần giải thích bằng lời ở mục 5 và câu trả lời phản biện theo giọng văn của nhóm, sau đó giảng
+  lại cho Khang từng phần
+- Kết quả AI: 11 đoạn giải thích, trả lời 37 câu tự kiểm tra; 3 câu phản biện viết lại thành đoạn văn
+- Kiểm chứng: mọi con số trong câu trả lời lấy từ lần chạy thật: `mutation_check.py` (M1 bị 4 test bắt, M2 23, M4 17,
+  M7 2, M14 1, M18 1, M21 10, M23 4), pivot của A(1 + 10⁻⁹) là 2, 2 và 2,25·10⁻⁹ với ngưỡng 3·10⁻¹², lỗi argmax trên dãy
+  rỗng khi bỏ `if r == m: break` → ĐÚNG
+- Bài học: câu tự kiểm tra có tác dụng nhất khi đáp án dựa vào số liệu chạy thật (số test bắt được từng lỗi giả), không
+  chỉ dựa vào lý thuyết; GATE 3 vẫn còn bước Quốc Trí phản biện
 
 ## Chương 2
 

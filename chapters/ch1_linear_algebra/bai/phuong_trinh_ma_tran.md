@@ -103,10 +103,17 @@ X = [[−0,5, 3, −1,5], [−0,5, 3, 1,5], [4, 2, 0]].
 | 4. Thế lại | `residual`: `max |(X − A)·Aᵀ − B|` |
 | 5. Dᵏ | `matrix_power(D, 5)` |
 
-**Khang tự viết lại bằng lời của mình** (⏳), rồi giải thích cho Quốc Trí khi review PR. Câu tự kiểm tra:
+Giải thích bằng lời:
+
+Nhân bên phải hai vế của (X − A)·Aᵀ = B với (Aᵀ)⁻¹ được X − A = B·(Aᵀ)⁻¹, suy ra X = A + B·(Aᵀ)⁻¹. Phải nhân bên phải vì phép nhân ma trận không giao hoán. Điều kiện là A khả nghịch, khi đó Aᵀ cũng khả nghịch và (Aᵀ)⁻¹ = (A⁻¹)ᵀ. Code tính (Aᵀ)⁻¹ bằng inverse_gj, nhân với B bằng matmul, cộng A bằng add, rồi thế ngược vào phương trình để kiểm tra. Với A, B của slide (tr. 12), det A = −3 nên phương trình có nghiệm duy nhất; B có hai cột bằng nhau nhưng không ảnh hưởng vì chỉ cần A khả nghịch. Phần Dᵏ dùng matrix_power và so với diag(dᵢᵏ).
+
+Câu tự kiểm tra và trả lời:
 - Vì sao X − A buộc X cùng cỡ A? Từ đó suy ra shape của B thế nào?
+  Trả lời: Phép trừ X − A chỉ xác định khi X cùng cỡ A, tức X là n×n. Khi đó B = (X − A)·Aᵀ là tích hai ma trận n×n nên B cũng phải là n×n. B của slide là 4×4, khớp với điều này.
 - Nếu viết `matmul(At_inv, B)` thì sai ở đâu? Với ma trận nào thì lỗi đó không lộ ra?
+  Trả lời: Viết matmul(At_inv, B) là tính (Aᵀ)⁻¹·B, nói chung khác B·(Aᵀ)⁻¹. Lỗi này không lộ ra khi B giao hoán với (Aᵀ)⁻¹, chẳng hạn B = I như câu (b). Câu (a) và câu (s) theo slide sẽ bắt được.
 - Vì sao Dᵏ của ma trận chéo chỉ là lũy thừa từng phần tử đường chéo?
+  Trả lời: Tích hai ma trận chéo là ma trận chéo có phần tử đường chéo là tích từng cặp. Quy nạp theo k được Dᵏ = diag(d₁ᵏ, …, dₙᵏ).
 
 ## 6. Kết quả
 ```text
@@ -164,5 +171,5 @@ nghiệm duy nhất.
   toán cuối cùng. Ghi ở [Ch1-07].
 - GATE 1 phát hiện slide có số liệu cụ thể cho Vd 2 (A, B 4×4 của Vd 1); đã thêm câu (s). Shape của slide (B 4×4)
   xác nhận lại kết luận sửa ở mục 8: B phải n×n.
-- **Còn chờ người:** GATE 3 (Khang tự giải thích, Quốc Trí phản biện). T0, T0b, T1 do cùng một phiên AI làm liên tiếp
+- **Còn chờ người:** GATE 3 (Quốc Trí phản biện trong PR). T0, T0b, T1 do cùng một phiên AI làm liên tiếp
   nên cổng này phải làm kỹ.
