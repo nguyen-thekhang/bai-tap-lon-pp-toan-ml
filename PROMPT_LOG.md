@@ -174,7 +174,7 @@
 - Kiểm chứng: toàn bộ 30 đáp án tính tay trong 8 bảng được soát lại bằng NumPy/SymPy (script ngoài repo, không dùng
   `mlmath`) → 30/30 khớp. Commit hồ sơ và spec **trước** commit code
 - Nguyên nhân (nếu sai): —
-- Kết quả cuối: GATE 2 đủ điều kiện về mặt nội dung; người chốt là Khang
+- Kết quả cuối: GATE 2 đủ điều kiện về nội dung; người chốt là Khang
 - Bài học: soát đáp án tính tay bằng oracle trước khi viết code rẻ hơn nhiều so với phát hiện ra test sai sau này
 
 ### [Ch1-07] T1 – Viết 13 hàm và 8 script; phát hiện lỗi shape trong phân tích (AI sai)
