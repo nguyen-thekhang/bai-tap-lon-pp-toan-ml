@@ -42,4 +42,4 @@ Test decay ban đầu dùng decay = 0.99 khiến bước tắt trước khi grad
 
 ## 9. Phản tư — GATE 5
 
-(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Lỗi đáng nhớ ở bài này là test decay dùng decay = 0.99: bước tắt quá nhanh nên GD dừng trước khi gradient đạt 1e-8; đổi sang 0.999 thì hội tụ. Bài học: bước giảm dần phải giảm đủ chậm để tổng quãng đường không bị chặn trước khi tới đích — và số vòng lặp chỉ có nghĩa khi kèm chuẩn gradient cuối, một cấu hình “dừng” chưa chắc đã hội tụ.
+Lỗi đáng nhớ ở bài này là test decay dùng decay = 0.99: bước tắt quá nhanh nên GD dừng trước khi gradient đạt 1e−8; đổi sang 0.999 thì hội tụ. Bài học: bước giảm dần phải giảm đủ chậm để tổng quãng đường không bị chặn trước khi tới đích — và số vòng lặp chỉ có nghĩa khi kèm chuẩn gradient cuối, một cấu hình "dừng" chưa chắc đã hội tụ.
