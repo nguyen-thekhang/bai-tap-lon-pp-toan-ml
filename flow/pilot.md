@@ -98,7 +98,7 @@ Người giải thích: ______ · Người nghe/hỏi: ______
 **Bài gợi ý:** VD1 – Nhà xuất bản (bài toán vận tải, [chapters/ch5_optimization/spec.md](../chapters/ch5_optimization/spec.md)),
 hoặc một bài Chương 1 · **Công cụ AI:** Muse · **Ngày:** 02/12/2026 · **Người chạy:** Hồ Bảo · **Người phản biện:** Khang
 
-Hồ sơ bài: `chapters/chN/bai/<ten_bai>.md` theo [bai_toan_template.md](bai_toan_template.md).
+Hồ sơ bài: `chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md` theo [bai_toan_template.md](bai_toan_template.md).
 
 | Bước | Đã làm | Bằng chứng (file / commit / mã prompt) | Gate |
 |---|---|---|---|

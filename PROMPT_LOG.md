@@ -8,12 +8,12 @@
 
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
-| Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
+| Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
 | Ch1 | 10 | 6 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 4 | 1 | 1 | 1 | 0 | 2 (spec–mã lệch; môi trường kiểm thử) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
-| Ch5 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình test decay 0.99 ở [Ch5-03]) |
 | Ch6 | | | | | | |
 
 ---
@@ -326,6 +326,33 @@
   Cách hiểu “2 bài VD” vẫn là suy đoán, cần giảng viên xác nhận.
 - Kết quả cuối: đề + đáp án trong `chapters/ch5_optimization/spec.md`; Quốc Trí làm phần mã và test theo flow
 - Bài học: với đề lấy từ ảnh, phải gửi ảnh rõ, và bắt AI tách bạch phần “đọc được” với phần “đoán”
+
+### [Ch5-02] VD2 vận tải xi măng
+- Người thực hiện / công cụ: Hồ Bảo / Muse
+- Template: T0 → T0b → T1
+- Mục tiêu: hồ sơ VD2 đủ 9 mục dùng lại hàm vận tải tổng quát.
+- Prompt: "Làm VD2 theo cùng flow, đáp án chốt f* = 700 trước khi code."
+- Kết quả AI: nghiệm và thế vị khớp tính tay, B1 thiếu 20, B3 thiếu 10.
+- Kiểm chứng: ĐÚNG, 3 test VD2 pass.
+- Bài học: chốt đáp án tính tay/spec trước code để test không biến đầu ra thư viện thành đáp án.
+
+### [Ch5-03] GD, Newton, lồi, Lagrange
+- Người thực hiện / công cụ: Hồ Bảo / Muse
+- Template: T0 → T0b → T1
+- Mục tiêu: cài đặt bắt buộc GD/Newton/lồi/Lagrange kèm test đáp án giải tích.
+- Prompt: "Cài các hàm Chương 5 còn lại, cấm scipy.optimize.minimize trong phần tự cài, test bằng đáp án giải tích."
+- Kết quả AI: các hàm hoàn thành; test decay ban đầu không hội tụ vì decay = 0.99 tắt bước quá nhanh.
+- Kiểm chứng: SAI ở cấu hình test decay; sửa decay = 0.999 thì hội tụ.
+- Bài học: bước giảm dần phải giảm đủ chậm để tổng quãng đường không bị chặn trước khi tới đích.
+
+### [Ch5-04] Cắt thanh, QP thuyền tới đảo, hai bài tự đặt
+- Người thực hiện / công cụ: Hồ Bảo / Muse
+- Template: T0 → T0b → T1
+- Mục tiêu: hoàn thành đề mẫu còn lại và hai bài tự đặt.
+- Prompt: "Làm bài cắt thanh, QP điểm gần nhất và hai bài tự đặt; repo không có số liệu cho hai đề mẫu nên tự chọn số liệu minh hoạ và ghi rõ."
+- Kết quả AI: cắt thanh 3 thanh dư 6; QP cho điểm (2, 1); LP 2 biến nghiệm (2, 2); logistic GD/Newton khớp oracle.
+- Kiểm chứng: ĐÚNG theo đáp án tính tay của từng bài.
+- Điểm chờ xác nhận: số liệu cắt thanh và bài thuyền tới đảo là tự chọn/tự đặt, cần Khang xác nhận trước khi chốt báo cáo.
 
 ## Chương 6
 

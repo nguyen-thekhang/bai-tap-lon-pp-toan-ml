@@ -49,5 +49,4 @@ C gửi A 800 cuốn, D gửi B 600 cuốn; mỗi kho dư 200 cuốn. f* = 64 00
 Test biên S = R lúc đầu chốt một nghiệm duy nhất nhưng bài chọn có hai nghiệm tối ưu cùng giá trị 50; test được sửa thành kiểm ràng buộc và giá trị tối ưu. Đây là lỗi AI ở bước viết test, ghi vào PROMPT_LOG [Pilot-02].
 
 ## 9. Phản tư — GATE 5
-
-(Bản nháp cho Hồ Bảo chỉnh lại bằng lời của mình.) Việc chốt đáp án tính tay trước code giúp test có mốc độc lập; điểm dễ sai nhất là thêm điểm giả sai phía khi S ≠ R và tưởng nghiệm LP luôn duy nhất.
+Lỗi đáng nhớ nhất ở bài này là test biên S = R: AI giả định nghiệm LP duy nhất nên test chốt một nghiệm cụ thể, trong khi bài có hai nghiệm tối ưu cùng giá trị; đã sửa thành chỉ kiểm giá trị tối ưu và ràng buộc. Bài học: chốt đáp án tính tay trước code để test có mốc độc lập, và khi S ≠ R phải kiểm kỹ phía điểm giả vì thêm sai phía sẽ đổi cả bài toán.
