@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|
 | Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
 | Ch1 | 10 | 6 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
-| Ch2 | 5 | 1 | 1 | 1 | 0 | 3 (spec–mã lệch; môi trường kiểm thử; lỗi giả tương đương khi thử phá code Ch3, [Ch2-05]) |
+| Ch2 | 6 | 1 | 1 | 1 | 0 | 4 (spec–mã lệch; môi trường kiểm thử; demo nhập cơ sở theo hàng, [Ch2-05]; lỗi giả tương đương khi thử phá code Ch3, [Ch2-06]) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
 | Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình test decay 0.99 ở [Ch5-03]) |
@@ -303,7 +303,21 @@
 - Kết quả cuối: bản hồ sơ và phản tư đã được chỉnh cho nhất quán; còn cần Anh Hoàng đối chiếu slide, ghi câu trả lời GATE 3 và nhóm bổ sung các lỗi AI từ chương khác.
 - Bài học: không gán lỗi giả trong mutation testing thành lỗi AI đã quan sát; không đánh đồng expected value sai với hàm implementation sai.
 
-### [Ch2-05] Gỡ xung đột, soát GATE 3, phản biện Ch3 và cập nhật báo cáo (08/12/2026)
+### [Ch2-05] Hoàn thiện B.2, gỡ xung đột Chương 2 và câu hỏi tự đặt Ch4 (07/12/2026)
+- Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Code – Claude Opus 5.5 (phiên https://claude.ai/code/session_017NgmbLSWak8cCM1XwFDyhW)
+- Template: T6 (rà soát, đối chiếu và hoàn thiện)
+- Mục tiêu: hoàn thiện mục B.2 trong báo cáo Word; gỡ dấu xung đột PR #12 trong Chương 2; đánh dấu tiến độ trong `phan-cong/Anh Hoàng.md`; thêm câu hỏi tự đặt cho `ch4_probability/selfstudy.md`.
+- Prompt: **không lưu nguyên văn.** Mục này dựng lại ngày 08/12/2026 từ mô tả PR #18, #19 và 8 commit có ghi `Claude-Session` của phiên trên. Không được hiểu là transcript.
+- Kết quả AI:
+  - PR #18: chỉnh kiểu B.2 theo khung B.1, thêm Bảng 12 (số test theo nhóm hàm, cộng lại 110), đánh lại số bảng 13–16, cập nhật mục lục và danh mục.
+  - PR #19: gỡ 7 khối xung đột trong `mlmath/ch2.py`, giữ phía `origin/main`; chọn bản `prompts.md`, `analysis.md` khớp báo cáo; tick các việc đã có bằng chứng trong `phan-cong/Anh Hoàng.md`.
+  - Ch4 selfstudy: AI soạn bản nháp câu hỏi 2 (sinh mẫu N(μ, Σ) bằng Cholesky). Sau đó câu trả lời được **thay bằng bản Anh Hoàng tự viết** (commit 6ab7fd0).
+- Kiểm chứng: theo mô tả PR #19, `python -m pytest` → 417 passed, `chapters/ch2_vector_spaces` → 110 passed, demo mục 3 cho [u]_B = (0, 3, 2) và B·[u]_B − u = 0. Ngày 08/12 đã chạy lại và đối chiếu thêm bằng `np.linalg.solve` (xem [Ch2-06]).
+- Nguyên nhân (nếu sai): phát hiện đáp án đổi cơ sở cũ trong báo cáo, [u]_B = (2, 0, 3), là sai. Nguyên nhân: `notebooks/ch2_demo.py` nhập B **theo hàng**, trong khi hàm coi mỗi **cột** là một vector cơ sở. Đã sửa bằng `B.T` và sửa báo cáo, hồ sơ `ma_tran_chuyen_co_so.md`.
+- Kết quả cuối: PR #18 và #19 merge vào `main` ngày 07/12/2026 (giờ UTC).
+- Bài học: kiểm tra quy ước hàng/cột ở **cả demo**, không chỉ ở hàm; thử lại kết quả bằng phép tổ hợp tuyến tính (0·b₁ + 3·b₂ + 2·b₃ = u) trước khi đưa vào báo cáo.
+
+### [Ch2-06] Gỡ xung đột, soát GATE 3, phản biện Ch3 và cập nhật báo cáo (08/12/2026)
 - Người thực hiện / công cụ: Đào Phúc Anh Hoàng / Claude Code – Claude Opus 5.5 (phiên https://claude.ai/code/session_017NgmbKpe5Jn2Gp14gd1JbQ)
 - Template: T6 (rà soát, đối chiếu) + T7 (phản biện)
 - Mục tiêu: kiểm tra và merge PR #19, #18; soát câu trả lời GATE 3 pilot; phản biện Chương 3; cập nhật bìa, khai báo AI, C.2.1, B.2 và Kết luận trong báo cáo.
@@ -316,7 +330,7 @@
 - Kiểm chứng: `python -m pytest` → 417 passed; `mutation_check.py` Ch2 → 0/32 sống sót; docx qua validate XML và được render kiểm tra trang.
 - Nguyên nhân (nếu sai): khi thử phá code Ch3, AI cài một lỗi giả tương đương (`np.outer(b, a).T` bằng đúng `np.outer(a, b)`), nên "lọt" không phản ánh điểm yếu của test. AI tự phát hiện và loại lỗi giả này khỏi kết quả. Lần đầu chèn ghi chú dưới Bảng 15, AI chép đoạn văn nhiều run nên dính chữ của đoạn cũ; phát hiện khi đọc lại bằng pandoc, đã sửa trước khi commit.
 - Kết quả cuối: `main` không còn xung đột ở Chương 2; báo cáo có số liệu kiểm chứng mới.
-- Bài học: lỗi giả khi thử phá code phải thực sự đổi hành vi (tránh lỗi giả tương đương); AI soát GATE 3 phải chạy thử từng khẳng định chứ không chỉ đọc. Các PR #18, #19 trước đó được soạn trong một phiên Claude Code khác (session_017NgmbLSWak8cCM1XwFDyhW); Anh Hoàng cần bổ sung mục riêng nếu còn lưu prompt.
+- Bài học: lỗi giả khi thử phá code phải thực sự đổi hành vi (tránh lỗi giả tương đương); AI soát GATE 3 phải chạy thử từng khẳng định chứ không chỉ đọc. Các PR #18, #19 trước đó thuộc phiên khác, khai báo ở [Ch2-05].
 
 ## Chương 3
 
