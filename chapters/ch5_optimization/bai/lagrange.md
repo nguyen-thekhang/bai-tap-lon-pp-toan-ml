@@ -1,7 +1,7 @@
 # Ràng buộc đẳng thức bằng nhân tử Lagrange
 
 - Chương: 5 · Loại bài: cài đặt bắt buộc (Lagrange)
-- Người làm: Hồ Bảo · Người phản biện: Khang · Mã prompt: [Ch5-03]
+- Người làm: Hồ Bảo · Người phản biện: Khang · Công cụ AI: Muse · Mã prompt: [Ch5-03]
 
 ## 1. Đề bài
 
@@ -38,4 +38,4 @@ Không phát sinh lỗi.
 
 ## 9. Phản tư — GATE 5
 
-(Bản nháp cho Hồ Bảo chỉnh lại.) Lagrange biến bài có ràng buộc thành một hệ tuyến tính duy nhất khi mục tiêu là bậc hai.
+(BẢN NHÁP — Hồ Bảo đọc lại và sửa bằng lời của mình trước khi chốt.) Bài này không phát sinh lỗi: nghiệm x = (0.5, 0.5), λ = −1, f* = 0.5 khớp nghiệm hình học ngay lần đầu. Bài học: Lagrange biến bài có ràng buộc thành một hệ tuyến tính duy nhất khi mục tiêu là bậc hai — nhưng hệ KKT chỉ có nghiệm duy nhất khi Q xác định dương trên không gian null của A và A đủ hạng hàng, nên test biên suy biến phải ném ValueError.
