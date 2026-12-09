@@ -31,3 +31,32 @@ def test_known_wrong_answers_are_rejected():
     g = ch3.numerical_matrix_gradient(lambda M: np.linalg.det(M), X)
     assert np.linalg.norm(np.linalg.det(X) * np.linalg.inv(X) - g) / np.linalg.norm(g) > 1e-3  # quên chuyển vị
 
+# --- Bổ sung đối chiếu thư viện oracle (sympy.diff) theo phản biện Issue #22 ---
+
+def test_oracle_sympy_quadratic_and_least_squares():
+    import pytest
+    sp = pytest.importorskip("sympy")
+
+    # Tạo biến ký hiệu x0, x1, ..., x_{n-1}
+    x_syms = sp.symbols(f"x0:{n}")
+    x_vec = sp.Matrix(x_syms)
+    A_sp = sp.Matrix(A.tolist())
+    b_sp = sp.Matrix(b.tolist())
+    subs_dict = dict(zip(x_syms, x.tolist()))
+
+    # 1. Đối chiếu grad_quadratic_form: f(x) = x^T A x
+    f_quad = (x_vec.T * A_sp * x_vec)[0, 0]
+    grad_quad_sp = np.array(
+        [float(sp.diff(f_quad, xi).subs(subs_dict)) for xi in x_syms],
+        dtype=float,
+    )
+    close(ch3.grad_quadratic_form(A, x), grad_quad_sp, tol=1e-10)
+
+    # 2. Đối chiếu grad_least_squares: f(x) = ||Ax - b||_2^2
+    res = A_sp * x_vec - b_sp
+    f_ls = (res.T * res)[0, 0]
+    grad_ls_sp = np.array(
+        [float(sp.diff(f_ls, xi).subs(subs_dict)) for xi in x_syms],
+        dtype=float,
+    )
+    close(ch3.grad_least_squares(A, b, x), grad_ls_sp, tol=1e-10)

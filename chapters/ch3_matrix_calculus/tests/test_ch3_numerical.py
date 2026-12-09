@@ -58,8 +58,9 @@ def test_jacobian_known():
     J = numerical_jacobian(g, np.array([0.3, 0.5, -0.2]))
     assert J.shape == (2, 3)
     assert np.allclose(J, [[1, 0, 1], [0, 1, -1]], atol=1e-8)
-    
-    # --- Bổ sung theo phản biện Issue #22 ---
+
+# --- Bổ sung theo phản biện Issue #22 ---
+
 def test_forward_value():
     g = numerical_gradient(lambda v: v @ v, np.array([1.0, 2.0]), delta=1e-5, method="forward")
     assert np.allclose(g, np.array([2.0, 4.0]), atol=1e-4)
@@ -97,5 +98,4 @@ def test_jacobian_edge_cases():
         numerical_jacobian(lambda v: np.array([0.0]), np.ones((2, 2)))
     with pytest.raises(ValueError):
         numerical_jacobian(lambda v: np.array([0.0]), np.array(1.0))
-
 
