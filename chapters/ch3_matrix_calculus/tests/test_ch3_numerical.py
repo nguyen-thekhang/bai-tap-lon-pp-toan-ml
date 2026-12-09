@@ -58,3 +58,44 @@ def test_jacobian_known():
     J = numerical_jacobian(g, np.array([0.3, 0.5, -0.2]))
     assert J.shape == (2, 3)
     assert np.allclose(J, [[1, 0, 1], [0, 1, -1]], atol=1e-8)
+
+# --- Bổ sung theo phản biện Issue #22 ---
+
+def test_forward_value():
+    g = numerical_gradient(lambda v: v @ v, np.array([1.0, 2.0]), delta=1e-5, method="forward")
+    assert np.allclose(g, np.array([2.0, 4.0]), atol=1e-4)
+
+def test_hessian_edge_cases():
+    # Trường hợp n = 1
+    H_1d = numerical_hessian(lambda v: v[0] ** 3, np.array([2.0]))
+    assert H_1d.shape == (1, 1)
+    assert np.allclose(H_1d, [[12.0]], atol=1e-4)
+
+    # Trường hợp hàm tuyến tính (H = 0)
+    H_lin = numerical_hessian(lambda v: 3.0 * v[0] - 2.0 * v[1], np.array([1.5, -0.7]))
+    assert H_lin.shape == (2, 2)
+    assert np.allclose(H_lin, np.zeros((2, 2)), atol=1e-5)
+
+    # ValueError khi x không phải mảng 1 chiều
+    with pytest.raises(ValueError):
+        numerical_hessian(lambda v: 0.0, np.ones((2, 2)))
+    with pytest.raises(ValueError):
+        numerical_hessian(lambda v: 0.0, np.array(1.0))
+
+def test_jacobian_edge_cases():
+    # Trường hợp m = 1 (đầu ra 1 phần tử, n = 3)
+    J_m1 = numerical_jacobian(lambda v: np.array([v[0] ** 2 + 2.0 * v[1] - v[2]]), np.array([1.0, 2.0, 3.0]))
+    assert J_m1.shape == (1, 3)
+    assert np.allclose(J_m1, [[2.0, 2.0, -1.0]], atol=1e-6)
+
+    # Trường hợp n = 1 (đầu vào 1 biến, m = 2)
+    J_n1 = numerical_jacobian(lambda v: np.array([v[0] ** 2, 3.0 * v[0]]), np.array([2.0]))
+    assert J_n1.shape == (2, 1)
+    assert np.allclose(J_n1, [[4.0], [3.0]], atol=1e-6)
+
+    # ValueError khi x không phải mảng 1 chiều
+    with pytest.raises(ValueError):
+        numerical_jacobian(lambda v: np.array([0.0]), np.ones((2, 2)))
+    with pytest.raises(ValueError):
+        numerical_jacobian(lambda v: np.array([0.0]), np.array(1.0))
+
