@@ -80,40 +80,18 @@ Bài học từ E2: **công cụ kiểm chứng cũng phải được kiểm ch�
 
 ## 2. Hiểu mã – phần nhóm phải tự viết (GATE 3)
 
-Người giải thích: Anh Hoàng · Người nghe/hỏi: Khang _(chờ buổi giải thích lại; ghi câu hỏi của Khang bên dưới)_
+Người giải thích: ______ · Người nghe/hỏi: ______
 
 1. Vì sao vòng `k` nằm trong cùng? Nếu đổi thứ tự vòng `i, k, j` thì kết quả có đổi không, và lúc đó cần sửa gì?
-   > Đặt `k` trong cùng là để tính trọn vẹn một tích vô hướng ∑ₖ A[i, k]·B[k, j] cho cặp `(i, j)` rồi mới ghi vào
-   > `C[i, j]`; biến `s` chỉ reset ở vòng `j` và dồn theo `k`.
-   > Kết quả toán học không đổi, nhưng nếu đổi sang `i, k, j` mà giữ nguyên cách dùng `s` thì tính sai: chạy thử với
-   > `A = [[1, 2], [3, 4]]`, `B = [[5, 6], [7, 8]]` ra `[[14, 30], [28, 60]]` thay vì `[[19, 22], [43, 50]]` (mỗi ô
-   > chỉ giữ phần đóng góp của `k` cuối và `s` bị cộng lẫn qua các cột `j`).
-   > Để bản `i, k, j` đúng: bỏ `s`, khởi tạo `C` toàn `0` từ đầu và dùng `C[i, j] += A[i, k] * B[k, j]`.
+   > _tự trả lời_
 2. Vì sao `n = 0` cho ra ma trận 0 shape `(m, p)` mà không phải lỗi?
-   > `range(0)` không chạy lần nào, `s` giữ giá trị khởi tạo `0` nên trả về ma trận toàn `0` shape `(m, p)`. Về toán
-   > học đây là tổng rỗng (empty sum) của tích vô hướng trên không gian 0 chiều, quy ước bằng `0`, nên kết quả này
-   > đúng chứ không phải lỗi.
+   > _tự trả lời_
 3. Vì sao khởi tạo `s = C.dtype.type(0)` mà không phải `s = 0.0`? (gợi ý: mutant M3)
-   > `C` đã có `dtype` theo `np.result_type(A, B)` và lệnh gán `C[i, j] = s` ép kiểu về `C`, nên `s = 0.0` không làm
-   > đổi `dtype` của `C` (hai ma trận `int32` vẫn ra `int32`, giá trị `[[11]]` vẫn đúng). Vấn đề là `0.0` làm biến
-   > tích lũy `s` thành `float64`, dễ sai giá trị ở số nguyên lớn: `A = [[2**53 + 1, 1]]` (`int64`) nhân
-   > `B = [[1], [0]]`, đáp án đúng `9007199254740993` nhưng qua `float64` bị làm tròn thành `9007199254740992`. Số phức
-   > không bị ảnh hưởng vì cộng với `0.0` vẫn ra số phức. Mutant M3 là chuyện khác: nó đổi `dtype` của `C` thành
-   > `float`, không phải đổi `s`.
+   > _tự trả lời_
 4. Tại sao dùng `np.asarray` trong `_as_matrix` mà vẫn không vi phạm quy tắc “không sửa input”?
-   > `np.asarray` không tạo bản sao khi đầu vào đã là `ndarray` mà trả về chính đối tượng đó (`np.asarray(x) is x`
-   > là `True`). Toàn bộ `matmul` chỉ đọc `A` và `B`, không gán đè lên chúng, nên không sửa input, đúng với
-   > `test_does_not_mutate_input`. Không tạo bản sao khác với làm biến đổi dữ liệu gốc.
+   > _tự trả lời_
 5. Độ phức tạp là bao nhiêu? Ước lượng thời gian khi m = n = p = 200 so với `np.matmul`.
-   > Ba vòng lặp lồng nhau chạy theo `m`, `n`, `p` nên có `m·n·p` phép nhân, độ phức tạp O(m·n·p) (ma trận vuông cỡ
-   > `n` là O(n³)).
-   > Số đo với `m = n = p = 200` (**đo trên máy ảo**, 08/12/2026): `matmul` ≈ 1,06 s, `np.matmul` ≈ 0,0017 s, chênh
-   > khoảng 620 lần. _(Anh Hoàng đo lại trên máy mình nếu có.)_
-   > Chênh lớn vì vòng lặp Python thuần có chi phí điều khiển vòng lặp và thao tác từng phần tử cao, còn `np.matmul`
-   > đi xuống tầng cài đặt tối ưu (BLAS / mã máy). Nhóm vẫn tự cài để nắm rõ thuật toán, kiểu dữ liệu và các trường
-   > hợp biên trước khi dùng hàm có sẵn.
-
-Câu hỏi của Khang khi nghe giải thích: _(điền sau buổi giải thích)_
+   > _tự trả lời và đo thử_
 
 ## 3. Lần chạy 2 – nhóm tự chạy theo flow đã sửa (bắt buộc)
 

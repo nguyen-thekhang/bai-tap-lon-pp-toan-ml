@@ -42,4 +42,4 @@ Công cụ AI dùng cho Chương 5 là Muse, không ghi phiên bản vì Muse kh
 
 ## 8. Hạn chế và việc còn lại
 
-GATE 3 (hiểu code) của 9 hồ sơ đang chờ Khang hỏi trong PR; GATE 5 (phản tư) đã viết xong theo 2 lỗi đã ghi lại. Hai bộ số liệu tự chọn (cắt thanh và thuyền tới đảo) cần Khang xác nhận trước khi nộp. Bảng thống kê mục 1 trong `docs/reflection.md` hiện vẫn ghi Chương 5 là 4 prompt và tổng 20 prompt; nhóm cập nhật bảng này khi chốt C2.
+GATE 3 (hiểu code) của 9 hồ sơ đang chờ Khang hỏi trong PR; GATE 5 (phản tư) đã viết xong theo 2 lỗi đã ghi lại. Hai bộ số liệu tự chọn (cắt thanh và thuyền tới đảo) cần Khang xác nhận trước khi nộp. Bảng thống kê §1 trong `docs/reflection.md` hiện vẫn ghi Chương 5 là 1 prompt và tổng 6 prompt; nhóm cập nhật bảng này khi chốt C2.
