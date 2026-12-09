@@ -30,3 +30,4 @@ def test_known_wrong_answers_are_rejected():
     assert np.linalg.norm(2 * A @ X - g) / np.linalg.norm(g) > 1e-3      # thiếu Aᵀ
     g = ch3.numerical_matrix_gradient(lambda M: np.linalg.det(M), X)
     assert np.linalg.norm(np.linalg.det(X) * np.linalg.inv(X) - g) / np.linalg.norm(g) > 1e-3  # quên chuyển vị
+

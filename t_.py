@@ -1,0 +1,51 @@
+[33mcommit 404057e71a2c388becc514386854785f4bb98baa[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mtri/ch3-test-spec[m[33m, [m[1;31morigin/tri/ch3-test-spec[m[33m)[m
+Merge: 9065fe4 54b39c8
+Author: phamquoctri-vsc <phamquoctri05071007@gmail.com>
+Date:   Wed Dec 9 20:39:03 2026 +0800
+
+    Merge main, resolve PROMPT_LOG conflict, and restore flow/flow.mmd
+
+[33mcommit 9065fe4471386a2ad94686e3294cc107c62909df[m
+Author: phamquoctri-vsc <phamquoctri05071007@gmail.com>
+Date:   Wed Dec 9 20:31:22 2026 +0800
+
+    Update PROMPT_LOG.md
+
+ PROMPT_LOG.md                              | 13 [32m++++++[m[31m-------[m
+ chapters/ch3_matrix_calculus/PROMPT_LOG.md |  2 [32m+[m[31m-[m
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+
+[33mcommit c38610470ccd66f884f1c95f1646d5cc4d35688a[m
+Author: phamquoctri-vsc <phamquoctri05071007@gmail.com>
+Date:   Mon Dec 7 20:56:01 2026 +0800
+
+    ch3: bằng chứng sử dụng AI (prompt log, prompts, analysis, rủi ro, hồ sơ bài)
+
+ apply_ch3_evidence.py                   | 182 [32m++++++++++++++++++++++++++++++++[m
+ chapters/ch3_matrix_calculus/prompts.md |  21 [32m++++[m
+ 2 files changed, 203 insertions(+)
+
+[33mcommit 1b1fc5b1e67d35b8cc1e37a43716304d51184cb0[m
+Author: phamquoctri-vsc <phamquoctri05071007@gmail.com>
+Date:   Mon Dec 7 20:53:09 2026 +0800
+
+    ch3: bằng chứng sử dụng AI (prompt log, prompts, analysis, rủi ro, hồ sơ bài)
+
+ PROMPT_LOG.md                                      | 125 [32m++++++++[m[31m-[m
+ chapters/ch3_matrix_calculus/PROMPT_LOG.md         | 282 [32m+++++++++++++++++++++[m
+ chapters/ch3_matrix_calculus/analysis.md           |  23 [32m+[m[31m-[m
+ chapters/ch3_matrix_calculus/bai/bang_dao_ham.md   |  16 [32m+[m[31m-[m
+ .../bai/jacobian_hessian_de_mau1.md                |  16 [32m+[m[31m-[m
+ .../bai/numerical_gradient_delta.md                |  16 [32m+[m[31m-[m
+ .../bai/quy_tac_chuoi_de_mau2.md                   |  16 [32m+[m[31m-[m
+ .../bai/quy_tac_tich_de_mau3.md                    |  16 [32m+[m[31m-[m
+ .../ch3_matrix_calculus/bai/taylor_hai_bien.md     |  16 [32m+[m[31m-[m
+ .../bai/tu_dat_ham_hop_ma_tran.md                  |  16 [32m+[m[31m-[m
+ .../bai/tu_dat_hoi_quy_tuyen_tinh.md               |  16 [32m+[m[31m-[m
+ .../ch3_matrix_calculus/bai/tu_dat_logistic.md     |  16 [32m+[m[31m-[m
+ chapters/ch3_matrix_calculus/bang_chung_ai.md      |  39 [32m+++[m
+ chapters/ch3_matrix_calculus/prompts.md            |  14 [31m-[m
+ flow/RULES.md                                      |   1 [32m+[m
+ flow/flow.mmd                                      |  27 [31m--[m
+ flow/risks.md                                      |  10 [32m+[m
+ 17 files changed, 544 insertions(+), 121 deletions(-)
