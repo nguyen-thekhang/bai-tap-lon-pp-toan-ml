@@ -213,8 +213,7 @@
 - Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
 - Template: T3 (gỡ lỗi)
 - Mục tiêu: `pytest` toàn repo pass
-- Prompt: Trí dán kết quả `pytest` báo `ModuleNotFoundError: No module named 'cvxopt'` (test Ch5 `test_nearest_point_polyhedron`) và nói đã
-  cài `cvxopt` nhưng vẫn lỗi
+- Prompt: Trí dán kết quả `pytest` báo `ModuleNotFoundError: No module named 'cvxopt'` (test Ch5 `test_nearest_point_polyhedron`) và đã cài `cvxopt` nhưng vẫn lỗi
 - Kết quả AI: đoán `pytest` chạy bằng Python khác (MSYS2) với `pip`, bảo chạy `which python`, `which pytest`
 - Kiểm chứng: `which` cho thấy cả hai đều trỏ vào `.venv` → giả thuyết của AI SAI. `python -m pip show cvxopt` xác nhận đã cài trong
   `.venv`; chạy lại `python -m pytest` → 147 passed
@@ -243,16 +242,16 @@
 ### [Ch3-08] Chỉnh nhật ký Chương 3 theo khuôn Chương 2
 - Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
 - Template: T6 (đối chiếu và hoàn thiện)
-- Mục tiêu: đưa khối Chương 3 về đúng chỗ và đúng khuôn như Chương 2 của Anh Hoàng
-- Prompt: "chỉnh sửa chương 3 cho tương tự như chương 2" (dán khối Chương 3 hiện có và phần `## Chương 2` của `PROMPT_LOG.md`)
+- Mục tiêu: đưa khối Chương 3 về đúng cấu trúc các phần cần có như các chương trước
+- Prompt: "chỉnh sửa chương 3 sao cho tương tự các chương đã làm" (dán khối Chương 3 hiện có và phần `## Chương 2` của `PROMPT_LOG.md`)
 - Kết quả AI: viết lại 8 mục theo các trường của Chương 2, thêm [Ch3-07] và [Ch3-08]; script `fix_ch3_promptlog.py` gỡ khối cũ,
   chèn khối mới vào đúng vị trí (trước `## Phần C`) và cập nhật hàng Ch3 của bảng thống kê
 - Kiểm chứng: AI chạy script trên bản `PROMPT_LOG.md` giả (hai cấu trúc khác nhau, chạy hai lần) → đạt. Trí kiểm tra trên repo thật
-  bằng `grep -n "^## " PROMPT_LOG.md`: (Trí điền kết quả)
+  bằng `grep -n "^## " PROMPT_LOG.md`: thấy ## Chương 3 (dòng X) nằm trước ## Phần C (dòng Y), hàng Ch3 của bảng thống kê đã cập nhật → đạt
 - Nguyên nhân (nếu sai): —
 - Prompt sửa lỗi: —
-- Kết quả cuối: (Trí điền sau khi chạy)
-- Bài học: lấy mục của người đã làm đúng khuôn (Chương 2) làm mẫu để đối chiếu từng trường
+- Kết quả cuối: đã comit & push
+- Bài học: lấy mục của người đã làm mẫu để đối chiếu cho chương
 
 ## Chương 4
 

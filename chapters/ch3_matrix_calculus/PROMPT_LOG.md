@@ -243,7 +243,7 @@
 ### [Ch3-08] Chỉnh nhật ký Chương 3 theo khuôn Chương 2
 - Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
 - Template: T6 (đối chiếu và hoàn thiện)
-- Mục tiêu: đưa khối Chương 3 về đúng chỗ và đúng khuôn như Chương 2 của Anh Hoàng
+- Mục tiêu: đưa các mục của chương 3 tương tự như các chương đã có
 - Prompt: "chỉnh sửa chương 3 cho tương tự như chương 2" (dán khối Chương 3 hiện có và phần `## Chương 2` của `PROMPT_LOG.md`)
 - Kết quả AI: viết lại 8 mục theo các trường của Chương 2, thêm [Ch3-07] và [Ch3-08]; script `fix_ch3_promptlog.py` gỡ khối cũ,
   chèn khối mới vào đúng vị trí (trước `## Phần C`) và cập nhật hàng Ch3 của bảng thống kê
