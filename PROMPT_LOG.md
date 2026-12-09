@@ -9,7 +9,7 @@
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
 | Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
-| Ch1 | 10 | 6 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
+| Ch1 | 11 | 7 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 6 | 1 | 1 | 1 | 0 | 4 (spec–mã lệch; môi trường kiểm thử; demo nhập cơ sở theo hàng, [Ch2-05]; lỗi giả tương đương khi thử phá code Ch3, [Ch2-06]) |
 | Ch3 | | | | | | |
 | Ch4 | | | | | | |
@@ -250,6 +250,26 @@
   rỗng khi bỏ `if r == m: break` → ĐÚNG
 - Bài học: câu tự kiểm tra có tác dụng nhất khi đáp án dựa vào số liệu chạy thật (số test bắt được từng lỗi giả), không
   chỉ dựa vào lý thuyết; GATE 3 vẫn còn bước Quốc Trí phản biện
+
+### [Ch1-11] Phản tư Ch1 và C1 cho C2, câu hỏi tự đặt Chương 4, soát phản biện Chương 5 (09/12/2026)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T5 (phản biện bộ test và mã Chương 5), T7 (gia sư cho câu hỏi tự học Chương 4), viết phản tư
+- Mục tiêu: làm nốt các việc còn lại của Khang trong `phan-cong/Khang.md`: phản tư Ch1 và C1 (mục 7 của
+  `docs/reflection.md`, thêm dòng 5 của bảng lỗi AI), một câu hỏi tự đặt cho `ch4_probability/selfstudy.md`, phản biện
+  Chương 5
+- Prompt (tóm tắt): làm nốt các việc còn thiếu của Khang trong danh sách phân công, rồi giải thích lại
+- Kết quả AI: phản tư dựa trên [Ch1-04], [Ch1-07], [Ch1-09], [C1-02]; câu hỏi 3 của selfstudy (độ chính xác 66/90 của C1
+  so với giới hạn Bayes, dùng phân phối nhị thức và Chebyshev); bản nháp 3 câu hỏi phản biện Chương 5
+- Kiểm chứng: số liệu câu hỏi 3 chạy lại từ `integration/test_pipeline.py`: giới hạn Bayes 0,83195, σ = 0,0394,
+  z = −2,50; P(K ≤ 66) theo nhị thức 0,0123, xấp xỉ chuẩn 0,0124, chặn Chebyshev 0,160. Công thức EX = np, DX = np(1 − p)
+  và bất đẳng thức Chebyshev đối chiếu slide `Math_for_ML_chapter3,4.pdf` tr. 29 và tr. 37. Phản biện Chương 5: chạy
+  `pytest chapters/ch5_optimization` (18 passed), đọc `mlmath/ch5.py`, thấy `np.linalg.solve`, `np.linalg.eigvalsh`,
+  `np.linalg.norm` trong phần tự cài (RULES §4) và mỗi hàm chỉ có 1–2 test (RULES §5) → ghi thành câu hỏi phản biện
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: `docs/reflection.md` mục 7, `chapters/ch4_probability/selfstudy.md` câu 3; câu hỏi phản biện Chương 5
+  chờ Khang đăng vào PR #14
+- Bài học: câu hỏi tự học gắn với số liệu thật của nhóm (C1) dễ kiểm chứng hơn câu hỏi lý thuyết chung; phản biện phải
+  đọc mã nguồn, vì test tĩnh chỉ cấm `minimize` nên không bắt được `np.linalg` trong phần tự cài
 
 ## Chương 2
 

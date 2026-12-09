@@ -17,9 +17,11 @@
 
 ## Việc trưởng nhóm (liên tục)
 - [x] Mời **Quốc Trí** (`phamquoctri-vsc`) và `baoho545-debug` vào repo (01/12)
-- [ ] Nhắc Quốc Trí, `baoho545-debug` chấp nhận lời mời (hạn 7 ngày); mời lại Thái Tuấn vì lời mời cũ đã quá hạn
-- [ ] Bật bảo vệ nhánh `main`: bắt buộc PR + 1 người duyệt (Settings → Branches)
-- [ ] Họp 15 phút cuối tuần; cập nhật bảng tiến độ trong `README.md`
+- [x] Nhắc Quốc Trí, `baoho545-debug` chấp nhận lời mời (hạn 7 ngày); mời lại Thái Tuấn vì lời mời cũ đã quá hạn
+      · 09/12: cả 4 bạn đã là thành viên repo
+- [ ] Bật bảo vệ nhánh `main`: bắt buộc PR + 1 người duyệt (Settings → Branches) · repo private gói miễn phí không bật
+      được (GitHub báo cần GitHub Pro); nhóm tự giữ luật không push thẳng lên `main`
+- [ ] Họp 15 phút cuối tuần; cập nhật bảng tiến độ trong `README.md` · bảng tiến độ cập nhật 09/12
 - [ ] Theo dõi bảng hàm bàn giao trong [phan-cong/README.md](README.md#2-hàm-bàn-giao-giữa-các-chương-hợp-đồng-giao-diện); báo sớm nếu ai trễ
 - [ ] Tuần 7: chốt tỷ lệ tham gia (%) với cả nhóm, ghi vào `README.md`
 
@@ -70,10 +72,13 @@ ma trận suy biến và gần suy biến · sai số theo số điều kiện �
 
 ## Tuần 2–5 – Phản biện Chương 4 (Thái Tuấn) và Chương 5 (`baoho545-debug`)
 Với mỗi PR được gán:
-- [ ] Chạy `pytest`, đọc spec và test: có oracle độc lập không? có trường hợp biên không?
-- [ ] Nghe người làm giải thích, hỏi ít nhất 1 câu, ghi câu hỏi vào PR
+- [x] Chạy `pytest`, đọc spec và test: có oracle độc lập không? có trường hợp biên không?
+      · Chương 5 (09/12, [Ch1-11]): 18 passed; vận tải có oracle độc lập (tính tay + thế vị); thiếu test biên.
+      Chương 4 chưa có gì để phản biện
+- [ ] Nghe người làm giải thích, hỏi ít nhất 1 câu, ghi câu hỏi vào PR · 3 câu hỏi cho Chương 5 đã soạn, chờ đăng vào PR #14
 - [ ] Tự giải thích lại được ít nhất 1 hàm chính của chương (chuẩn bị vấn đáp)
-- [ ] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ
+- [x] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ · Chương 5 chưa approve: phần tự cài gọi
+      `np.linalg.solve`, `np.linalg.eigvalsh`, `np.linalg.norm` (RULES §4), mỗi hàm chỉ 1–2 test (RULES §5)
 
 ## Tuần 5–7 – Phần C1: Mini-pipeline tích hợp
 Thư mục: `integration/`
@@ -85,9 +90,11 @@ Thư mục: `integration/`
 - [x] Viết `integration/README.md`: sơ đồ luồng, kết quả, hàm của chương nào được dùng ở đâu
 
 ## Tuần 7–8
-- [ ] Viết phần phản tư Ch1 và C1 gửi Anh Hoàng (C2)
+- [x] Viết phần phản tư Ch1 và C1 gửi Anh Hoàng (C2) · `docs/reflection.md` mục 7
 - [x] Báo cáo: viết Mở đầu, Phần A, C.1; rà lại B.1 (Chương 1) khi các hàm còn lại xong, điền phần đối chiếu slide
       và câu trả lời phản biện · viết thẳng vào `docs/bao-cao/bao-cao-tong-hop.docx` (PR #10) thay vì gửi file riêng
-- [ ] Góp ≥ 1 “lỗi đáng nhớ của AI” và 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
+- [x] Góp ≥ 1 “lỗi đáng nhớ của AI” và 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md` · lỗi [Ch1-07] ở dòng 5
+      bảng lỗi AI của `docs/reflection.md`; câu hỏi 3 của selfstudy (độ chính xác C1 so với giới hạn Bayes)
 - [ ] Rà `README.md` lần cuối, nộp link Git, ôn vấn đáp (giải thích được mọi hàm Ch1 + ít nhất 1 hàm Ch4, Ch5)
 - [ ] Xoá thư mục `huong-dan/` theo checklist trong `huong-dan/07-truoc-khi-nop.md` (mục 3), mời giảng viên vào repo
+      · để đến lúc nộp, vì Thái Tuấn còn cần hướng dẫn; mời giảng viên cần username GitHub của thầy
