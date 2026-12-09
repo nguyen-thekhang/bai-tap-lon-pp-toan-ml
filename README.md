@@ -10,7 +10,7 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 | Đào Phúc Anh Hoàng |056207001229 | `anhhoang1212` | Chương 2, Phần C2, báo cáo PDF | |
 | Phạm Quốc Trí |075207020369 | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
 | Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6 | |
-| Hồ Bảo | | `baoho545-debug` | Chương 5, pilot lần 2 | |
+| Hồ Gia Bảo |079206027143 | `baoho545-debug` | Chương 5, pilot lần 2 | |
 | **Tổng** | | | | **100%** |
 
 > Điểm cá nhân = điểm nhóm × tỷ lệ tham gia. Chi tiết phân công và lịch: [phan-cong/](phan-cong/README.md).
