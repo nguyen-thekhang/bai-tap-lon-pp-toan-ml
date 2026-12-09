@@ -30,13 +30,13 @@
 ## Tuần 1–2 – Pilot lần 2 trên VD1 vận tải (Phần A, cùng Khang)
 Đây là lần đầu nhóm chạy **flow đã sửa** trọn một bài, và cũng là bài đầu tiên của Chương 5.
 
-- [ ] Hồ sơ `chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md` theo `flow/bai_toan_template.md`, đề và đáp án
+- [x] Hồ sơ `chapters/ch5_optimization/bai/van_tai_nha_xuat_ban.md` theo `flow/bai_toan_template.md`, đề và đáp án
       đối chiếu lấy từ [chapters/ch5_optimization/spec.md](../chapters/ch5_optimization/spec.md)
-- [ ] Bước 2 (T0): cho AI phân tích bài, **chưa** cho viết code. Ghi rõ AI có nhận ra bài **vận tải mở (S > R)** và
+- [x] Bước 2 (T0): cho AI phân tích bài, **chưa** cho viết code. Ghi rõ AI có nhận ra bài **vận tải mở (S > R)** và
       cần **điểm thu giả** không
-- [ ] Bước 3 (T0b): hướng giải, hàm cần cài (vd. cân bằng bài toán bằng điểm giả, giải bằng `linprog`), cách kiểm tra
-- [ ] Bước 4–7: code, chạy ra kết quả, diễn giải, test (f* = 64 000; mô hình 4 biến và 6 biến cho cùng f*)
-- [ ] Điền bảng lần chạy 2 trong `flow/pilot.md` mục 3, thêm `[Pilot-02]` vào `PROMPT_LOG.md`.
+- [x] Bước 3 (T0b): hướng giải, hàm cần cài (vd. cân bằng bài toán bằng điểm giả, giải bằng `linprog`), cách kiểm tra
+- [x] Bước 4–7: code, chạy ra kết quả, diễn giải, test (f* = 64 000; mô hình 4 biến và 6 biến cho cùng f*)
+- [x] Điền bảng lần chạy 2 trong `flow/pilot.md` mục 3, thêm `[Pilot-02]` vào `PROMPT_LOG.md`.
       **Phải ghi lại ít nhất 1 chỗ AI sai hoặc thiếu** ở bước phân tích hoặc hướng giải
 - [ ] Khang phản biện (GATE 3) và viết phần so sánh lần chạy 1 với lần chạy 2
 
@@ -48,27 +48,27 @@ Mã: `mlmath/ch5.py` · Hồ sơ: `chapters/ch5_optimization/` (mỗi bài một
 > Đề, số liệu, đáp án đối chiếu và danh sách test đã có trong
 > [chapters/ch5_optimization/spec.md](../chapters/ch5_optimization/spec.md#bài-toán-vận-tải--2-ví-dụ-dùng-cho-bài-tập-lớn).
 > Cách hiểu “2 bài VD” chưa được giảng viên xác nhận, nên Khang sẽ hỏi lại.
-- [ ] **VD1 – Nhà xuất bản (S > R):** làm trong pilot lần 2 ở trên
-- [ ] **VD2 – Xi măng (S < R):** hồ sơ riêng, đi đủ 9 bước; đáp án f* = 700, B₁ thiếu 20 tấn, B₃ thiếu 10 tấn
-- [ ] Tính tay cả hai bằng phương pháp thế vị (slide ghi chú), trình bày bảng thế vị trong hồ sơ bài
-- [ ] *(Điểm cộng)* tự cài phương pháp thế vị (`transport_potentials`) và đối chiếu với `linprog`
+- [x] **VD1 – Nhà xuất bản (S > R):** làm trong pilot lần 2 ở trên
+- [x] **VD2 – Xi măng (S < R):** hồ sơ riêng, đi đủ 9 bước; đáp án f* = 700, B₁ thiếu 20 tấn, B₃ thiếu 10 tấn
+- [x] Tính tay cả hai bằng phương pháp thế vị (slide ghi chú), trình bày bảng thế vị trong hồ sơ bài
+- [x] *(Điểm cộng)* tự cài phương pháp thế vị (`transport_potentials`) và đối chiếu với `linprog`
 
 **Cài đặt bắt buộc** (mỗi mục là một bài, có hồ sơ riêng)
-- [ ] Mô hình hóa ≥ 2 bài LP thực tế: biến, mục tiêu, ràng buộc, đưa về dạng chuẩn Ax = b, x ≥ 0; giải; kiểm tra thỏa mọi ràng buộc
-- [ ] Kiểm tra tính lồi: bằng định nghĩa (lấy mẫu ngẫu nhiên các cặp điểm) và bằng Hessian (Ch3 + Sylvester/trị riêng Ch2);
+- [x] Mô hình hóa ≥ 2 bài LP thực tế: biến, mục tiêu, ràng buộc, đưa về dạng chuẩn Ax = b, x ≥ 0; giải; kiểm tra thỏa mọi ràng buộc
+- [x] Kiểm tra tính lồi: bằng định nghĩa (lấy mẫu ngẫu nhiên các cặp điểm) và bằng Hessian (Ch3 + Sylvester/trị riêng Ch2);
       thử ≥ 6 hàm gồm lồi, lồi chặt, không lồi
-- [ ] Gradient descent: bước cố định, bước giảm dần, backtracking line search; có và không có momentum; phương pháp Newton.
+- [x] Gradient descent: bước cố định, bước giảm dần, backtracking line search; có và không có momentum; phương pháp Newton.
       **Vẽ đường đồng mức + quỹ đạo**, so sánh số vòng lặp
-- [ ] Ràng buộc đẳng thức bằng nhân tử Lagrange: nghiệm giải tích đối chiếu nghiệm số
-- [ ] QP: điểm gần nhất trên đa diện lồi {x : Gx ≤ h} bằng CVXOPT. *(Nâng cao: gradient chiếu hoặc Frank–Wolfe tự cài)*
+- [x] Ràng buộc đẳng thức bằng nhân tử Lagrange: nghiệm giải tích đối chiếu nghiệm số
+- [x] QP: điểm gần nhất trên đa diện lồi {x : Gx ≤ h} bằng CVXOPT. *(Nâng cao: gradient chiếu hoặc Frank–Wolfe tự cài)*
 
 **Đề mẫu bài giảng còn lại**
-- [ ] Cắt thanh vật liệu, tổng phần dư nhỏ nhất
-- [ ] Đường ngắn nhất từ con thuyền tới đảo trong vùng đa giác lồi (QP)
+- [x] Cắt thanh vật liệu, tổng phần dư nhỏ nhất
+- [x] Đường ngắn nhất từ con thuyền tới đảo trong vùng đa giác lồi (QP)
 
 **Tự đặt đề (≥ 2)**
-- [ ] Cơ bản: LP 2 biến kèm đồ thị vùng chấp nhận; một hàm lồi và một hàm không lồi
-- [ ] Ứng dụng ML: hồi quy logistic có L2 bằng GD và Newton, đối chiếu `scipy.optimize.minimize`
+- [x] Cơ bản: LP 2 biến kèm đồ thị vùng chấp nhận; một hàm lồi và một hàm không lồi
+- [x] Ứng dụng ML: hồi quy logistic có L2 bằng GD và Newton, đối chiếu `scipy.optimize.minimize`
       (hoặc hồi quy tuyến tính bằng GD so với nghiệm đóng)
 
 **Kiểm chứng:** so với `linprog` / `minimize` · ‖∇f‖ → 0 · loss giảm theo vòng lặp · thử nhiều bước học, chẩn đoán
@@ -88,6 +88,8 @@ Vận tải mở khác cân bằng ở điểm nào, AI có xử lý đúng khô
 - [ ] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ
 
 ## Tuần 6–8
-- [ ] Viết phản tư Ch5 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
-- [ ] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
+- [x] Viết phản tư Ch5 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
+- [ ] Báo cáo: viết B.5 (Chương 5, khoảng 3 trang) theo khung của B.1; bài tiêu biểu nên chọn VD1 hoặc VD2 vận tải.
+      Gửi Anh Hoàng file `docs/bao-cao/phan/bao.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
+- [x] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
 - [ ] Ôn vấn đáp: mọi hàm Ch5, ít nhất 1 hàm Ch6, và `numerical_gradient` của Ch3 (vì mình dùng nó)

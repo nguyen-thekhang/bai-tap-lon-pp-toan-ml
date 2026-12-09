@@ -6,9 +6,9 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 
 | Họ tên | MSSV | GitHub | Phụ trách chính | Tỷ lệ tham gia (%) |
 |---|---|---|---|---|
-| Khang (trưởng nhóm) | | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
-| Anh Hoàng | | `anhhoang1212` | Chương 2, Phần C2, báo cáo PDF | |
-| Quốc Trí | | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
+| NGUYỄN THẾ KHANG|068207001032 | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
+| Đào Phúc Anh Hoàng |056207001229 | `anhhoang1212` | Chương 2, Phần C2, báo cáo PDF | |
+| Phạm Quốc Trí |075207020369 | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
 | Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6 | |
 | Hồ Bảo | | `baoho545-debug` | Chương 5, pilot lần 2 | |
 | **Tổng** | | | | **100%** |
@@ -19,8 +19,11 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 
 | Công cụ | Phiên bản / model | Dùng cho việc gì | Người dùng |
 |---|---|---|---|
-| Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul` | |
-| Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | |
+| Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul`, Chương 1, Phần C.1, mẫu báo cáo | Khang |
+| Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
+| Claude | Claude Sonnet 5.5 | Mã, test, hồ sơ bài Chương 3 | Quốc Trí |
+| Muse |  | Pilot lần 2, Chương 5 | Hồ Bảo |
+| _(chưa dùng)_ | | Chương 4, Chương 6 | Thái Tuấn |
 
 Toàn bộ prompt nằm trong [PROMPT_LOG.md](PROMPT_LOG.md).
 
@@ -59,7 +62,7 @@ Bỏ qua test chậm: `pytest -m "not slow"`.
 │   └── chN_xxx/              # spec.md, tests/, prompts.md, analysis.md (ch4 có thêm selfstudy.md)
 ├── integration/              # PHẦN C1 – mini-pipeline
 ├── notebooks/                # Thử nghiệm, vẽ hình
-└── docs/                     # Báo cáo PDF tổng hợp, reflection (Phần C2)
+└── docs/                     # bao-cao/ (mẫu Word, báo cáo PDF nộp), reflection (Phần C2)
 ```
 
 **Vì sao mã nguồn để trong `mlmath/` chứ không phải `chapters/chN/src/`?** Các chương dùng lại hàm của nhau
@@ -82,13 +85,15 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
 
 ## 6. Tiến độ
 
+Cập nhật ngày 07/12/2026.
+
 | Tuần | Nội dung | Trạng thái |
 |---|---|---|
-| 1 | Phần A: flow, rules, template, pilot | đang làm |
-| 2 | Chương 1, 2 | |
-| 3 | Chương 3 | |
-| 4 | Chương 4 (tự học + lập trình) | |
-| 5 | Chương 5 | |
-| 6 | Chương 6 | |
-| 7 | Phần C: tích hợp, phản tư, báo cáo | |
-| 8 | Nộp bài, vấn đáp | |
+| 1 | Phần A: flow, rules, template, pilot | xong (PR #1, #6); còn gom góp ý để chốt bản cuối `flow/` |
+| 2 | Chương 1, 2 | Chương 1 xong (PR #8, #9, #11). Chương 2 có mã và hồ sơ trên `main` (PR #2, #3, #12) |
+| 3 | Chương 3 | mã và hồ sơ trên `main` (PR #5); 2 commit bằng chứng AI trên nhánh `tri/ch3-test-spec` chưa merge |
+| 4 | Chương 4 (tự học + lập trình) | chưa có mã, mới có khung `spec.md`, `analysis.md`, `prompts.md`, `selfstudy.md` |
+| 5 | Chương 5 | xong (PR #4, #14) |
+| 6 | Chương 6 | chưa có mã, mới có khung `spec.md`, `analysis.md`, `prompts.md` |
+| 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6), tạm dùng khoảng tin cậy Wald chờ Chương 6. Báo cáo: xong Mở đầu, Phần A, B.1, B.2, C.1; còn B.3–B.6, C.2, phụ lục |
+| 8 | Nộp bài, vấn đáp | chưa |

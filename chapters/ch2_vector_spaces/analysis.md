@@ -2,6 +2,10 @@
 
 **Trạng thái:** bản cập nhật theo yêu cầu mới ngày 01/12/2026. Hồ sơ từng bài nằm trong [`bai/`](bai/README.md). Anh Hoàng cần đối chiếu slide gốc, viết lại phần hiểu mã/phản tư và hoàn tất GATE 3 trước khi nộp.
 
+> ⚠ **Bản nháp do AI soạn (Claude Sonnet 5.5, claude.ai), ghi ở `PROMPT_LOG.md` [Ch2-01].** Phần câu trả lời phản biện\
+> đã viết lại ngắn, dễ hiểu hơn. Anh Hoàng vẫn phải đọc, chạy `python notebooks/ch2_demo.py` và tự giải thích được\
+> từng ý bằng lời của mình trước khi vấn đáp (GATE 3).
+
 ## Bài tự đặt
 
 | Bài | Loại | Kết quả đã chạy | Oracle |
@@ -12,11 +16,18 @@
 ## Kết quả kiểm chứng mới
 
 - `python -m pytest`: **129 passed** (01/12/2026).
+- 08/12/2026, sau khi gỡ dấu xung đột PR #12 trong `mlmath/ch2.py`: `python -m pytest` → **417 passed** toàn kho, riêng Chương 2 **110 passed**; demo mục 3 in `[u]_B = [0, 3, 2]` (sửa thứ tự cơ sở, xem `bai/ma_tran_chuyen_co_so.md`).
 - `python notebooks/ch2_demo.py`: chạy thành công; `docs/ch2_unit_balls.png` được sinh lại.
 - Gram–Schmidt ví dụ bài giảng: `max|QᵀQ−I|=7.4814e-16`; sai khác trị tuyệt đối với `np.linalg.qr` là `9.3088e-16`.
 - Ma trận đối xứng `B=[[3,-2,0],[-2,3,0],[0,0,5]]`: trị riêng `1,5,5`; `max|PᵀBP−D|=2.2371e-17`; `dim N₁=1`, `dim N₅=2`.
 - Cholesky: ví dụ 3×3 có `max|LLᵀ−A|=0` và khớp oracle NumPy ở 0.
 - Mutation script hiện **chưa được xác nhận đầy đủ trong lần rà soát này**: chạy thử bị dừng ở mutant M11 do timeout; một lần chạy cũng bỏ qua M08. Vì vậy không giữ tuyên bố 32/32 đã được tái kiểm chứng trong đợt cập nhật này. Mã nguồn `mlmath/ch2.py` đã được khôi phục nguyên bản từ ZIP trước khi tiếp tục.
+
+## Giải tay Gram–Schmidt: {(1,1,1), (1,1,0), (0,1,1)}
+- q₁ = v₁/‖v₁‖ = (1,1,1)/√3
+- ⟨q₁,v₂⟩ = 2/√3, nên v₂ − (2/3)(1,1,1) = (1/3, 1/3, −2/3), chuẩn hóa được q₂ = (1,1,−2)/√6
+- ⟨q₁,v₃⟩ = 2/√3, ⟨q₂,v₃⟩ = −1/√6, nên v₃ − (2/3)(1,1,1) + (1/6)(1,1,−2) = (−1/2, 1/2, 0), chuẩn hóa được q₃ = (−1,1,0)/√2
+- Kiểm tra: q₃·v₁ = 0, q₃·v₂ = 0, q₂·v₁ = 0, các vector đều có chuẩn 1. Khớp kết quả của `gram_schmidt` trong demo.
 
 ## Câu hỏi phản biện
 

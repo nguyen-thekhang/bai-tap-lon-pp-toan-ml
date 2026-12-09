@@ -16,33 +16,33 @@
 ---
 
 ## Việc ngay
-- [ ] Chấp nhận lời mời vào repo (email GitHub, hạn 7 ngày) → `git clone`, chạy được `pytest`
+- [x] Chấp nhận lời mời vào repo (email GitHub, hạn 7 ngày) → `git clone`, chạy được `pytest`
 
 ## Tuần 1 – Phần A
-- [ ] Đọc `flow/flow.md`, `flow/RULES.md`, `flow/risks.md`
-- [ ] Bổ sung vào `flow/risks.md` ít nhất 1 ví dụ cụ thể cho R1 (sai đạo hàm) hoặc R3 (ổn định số học), lấy từ
+- [x] Đọc `flow/flow.md`, `flow/RULES.md`, `flow/risks.md`
+- [x] Bổ sung vào `flow/risks.md` ít nhất 1 ví dụ cụ thể cho R1 (sai đạo hàm) hoặc R3 (ổn định số học), lấy từ
       kinh nghiệm hỏi AI về Ch3
 
 ## Tuần 2–3 – Chương 3: Giải tích ma trận
 Mã: `mlmath/ch3.py` · Hồ sơ: `chapters/ch3_matrix_calculus/` · Cấm: `sympy.diff`, `jax.grad`, `torch.autograd` (chỉ làm oracle)
 
 **Cài đặt bắt buộc**
-- [ ] `numerical_gradient` bằng sai phân tiến và sai phân trung tâm; **vẽ sai số theo δ trên thang log** để thấy bậc o(δ) và o(δ²)
-- [ ] Jacobian và Hessian bằng số cho hàm nhiều biến
-- [ ] Công thức giải tích cho **≥ 8 hàm**: aᵀx, Ax, xᵀAx, ‖Ax − b‖², trace(AX), trace(XᵀAX), aᵀXb, ‖X‖_F², det X.
+- [x] `numerical_gradient` bằng sai phân tiến và sai phân trung tâm; **vẽ sai số theo δ trên thang log** để thấy bậc o(δ) và o(δ²)
+- [x] Jacobian và Hessian bằng số cho hàm nhiều biến
+- [x] Công thức giải tích cho **≥ 8 hàm**: aᵀx, Ax, xᵀAx, ‖Ax − b‖², trace(AX), trace(XᵀAX), aᵀXb, ‖X‖_F², det X.
       Gom thành “bảng đạo hàm” có test tự động (so với đạo hàm số)
-- [ ] Kiểm chứng quy tắc tích và quy tắc chuỗi trên các ví dụ đề mẫu
-- [ ] Khai triển Taylor bậc 1 và 2 của hàm 2 biến; vẽ sai số xấp xỉ khi điểm tiến gần tâm khai triển
+- [x] Kiểm chứng quy tắc tích và quy tắc chuỗi trên các ví dụ đề mẫu
+- [x] Khai triển Taylor bậc 1 và 2 của hàm 2 biến; vẽ sai số xấp xỉ khi điểm tiến gần tâm khai triển
 
 **Đề mẫu bài giảng**
-- [ ] f(x₁, x₂) = x₁² − 2x₁x₂ + 2x₂²: gradient, Hessian, kiểm tra bằng số
-- [ ] f(x, y, z) = (y, z, x)ᵀ, g(x, y, z) = (x + z, y − z)ᵀ: ∇ₓg(f(x)) bằng quy tắc chuỗi
-- [ ] Quy tắc tích cho f(x)ᵀ·g(x) với f, g là hàm vector
-- [ ] ∇‖Ax − b‖² = 2Aᵀ(Ax − b) và ∇‖X‖_F² = 2X
+- [x] f(x₁, x₂) = x₁² − 2x₁x₂ + 2x₂²: gradient, Hessian, kiểm tra bằng số
+- [x] f(x, y, z) = (y, z, x)ᵀ, g(x, y, z) = (x + z, y − z)ᵀ: ∇ₓg(f(x)) bằng quy tắc chuỗi
+- [x] Quy tắc tích cho f(x)ᵀ·g(x) với f, g là hàm vector
+- [x] ∇‖Ax − b‖² = 2Aᵀ(Ax − b) và ∇‖X‖_F² = 2X
 
 **Tự đặt đề (≥ 2)**
-- [ ] Cơ bản: hàm của ma trận 3×3, hoặc hàm hợp nhiều lớp
-- [ ] Ứng dụng ML: gradient + Hessian của L(w) = ‖Xw − y‖² (có thể thêm chính quy hóa); xác nhận Hessian xác định
+- [x] Cơ bản: hàm của ma trận 3×3, hoặc hàm hợp nhiều lớp
+- [x] Ứng dụng ML: gradient + Hessian của L(w) = ‖Xw − y‖² (có thể thêm chính quy hóa); xác nhận Hessian xác định
       dương bằng hàm Ch2; hoặc gradient của loss logistic/softmax
 
 **Kiểm chứng:** sai số tương đối gradient giải tích – số < 1e-6 (sai phân trung tâm, δ ≈ 1e-5) · thử nhiều δ ·
@@ -71,6 +71,8 @@ Vì sao δ quá nhỏ làm sai số tăng trở lại?
 
 ## Tuần 6–8
 - [ ] Hỗ trợ Khang phần logistic trong pipeline C1
-- [ ] Viết phản tư Ch3 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
+- [x] Viết phản tư Ch3 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
+- [ ] Báo cáo: viết B.3 (Chương 3, khoảng 3 trang) theo khung của B.1, gửi Anh Hoàng file
+      `docs/bao-cao/phan/tri.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
 - [ ] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
 - [ ] Ôn vấn đáp: mọi hàm Ch3, ít nhất `inverse_gj` của Ch1 và `gradient_descent` của Ch5

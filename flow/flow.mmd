@@ -1,0 +1,27 @@
+flowchart TD
+    E["1. Đề bài<br/>chép đề + số liệu<br/>vào hồ sơ bài toán"] --> A["2. AI phân tích bài toán<br/>dạng toán, kiến thức, công thức<br/>(template T0, CHƯA viết code)"]
+    A --> G1{"GATE 1<br/>Phân tích đúng<br/>so với bài giảng?"}
+    G1 -- "sai / thiếu" --> A
+    G1 -- "đúng" --> H["3. AI phân tích hướng giải<br/>các bước, hàm cần cài,<br/>cách kiểm tra kết quả (T0b)"]
+    H --> G2{"GATE 2<br/>Hướng giải khả thi,<br/>không dùng hàm cấm,<br/>đã có đáp án đối chiếu?"}
+    G2 -- "chưa" --> H
+    G2 -- "đủ" --> C["4. AI viết code giải<br/>từng hàm nhỏ (T1)"]
+    C --> U["5. Đọc – hiểu code<br/>đối chiếu hướng giải (T2)"]
+    U --> G3{"GATE 3<br/>Tự giải thích được<br/>từng khối?"}
+    G3 -- "không" --> C
+    G3 -- "được" --> K["6. Chạy ra kết quả<br/>trên số liệu đề,<br/>diễn giải ý nghĩa"]
+    K --> T["7. Test kết quả<br/>so đáp án đối chiếu,<br/>tính chất, trường hợp biên"]
+    T --> G4{"GATE 4<br/>Toàn bộ test pass?"}
+    G4 -- "fail" --> D["8. Gỡ lỗi<br/>tìm nguyên nhân gốc (T3)"]
+    D -- "lỗi code" --> C
+    D -- "lỗi hướng giải" --> H
+    D -- "lỗi phân tích" --> A
+    G4 -- "pass" --> F["9. Phản tư + hoàn thiện<br/>AI đúng/sai ở bước nào"]
+    F --> G5{"GATE 5<br/>Definition of Done<br/>(checklist.md)"}
+    G5 -- "thiếu" --> F
+    G5 -. "cải tiến flow / RULES" .-> E
+
+    classDef gate fill:#fde68a,stroke:#b45309,color:#000;
+    classDef ai fill:#dbeafe,stroke:#1d4ed8,color:#000;
+    class G1,G2,G3,G4,G5 gate;
+    class A,H,C ai;
