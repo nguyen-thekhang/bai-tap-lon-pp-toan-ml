@@ -542,3 +542,82 @@
 - Kết quả cuối: 14 passed; toàn repo xem mục Ch1
 - Bài học: ngưỡng của kiểm tra thống kê phải được **tính** từ mô hình (giới hạn Bayes, SE), không đặt theo cảm giác.
   Phải xem lại bằng oracle trước khi kết luận code sai: ở đây oracle cho cùng kết quả nên lỗi nằm ở đáp án
+
+### [C2-01] Khôi phục file bị xoá sau merge 38c8cae; kiểm tra lại phản biện Chương 3; điền đầu báo cáo (10/12/2026)
+- Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
+- Template: T3 (gỡ lỗi), T6 (kiểm tra)
+- Mục tiêu: tìm lý do `README.md`, `PROMPT_LOG.md` biến mất trên `main` và khôi phục; làm các việc còn lại trong
+  `phan-cong/Anh Hoàng.md`
+- Prompt (nguyên văn): "promt vaf readme có bạn lam mâtts hay xung  dột gì đó ban khôi phục được ko";
+  sau đó "bạn làm hết tất cả công việc còn lại trong đó đi", "bạn làm hộ hết đi"
+- Kết quả AI:
+  - Lần theo lịch sử commit: merge `38c8cae` (Thái Tuấn, 09/12) xoá `README.md`, `PROMPT_LOG.md`,
+    `docs/bao-cao/bao-cao-tong-hop.docx`; đưa `flow/pilot.md` (mất 5 câu trả lời GATE 3) và
+    `docs/bao-cao/phan/b5-chuong5.md` về bản cũ. Commit cha `aa1b1a7` làm từ bản sao cũ, còn dấu xung đột
+  - So bản phía `aa1b1a7` với `main` trước merge (`a207058`): README, PROMPT_LOG và báo cáo Word không có nội dung mới
+  - Khôi phục 5 file từ `a207058`, mở PR #27; không động vào `chapters/ch4_probability/spec.md` (chương của Thái Tuấn)
+  - Chạy lại kiểm chứng phản biện Chương 3 (issue #22) và điền bìa, bảng phân công, bảng khai báo AI
+  - Điền dòng Ch3 và dòng Tổng ở Bảng 15 (C.2.1) theo bảng đầu `PROMPT_LOG.md`; sửa 2 câu đã lỗi thời ở Kết luận;
+    viết lại `docs/reflection.md` (bản cũ còn ghi 129 test, 20 prompt) từ mục C.2 và `PROMPT_LOG.md`, xuất lại
+    `docs/reflection.pdf`
+- Kiểm chứng:
+  - PR #27 đổi đúng 5 file, +672/−7 dòng, khớp phần bị mất trong `38c8cae`
+  - `pytest` trên nhánh khôi phục: 420 passed, 1 failed (`test_nearest_point_polyhedron`: máy chạy thiếu `cvxopt`,
+    lỗi môi trường); Chương 3: 57 passed
+  - Thử phá code: đổi mẫu số sai phân tiến từ δ thành 2δ → `test_forward_value` bắt được (issue #22 mục 2)
+  - Họ, MSSV và công cụ AI của Quốc Trí lấy từ `README.md` do Quốc Trí tự điền → ĐÚNG
+  - Bảng 15: cộng lại các dòng Pilot, Ch1, Ch2, Ch3, Ch5, C1 → 32 prompt, 16 đúng ngay lần đầu, 20 lỗi
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: PR #27 (khôi phục) và PR cập nhật báo cáo; các ô còn thiếu (MSSV, công cụ AI của Thái Tuấn, số nhóm,
+  tỷ lệ tham gia) để trống chờ nhóm
+- Bài học: _(Anh Hoàng tự điền)_
+
+### [C2-02] Làm thay phần việc Chương 3, 4, 6 chưa xong (10/12/2026)
+- Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
+- Template: T1 (viết test), T3 (gỡ lỗi), T6 (kiểm tra)
+- Mục tiêu: làm thay các phần được giao cho Quốc Trí (sửa PR #26, viết B.3) và Thái Tuấn (test Ch4, Ch6) khi hai bạn
+  chưa làm; phân công gốc giữ nguyên, tỷ lệ tham gia nhóm chốt ở tuần 7
+- Prompt (nguyên văn): "mấy bạn đó không làm bạn hộ trợ làm hết đi"; chọn ghi đúng người làm là Anh Hoàng
+- Kết quả AI:
+  - PR #26: merge `main`, giữ `PROMPT_LOG.md` của `main` (bản của nhánh còn dấu xung đột và 3 dòng thống kê lặp),
+    bỏ file `t_*.py` (output `git log` lưu nhầm)
+  - B.3 trong báo cáo: viết từ `spec.md`, `analysis.md`, `prompts.md`, 9 hồ sơ bài và 57 test của Chương 3;
+    thêm Bảng 13, Bảng 14, Hình 3; dời số bảng, hình phía sau
+  - Phát hiện `mlmath/ch4.py`, `ch6.py` import `mlmath._compat` không có trên kho nên không import được; đổi sang
+    import `cholesky` (Ch2), `inverse_gj`, `rank` (Ch1); thay `np.linalg.*` trong `ch6.py` bằng hàm tự cài
+  - Viết `test_ch4.py` (58 test), `test_ch6.py` (29 test), viết lại `ch4/spec.md`, cập nhật `ch6/spec.md` (PR #29)
+- Kiểm chứng:
+  - `pytest` toàn repo trên nhánh PR #29: 507 passed, 1 failed do máy chạy thiếu `cvxopt` (lỗi môi trường)
+  - Thử phá code Ch4, Ch6: 8/8 lỗi giả bị bắt; lần đầu một lỗi giả "sống" vì phép thay chuỗi trúng docstring thay vì
+    mã, sửa lại thì bị bắt
+  - B.3: xuất PDF bằng LibreOffice, xem lại trang 20–22 (bảng, hình, đoạn mã hiển thị đúng)
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: PR #26 sạch, B.3 trong PR #28, test Ch4/Ch6 trong PR #29. Hồ sơ bài và B.4, B.6 chờ slide bài giảng
+- Bài học: _(Anh Hoàng tự điền)_
+
+### [C2-03] Hồ sơ bài Chương 4, 6; viết B.4, B.6; đối chiếu slide Chương 3 (10/12/2026)
+- Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
+- Template: T0, T0b (hồ sơ bài), T1 (test), T6 (kiểm tra)
+- Mục tiêu: làm tiếp phần của Thái Tuấn (hồ sơ bài Ch4, Ch6, mục B.4, B.6) và điền cột đối chiếu slide trong hồ sơ Ch3
+  của Quốc Trí, sau khi có slide bài giảng
+- Prompt (nguyên văn): đính kèm `Math_for_ML_chapter1_2.pdf`, `Math_for_ML_chapter3_4.pdf`, `Math_for_ML_chapter5_6.pdf`
+  để làm tiếp hồ sơ bài, B.4, B.6 và cột đối chiếu slide Chương 3
+- Kết quả AI:
+  - 10 hồ sơ Ch4 (8 đề mẫu, 2 tự đặt) và 9 hồ sơ Ch6 (7 đề mẫu/bài tập, 2 tự đặt) kèm script; `test_ch4_bai.py`,
+    `test_ch6_bai.py`; thêm 2 test vào `test_ch4.py`; bổ sung câu hỏi tự đặt 3, 4 vào `selfstudy.md` (PR #29)
+  - B.4, B.6 trong báo cáo: Bảng 15, 16, 18, 19; Hình 5 (độ phủ khoảng tin cậy, 10 000 lần lặp mỗi điểm), Hình 6 (MAP
+    tiến về MLE); dời số bảng, hình phía sau (PR #28)
+  - Cột đối chiếu slide của 9 hồ sơ Ch3 (nhánh PR #26)
+- Kiểm chứng:
+  - Ch4: 70 test pass; Ch6: 38 test pass; toàn repo trên nhánh PR #29: 526 passed, 1 failed do máy chạy thiếu `cvxopt`
+  - Thử phá code: 5/5 lỗi giả trong `ch4.py` và 5/5 lỗi giả trong `ch6.py` bị test bắt
+  - Báo cáo: xuất PDF bằng LibreOffice, xem lại các trang B.4, B.6 (bảng, hình, đoạn mã hiển thị đúng)
+- Nguyên nhân (nếu sai):
+  - AI ghi lời giải slide Vd 16 (Ch4) câu a–d là “Đúng” khi chưa đối chiếu từng số; slide ghi se(Y) = 24,3311 trong khi
+    các bước trên slide cho √1,6 ≈ 1,2649. Phát hiện khi viết B.4.2; đã tách dòng đối chiếu và thêm kiểm tra vào test
+  - Lần ghi báo cáo đầu, AI lỡ ghi đè câu hỏi tự đặt 1 (Hồ Bảo) trong mục tóm lược tự học; phát hiện khi rút gọn, đã đưa lại
+- Phát hiện về slide: ∇det X ghi (det X)·X⁻¹ và = 0 khi det X = 0 (tr. 13–14); kiểm bằng số đúng là det X·X⁻ᵀ và
+  khác 0 khi X có hạng n − 1. Vd 16 câu b như trên
+- Kết quả cuối: hồ sơ, test Ch4/Ch6 ở PR #29; B.4, B.6 ở PR #28; đối chiếu Ch3 ở PR #26. Mục “Hiểu code” (GATE 3) và
+  phản tư trong các hồ sơ để trống cho người làm tự viết
+- Bài học: _(Anh Hoàng tự điền)_

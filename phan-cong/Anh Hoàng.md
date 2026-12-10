@@ -20,7 +20,7 @@
 - [x] Chấp nhận lời mời vào repo (email GitHub, hạn 7 ngày), `git clone`, chạy được `pytest`
 
 ## Tuần 1 – Phần A: GATE 3 cho pilot
-- [ ] Đọc `mlmath/ch1.py::matmul` và `chapters/ch1_linear_algebra/tests/test_matmul.py`
+- [x] Đọc `mlmath/ch1.py::matmul` và `chapters/ch1_linear_algebra/tests/test_matmul.py`
 - [ ] Trả lời 5 câu hỏi hiểu mã trong `flow/pilot.md` §2 **bằng lời của mình**, rồi giải thích lại cho Khang nghe
 
 ## Tuần 2–3 – Chương 2: Không gian vector, ánh xạ tuyến tính
@@ -61,7 +61,7 @@ thực luôn chéo hóa trực giao được? AI có nhầm P(B→S) với P(S�
 **Nộp:** `bai/` (hồ sơ từng bài, đủ 9 mục) · `spec.md` · `tests/` · `prompts.md` (≥ 2 prompt, ≥ 1 prompt AI sai) · `analysis.md`
 
 ## Tuần 3 – Phản biện Chương 3 (Quốc Trí)
-- [ ] Chạy `pytest`, đọc spec và test (oracle độc lập? trường hợp biên?)
+- [x] Chạy `pytest`, đọc spec và test (oracle độc lập? trường hợp biên?) — issue #22 (08/12); chạy lại 10/12: Ch3 57 passed, 4 điểm của #22 đã được sửa
 - [ ] Nghe giải thích, hỏi ≥ 1 câu trong PR, tự giải thích lại ≥ 1 hàm chính
 - [ ] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ
 
