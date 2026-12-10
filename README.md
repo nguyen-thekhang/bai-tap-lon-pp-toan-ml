@@ -9,7 +9,7 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 | NGUYỄN THẾ KHANG|068207001032 | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
 | Đào Phúc Anh Hoàng |056207001229 | `anhhoang1212` | Chương 2, Phần C2, báo cáo PDF | |
 | Phạm Quốc Trí |075207020369 | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
-| Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6 | |
+| Thái Tuấn |051206003850| `tuantt3850-cell` | Chương 4, Chương 6 | |
 | Hồ Gia Bảo |079206027143 | `baoho545-debug` | Chương 5, pilot lần 2 | |
 | **Tổng** | | | | **100%** |
 
@@ -20,7 +20,7 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 | Công cụ | Phiên bản / model | Dùng cho việc gì | Người dùng |
 |---|---|---|---|
 | Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul`, Chương 1, Phần C.1, mẫu báo cáo | Khang |
-| Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
+| Claude (claude.ai) | Claude Sonnet 5.5 và Claude Opus 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
 | Claude Code | Claude Opus 5.5 | Gỡ xung đột mã Chương 2; hoàn thiện mục B.2, bìa và các bảng đầu báo cáo | Anh Hoàng |
 | ChatGPT | GPT-6 | Rà soát hồ sơ Chương 2 theo yêu cầu mới (01/12/2026) | Anh Hoàng |
 | Claude (claude.ai) | Claude Opus 5.5 | Khôi phục 5 file bị xoá sau lần merge 38c8cae; phản biện và sửa PR Chương 3; điền đầu báo cáo, cập nhật C.2 và reflection.md; viết B.3; sửa lỗi import, viết test, hồ sơ bài Chương 4, 6 và mục B.4, B.6; đối chiếu slide Chương 3 | Anh Hoàng |
