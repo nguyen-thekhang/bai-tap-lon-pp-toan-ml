@@ -124,9 +124,9 @@ def test_samplers_moments_and_ks():
     u = ch4.sample_uniform(2.0, 5.0, 20_000, rng)
     e = ch4.sample_exponential(2.0, 20_000, rng)
     z = ch4.sample_normal(1.0, 3.0, 20_000, rng)
-    assert stats.kstest(u, "uniform", args=(2.0, 3.0)).pvalue > 0.001
-    assert stats.kstest(e, "expon", args=(0, 0.5)).pvalue > 0.001
-    assert stats.kstest(z, "norm", args=(1.0, 3.0)).pvalue > 0.001
+    assert stats.kstest(u, stats.uniform(2.0, 3.0).cdf).pvalue > 0.001
+    assert stats.kstest(e, stats.expon(0, 0.5).cdf).pvalue > 0.001
+    assert stats.kstest(z, stats.norm(1.0, 3.0).cdf).pvalue > 0.001
     assert np.all(e >= 0) and np.all((u >= 2.0) & (u <= 5.0))
 
 
