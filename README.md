@@ -26,7 +26,7 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 | Claude (claude.ai) | Claude Opus 5.5 | Khôi phục 5 file bị xoá sau lần merge 38c8cae; phản biện và sửa PR Chương 3; điền đầu báo cáo, cập nhật C.2 và reflection.md; viết B.3; sửa lỗi import, viết test, hồ sơ bài Chương 4, 6 và mục B.4, B.6; đối chiếu slide Chương 3 | Anh Hoàng |
 | Claude | Claude Sonnet 5.5 | Mã, test, hồ sơ bài Chương 3 | Quốc Trí |
 | Muse | | Chạy thử quy trình lần 2 với bài vận tải VD1; lập spec, hồ sơ từng bài, mã và kiểm thử Chương 5; phân tích lỗi AI và hoàn thiện báo cáo B.5. | Hồ Bảo |
-| _(chưa dùng)_ | | Chương 4, Chương 6 | Thái Tuấn |
+| Claude | Claude Sonnet 5.5 | Chương 4, Chương 6 | Thái Tuấn |
 
 Toàn bộ prompt nằm trong [PROMPT_LOG.md](PROMPT_LOG.md).
 
