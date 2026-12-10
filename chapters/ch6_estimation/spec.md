@@ -1,6 +1,6 @@
 # Chương 6 – Spec
 
-Mã nguồn: `mlmath/ch6/` · Test: `chapters/ch6_estimation/tests/test_ch6.py` (35 test)
+Mã nguồn: `mlmath/ch6.py` · Test: `chapters/ch6_estimation/tests/test_ch6.py` (29 test)
 
 | Module | Hàm | Công thức | Biên / lỗi |
 |---|---|---|---|
@@ -22,4 +22,4 @@ np.var(ddof=0/1), np.cov, stats.norm/t/chi2 (interval, ppf), stats.norm.fit, sta
 
 ## Phụ thuộc (hợp đồng giao diện)
 - `inverse_gj` (Khang, Ch1): OLS và ridge. `numerical_gradient` (Quốc Trí, Ch3) và `gradient_descent` (Hồ Bảo, Ch5): kiểm tra MLE bằng số.
-- Hiện dùng bản tạm qua `mlmath/_compat.py`; `USING_FALLBACK` liệt kê hàm nào chưa thay. Phân vị t và χ² lấy từ `scipy.special` (như tra bảng); phân vị chuẩn là bản tự cài (Ch4).
+- `inverse_gj`, `rank` (Ch1) và `cholesky` (Ch2) được import trực tiếp từ `mlmath.ch1`, `mlmath.ch2`. Bản tạm `mlmath/_compat.py` không có trên kho (làm `import mlmath.ch6` lỗi) nên đã bỏ; `loglik_mvn` và bộ phân loại tính log det và nghịch đảo bằng `cholesky` và `inverse_gj` thay cho `np.linalg` (10/12/2026). Phân vị t và χ² lấy từ `scipy.special` (như tra bảng); phân vị chuẩn là bản tự cài (Ch4).

@@ -11,7 +11,8 @@ from math import lgamma
 import numpy as np
 from scipy.special import gammaincinv, stdtrit  # chỉ để lấy phân vị t, chi2 (như tra bảng)
 
-from mlmath._compat import inverse_gj  # Ch1 (Khang); bản tạm NumPy nếu chưa merge
+from mlmath.ch1 import inverse_gj, rank
+from mlmath.ch2 import cholesky  # Ch1 (Khang); bản tạm NumPy nếu chưa merge
 from mlmath.ch4 import normal_ppf  # Ch4 (cùng người làm)
 
 
@@ -205,7 +206,7 @@ def ols_normal_equations(X, y):
     if X.shape[0] < X.shape[1]:
         raise ValueError("cần số mẫu >= số tham số")
     G = X.T @ X
-    if np.linalg.matrix_rank(G) < G.shape[0]:  # chỉ để báo lỗi; không dùng cho tính toán
+    if rank(G) < G.shape[0]:  # hạng tự cài (Ch1), chỉ để báo lỗi
         raise np.linalg.LinAlgError("X^T X suy biến (cột phụ thuộc tuyến tính)")
     return inverse_gj(G) @ (X.T @ y)
 
@@ -250,10 +251,12 @@ def loglik_mvn(X, mu, cov):
     X = np.asarray(X, dtype=float)
     n, d = X.shape
     D = X - mu
-    sign, logdet = np.linalg.slogdet(cov)
-    if sign <= 0:
-        return -np.inf
-    sol = np.linalg.solve(cov, D.T)
+    try:
+        L = cholesky(cov)  # cov = L L^T bằng Cholesky tự cài (Ch2)
+    except ValueError:
+        return -np.inf  # cov không xác định dương
+    logdet = 2.0 * float(np.sum(np.log(np.diag(L))))
+    sol = inverse_gj(cov) @ D.T
     return float(-0.5 * (n * d * np.log(2 * np.pi) + n * logdet + np.sum(D.T * sol)))
 
 
@@ -342,14 +345,16 @@ class GaussianGenerativeClassifier:
             Xk = X[y == k]
             mu, cov = mle_mvn(Xk)
             cov = cov + self.ridge * np.eye(cov.shape[0])
-            sign, ld = np.linalg.slogdet(cov)
-            if sign <= 0:
+            try:
+                L = cholesky(cov)  # Ch2
+            except ValueError:
                 raise np.linalg.LinAlgError(f"Lambda của lớp {k} suy biến; đặt ridge > 0")
+            ld = 2.0 * float(np.sum(np.log(np.diag(L))))
             self.log_prior_.append(np.log(len(Xk) / len(X)))
             self.mu_.append(mu)
             self.cov_.append(cov)
             self.logdet_.append(ld)
-            self.prec_.append(np.linalg.inv(cov))
+            self.prec_.append(inverse_gj(cov))  # Ch1
         return self
 
     def log_joint(self, X):
