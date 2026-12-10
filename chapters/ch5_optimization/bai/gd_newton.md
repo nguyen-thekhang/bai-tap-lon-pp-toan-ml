@@ -26,7 +26,7 @@ Tự cài gradient descent với bước cố định, bước giảm dần, bac
 ## 5. Hiểu code — GATE 3
 
 Vòng lặp GD kiểm tra ||∇f|| < tol trước mỗi bước; backtracking giảm α một nửa tới khi điều kiện Armijo thỏa; momentum giữ vận tốc v ← βv − αg. Newton thay bước gradient bằng nghiệm của hệ tuyến tính H p = −g.
-- Câu hỏi của người phản biện: (chờ Khang hỏi trong PR)
+- Câu hỏi của người phản biện (Khang, PR #14, 11/12/2026): (1) backtracking cùng momentum: Armijo kiểm tại `x − α·g` nhưng bước thật là `x + momentum·v − α·g`, còn bảo đảm f giảm không? (2) `decay=0.99` giới hạn tổng quãng đường ở 100·step, vì sao vẫn để mặc định? (3) `newton` gọi `np.linalg.solve`, có thay bằng `inverse_gj` của Ch1 được không? Chờ Hồ Bảo trả lời trong PR #14.
 
 ## 6. Kết quả và diễn giải
 

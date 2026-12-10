@@ -21,8 +21,10 @@
       · 09/12: cả 4 bạn đã là thành viên repo
 - [ ] Bật bảo vệ nhánh `main`: bắt buộc PR + 1 người duyệt (Settings → Branches) · repo private gói miễn phí không bật
       được (GitHub báo cần GitHub Pro); nhóm tự giữ luật không push thẳng lên `main`
-- [ ] Họp 15 phút cuối tuần; cập nhật bảng tiến độ trong `README.md` · bảng tiến độ cập nhật 09/12
-- [ ] Theo dõi bảng hàm bàn giao trong [phan-cong/README.md](README.md#2-hàm-bàn-giao-giữa-các-chương-hợp-đồng-giao-diện); báo sớm nếu ai trễ
+- [ ] Họp 15 phút cuối tuần; cập nhật bảng tiến độ trong `README.md` · bảng tiến độ cập nhật 11/12
+- [x] Theo dõi bảng hàm bàn giao trong [phan-cong/README.md](README.md#2-hàm-bàn-giao-giữa-các-chương-hợp-đồng-giao-diện); báo sớm nếu ai trễ
+      · 11/12: mọi hàm bàn giao đã trên `main` và được dùng (`cholesky` ở Ch4, Ch6; `inverse_gj`, `rank` ở Ch6;
+      `normal_ppf` ở C1; `gradient_descent` ở C1 và test Ch6). Ch4, Ch6 trễ, Anh Hoàng làm thay phần test
 - [ ] Tuần 7: chốt tỷ lệ tham gia (%) với cả nhóm, ghi vào `README.md`
 
 ## Tuần 1 – Hoàn thiện Phần A
@@ -30,7 +32,9 @@
       lần chạy 1 (flow cũ) với lần chạy 2 (flow mới) trong `flow/pilot.md` §3 · bảng so sánh đã thêm; GATE 3 hỏi Hồ Bảo trong PR còn chờ
 - [x] Xuất `flow/flow.png` từ `flow/flow.mmd`
 - [x] Điền khai báo công cụ AI trong `README.md` (Quốc Trí, Hồ Bảo tự điền phiên bản; MSSV cả nhóm còn trống)
-- [ ] Gom góp ý của Quốc Trí (risks) và Thái Tuấn (checklist), chốt bản cuối `flow/`
+- [x] Gom góp ý của Quốc Trí (risks) và Thái Tuấn (checklist), chốt bản cuối `flow/` · 11/12: góp ý của Quốc Trí
+      (ví dụ R1, R3 trong `flow/risks.md`, quy tắc [Ch3-03] trong `RULES.md`) đã vào qua PR #26; Thái Tuấn không gửi
+      góp ý checklist. Chốt `flow/` như hiện tại
 
 ## Tuần 2–3 – Chương 1: Ma trận – Định thức
 Mã: `mlmath/ch1.py` · Hồ sơ: `chapters/ch1_linear_algebra/`
@@ -74,8 +78,9 @@ ma trận suy biến và gần suy biến · sai số theo số điều kiện �
 Với mỗi PR được gán:
 - [x] Chạy `pytest`, đọc spec và test: có oracle độc lập không? có trường hợp biên không?
       · Chương 5 (09/12, [Ch1-11]): 18 passed; vận tải có oracle độc lập (tính tay + thế vị); thiếu test biên.
-      Chương 4 chưa có gì để phản biện
-- [ ] Nghe người làm giải thích, hỏi ít nhất 1 câu, ghi câu hỏi vào PR · 3 câu hỏi cho Chương 5 đã soạn, chờ đăng vào PR #14 (đã gộp 07/12, vẫn bình luận được)
+      Chương 4 (11/12): 70 test trên `main`; Khang bổ sung 121 test cho Ch4 và test cho Ch3, Ch5, Ch6 ([C1-04])
+- [x] Nghe người làm giải thích, hỏi ít nhất 1 câu, ghi câu hỏi vào PR · 11/12: 3 câu Chương 5 ở PR #14, 3 câu
+      Chương 4 ở PR #29, ghi vào hồ sơ bài liên quan; chờ Hồ Bảo, Thái Tuấn trả lời
 - [ ] Tự giải thích lại được ít nhất 1 hàm chính của chương (chuẩn bị vấn đáp)
 - [x] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ · Chương 5 chưa approve: phần tự cài gọi
       `np.linalg.solve`, `np.linalg.eigvalsh`, `np.linalg.norm` (RULES §4), mỗi hàm chỉ 1–2 test (RULES §5)

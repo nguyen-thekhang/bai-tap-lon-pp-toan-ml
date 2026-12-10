@@ -45,7 +45,7 @@ Cơ sở A có 3 phân xưởng cùng sản xuất một loại sản phẩm v�
 Bản nháp: `bayes_posterior` nhân từng tiên nghiệm với likelihood rồi chia cho P(B) lấy từ `total_probability`; nếu P(B) = 0 thì báo lỗi.
 
 (Người làm viết lại bằng lời của mình: khối nào ứng với bước nào, chạy tay một ví dụ nhỏ.)
-- Người phản biện đã hỏi: (điền) → trả lời: (điền)
+- Người phản biện đã hỏi (Khang, PR #29, 11/12/2026): `bayes_posterior` kiểm tra `pb == 0.0`, trái RULES §3; nếu P(B) = 1e-300 thì hàm trả về gì, có nên thêm `tol` không? → trả lời: (chờ Thái Tuấn trả lời trong PR #29)
 
 ## 6. Kết quả
 Chạy `python chapters/ch4_probability/bai/bayes_phan_xuong.py`:

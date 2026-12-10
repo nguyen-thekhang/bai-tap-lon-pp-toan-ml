@@ -22,7 +22,7 @@ Liệt kê mọi mẫu khả thi, chọn số lượng nguyên bằng `scipy.opt
 ## 5. Hiểu code — GATE 3
 
 Đệ quy sinh mẫu không vượt độ dài thanh; MILP chọn tổ hợp mẫu nguyên thỏa đúng nhu cầu với số thanh ít nhất. Nhiều tổ hợp cùng tối ưu là bình thường.
-- Câu hỏi của người phản biện: (chờ Khang hỏi trong PR)
+- Câu hỏi của người phản biện: Khang không hỏi riêng bài này; câu hỏi chung của Chương 5 ở PR #14 (11/12/2026).
 
 ## 6. Kết quả và diễn giải
 

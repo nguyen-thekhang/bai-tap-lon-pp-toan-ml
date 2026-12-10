@@ -42,7 +42,7 @@ Sinh n mẫu từ N(μ, Σ) với μ = (1, −2; 0,5), Σ = [[2; 0,6; 0,3], [0,6
 Bản nháp: `sample_mvn` gọi `cholesky` của Ch2, sinh ma trận z (n, d) chuẩn tắc rồi nhân với Lᵀ và cộng μ; mỗi hàng là một mẫu.
 
 (Người làm viết lại bằng lời của mình: khối nào ứng với bước nào, chạy tay một ví dụ nhỏ.)
-- Người phản biện đã hỏi: (điền) → trả lời: (điền)
+- Người phản biện đã hỏi (Khang, PR #29, 11/12/2026): `sample_mvn` trả về `mu + z @ L.T`; vì sao nhân Lᵀ ở bên phải mà không phải L, và nếu viết `z @ L` thì hiệp phương sai của mẫu là gì? → trả lời: (chờ Thái Tuấn trả lời trong PR #29)
 
 ## 6. Kết quả
 Chạy `python chapters/ch4_probability/bai/tu_dat_sinh_mau_chuan_nhieu_chieu.py`:

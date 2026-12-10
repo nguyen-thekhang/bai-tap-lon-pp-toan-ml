@@ -44,7 +44,7 @@ Vd 11: Thời gian thanh toán hoá đơn X ~ N(18, 16) (ngày). Tính tỷ lệ
 Bản nháp: `normal_cdf` dùng Φ(z) = ½ erfc(−z/√2) để đuôi trái không mất chính xác (test so tại z = −10).
 
 (Người làm viết lại bằng lời của mình: khối nào ứng với bước nào, chạy tay một ví dụ nhỏ.)
-- Người phản biện đã hỏi: (điền) → trả lời: (điền)
+- Người phản biện đã hỏi (Khang, PR #29, 11/12/2026): `normal_ppf` (hàm ngược của `normal_cdf` dùng ở bài này) chia đôi 100 lần trên [−40, 40]; vì sao chắc chắn hội tụ, sau 100 lần độ rộng khoảng còn bao nhiêu? → trả lời: (chờ Thái Tuấn trả lời trong PR #29)
 
 ## 6. Kết quả
 Chạy `python chapters/ch4_probability/bai/chuan_mu_bao_hanh.py`:
