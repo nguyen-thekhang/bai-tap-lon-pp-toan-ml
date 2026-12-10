@@ -11,7 +11,7 @@ from math import erfc, exp, lgamma, log, pi, sqrt
 
 import numpy as np
 
-from mlmath._compat import cholesky  # Ch2 (Anh Hoàng); bản tạm NumPy nếu chưa merge
+from mlmath.ch2 import cholesky  # Ch2 (Anh Hoàng); bản tạm NumPy nếu chưa merge
 
 
 # ======================================================================
