@@ -101,5 +101,5 @@ Thư mục: `integration/`
 - [x] Góp ≥ 1 “lỗi đáng nhớ của AI” và 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md` · lỗi [Ch1-07] ở dòng 4
       bảng lỗi AI của `docs/reflection.md`; câu hỏi 5 của selfstudy (độ chính xác C1 so với giới hạn Bayes)
 - [ ] Rà `README.md` lần cuối, nộp link Git, ôn vấn đáp (giải thích được mọi hàm Ch1 + ít nhất 1 hàm Ch4, Ch5)
-- [ ] Xoá thư mục `huong-dan/` theo checklist trong `huong-dan/07-truoc-khi-nop.md` (mục 3), mời giảng viên vào repo
-      · để đến lúc nộp, vì Thái Tuấn còn cần hướng dẫn; mời giảng viên cần username GitHub của thầy
+- [x] Xoá thư mục hướng dẫn nội bộ và bản nháp báo cáo theo mục 3 của hướng dẫn số 07 (11/12/2026, nhánh `khang/don-truoc-nop`)
+- [ ] Mời giảng viên vào repo (cần username GitHub của thầy) hoặc chuyển repo sang public nếu thầy cho phép

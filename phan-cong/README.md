@@ -71,7 +71,7 @@ người nhận tạm dùng hàm NumPy *trong test* để làm tiếp, sau đó 
 ## 6. Báo cáo bài tập lớn (thay phần tự luận)
 
 Giảng viên bỏ phần tự luận, thay bằng báo cáo bài tập lớn trình bày chi tiết. Mẫu Word:
-[docs/bao-cao/bao-cao-tong-hop.docx](../docs/bao-cao/bao-cao-tong-hop.docx). Cách viết và cách ghép file: [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md).
+[docs/bao-cao/bao-cao-tong-hop.docx](../docs/bao-cao/bao-cao-tong-hop.docx). Cách viết và cách ghép file nằm trong hướng dẫn nội bộ số 08 (đã xoá trước khi nộp).
 
 | Người | Viết phần |
 |---|---|

@@ -129,7 +129,7 @@ Tiên nghiệm liên hợp là gì, vì sao thuận tiện?
 - [ ] Viết phản tư Ch4, Ch6 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI” · chưa có phản tư; 4 lỗi AI Thái Tuấn ghi trong
       `prompts.md` đã được Khang chép vào `PROMPT_LOG.md` [Ch4-02], [Ch4-03], [Ch6-01], [Ch6-02]
 - [x] Báo cáo: viết B.4 (có mục tóm lược tự học) và B.6, mỗi chương khoảng 3 trang theo khung của B.1, gửi Anh Hoàng
-      file `docs/bao-cao/phan/tuan.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
+      file `docs/bao-cao/phan/tuan.docx` (xem hướng dẫn nội bộ số 08, đã xoá trước khi nộp)
       · Anh Hoàng viết thay (PR #28)
 - [ ] Gửi Quốc Trí 1–2 kết quả nổi bật của Ch4, Ch6 cho video demo · chưa làm
 - [ ] Ôn vấn đáp: mọi hàm Ch4, Ch6 và ít nhất `cholesky` của Ch2
