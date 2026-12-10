@@ -549,7 +549,7 @@
 - Mục tiêu: tìm lý do `README.md`, `PROMPT_LOG.md` biến mất trên `main` và khôi phục; làm các việc còn lại trong
   `phan-cong/Anh Hoàng.md`
 - Prompt (nguyên văn): "promt vaf readme có bạn lam mâtts hay xung  dột gì đó ban khôi phục được ko";
-  sau đó "bạn làm hết tất cả công việc còn lại trong đó đi"
+  sau đó "bạn làm hết tất cả công việc còn lại trong đó đi", "bạn làm hộ hết đi"
 - Kết quả AI:
   - Lần theo lịch sử commit: merge `38c8cae` (Thái Tuấn, 09/12) xoá `README.md`, `PROMPT_LOG.md`,
     `docs/bao-cao/bao-cao-tong-hop.docx`; đưa `flow/pilot.md` (mất 5 câu trả lời GATE 3) và
@@ -557,12 +557,16 @@
   - So bản phía `aa1b1a7` với `main` trước merge (`a207058`): README, PROMPT_LOG và báo cáo Word không có nội dung mới
   - Khôi phục 5 file từ `a207058`, mở PR #27; không động vào `chapters/ch4_probability/spec.md` (chương của Thái Tuấn)
   - Chạy lại kiểm chứng phản biện Chương 3 (issue #22) và điền bìa, bảng phân công, bảng khai báo AI
+  - Điền dòng Ch3 và dòng Tổng ở Bảng 15 (C.2.1) theo bảng đầu `PROMPT_LOG.md`; sửa 2 câu đã lỗi thời ở Kết luận;
+    viết lại `docs/reflection.md` (bản cũ còn ghi 129 test, 20 prompt) từ mục C.2 và `PROMPT_LOG.md`, xuất lại
+    `docs/reflection.pdf`
 - Kiểm chứng:
   - PR #27 đổi đúng 5 file, +672/−7 dòng, khớp phần bị mất trong `38c8cae`
   - `pytest` trên nhánh khôi phục: 420 passed, 1 failed (`test_nearest_point_polyhedron`: máy chạy thiếu `cvxopt`,
     lỗi môi trường); Chương 3: 57 passed
   - Thử phá code: đổi mẫu số sai phân tiến từ δ thành 2δ → `test_forward_value` bắt được (issue #22 mục 2)
   - Họ, MSSV và công cụ AI của Quốc Trí lấy từ `README.md` do Quốc Trí tự điền → ĐÚNG
+  - Bảng 15: cộng lại các dòng Pilot, Ch1, Ch2, Ch3, Ch5, C1 → 32 prompt, 16 đúng ngay lần đầu, 20 lỗi
 - Nguyên nhân (nếu sai): —
 - Kết quả cuối: PR #27 (khôi phục) và PR cập nhật báo cáo; các ô còn thiếu (MSSV, công cụ AI của Thái Tuấn, số nhóm,
   tỷ lệ tham gia) để trống chờ nhóm
