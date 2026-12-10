@@ -8,9 +8,6 @@
 
 | Chương | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---|---|---|---|---|---|
-| Pilot | 1 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
-| Ch1 | | | | | | |
-| Ch2 | 4 | 1 | 1 | 1 | 0 | 2 (spec–mã lệch; môi trường kiểm thử) |
 | Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
 | Ch1 | 10 | 6 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 6 | 1 | 1 | 1 | 0 | 4 (spec–mã lệch; môi trường kiểm thử; demo nhập cơ sở theo hàng, [Ch2-05]; lỗi giả tương đương khi thử phá code Ch3, [Ch2-06]) |
@@ -396,11 +393,7 @@
   `test_ch3_hand_values.py` (giá trị tính tay, ma trận suy biến, lỗi shape); `spec.md` 18 mục theo template
 - Kiểm chứng: AI chạy `doctest` các ví dụ trong docstring → đạt; Trí chạy `python -m pytest` → 200 passed (147 cũ + 53 Ch3) → ĐÚNG
 - Nguyên nhân (nếu sai): không phát hiện lỗi mới
-<<<<<<< HEAD
-- Prompt sửa lỗi: —
-=======
 - Prompt sửa lỗi: Quét mlmath/ch3.py theo flow/RULES.md §3 và §4: liệt kê rồi sửa mọi np.linalg/scipy/sympy/jax/torch, tên hàm lệch khung, docstring NumPy và ValueError còn thiếu, đếm số hàm bằng grep -c, thêm test ast kèm test đối chứng, chạy pytest và dán output.
->>>>>>> main
 - Kết quả cuối: đúng, đã push nhánh `tri/ch3-test-spec`
 - Bài học: dán nguyên quy tắc và template của nhóm vào prompt cho kết quả đúng ngay; nên làm việc này ở đầu phiên
 
@@ -428,11 +421,7 @@
   `.venv`; chạy lại `python -m pytest` → 147 passed
 - Nguyên nhân (nếu sai): AI đoán trước khi có bằng chứng. Nguyên nhân gốc của lỗi ban đầu chưa xác định chắc: lệnh `pip install -r`
   đầu tiên của Trí bị gõ sai nên chưa cài gì; sau khi cài `cvxopt` và chạy lại `python -m pytest` thì hết lỗi
-<<<<<<< HEAD
-- Prompt sửa lỗi: —
-=======
 - Prompt sửa lỗi: Không đoán nguyên nhân: đưa danh sách lệnh chẩn đoán theo thứ tự (which python, python -m pip show cvxopt, python -m pip list), chờ tôi dán output rồi mới kết luận và sửa.
->>>>>>> main
 - Kết quả cuối: 147 passed
 - Bài học: gỡ lỗi theo thứ tự bằng chứng (`which`, `pip show`) trước khi kết luận; dùng `python -m pytest` để chắc cùng một Python
 
@@ -465,10 +454,6 @@
 - Prompt sửa lỗi: —
 - Kết quả cuối: đã comit & push
 - Bài học: lấy mục của người đã làm mẫu để đối chiếu cho chương
-<<<<<<< HEAD
-
-=======
->>>>>>> main
 ## Chương 4
 
 ## Chương 5
@@ -523,8 +508,6 @@
 
 ## Phần C
 
-<<<<<<< HEAD
-=======
 ### [C1-01] T0 + T0b – Phân tích và hướng giải mini-pipeline C1
 - Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
 - Template: T0, T0b
@@ -559,4 +542,3 @@
 - Kết quả cuối: 14 passed; toàn repo xem mục Ch1
 - Bài học: ngưỡng của kiểm tra thống kê phải được **tính** từ mô hình (giới hạn Bayes, SE), không đặt theo cảm giác.
   Phải xem lại bằng oracle trước khi kết luận code sai: ở đây oracle cho cùng kết quả nên lỗi nằm ở đáp án
->>>>>>> main
