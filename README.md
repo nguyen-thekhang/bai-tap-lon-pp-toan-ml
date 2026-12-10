@@ -8,9 +8,9 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 |---|---|---|---|---|
 | NGUYỄN THẾ KHANG|068207001032 | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
 | Đào Phúc Anh Hoàng |056207001229 | `anhhoang1212` | Chương 2, Phần C2, báo cáo PDF | |
-| Quốc Trí | | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
-| Thái Tuấn | | `tuantt3850-cell` | Chương 4, Chương 6 | |
-| Hồ Bảo | | `baoho545-debug` | Chương 5, pilot lần 2 | |
+| Phạm Quốc Trí |075207020369 | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
+|  Từ Thái Tuấn |051206003850| `tuantt3850-cell` | Chương 4, Chương 6 | |
+| Hồ Gia Bảo |079206027143 | `baoho545-debug` | Chương 5, pilot lần 2 | |
 | **Tổng** | | | | **100%** |
 
 > Điểm cá nhân = điểm nhóm × tỷ lệ tham gia. Chi tiết phân công và lịch: [phan-cong/](phan-cong/README.md).
@@ -20,10 +20,13 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 | Công cụ | Phiên bản / model | Dùng cho việc gì | Người dùng |
 |---|---|---|---|
 | Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul`, Chương 1, Phần C.1, mẫu báo cáo | Khang |
-| Claude (claude.ai) | Claude Sonnet 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
-| Claude | _(Quốc Trí điền phiên bản)_ | Mã, test, hồ sơ bài Chương 3 | Quốc Trí |
-| Muse |  | Pilot lần 2, Chương 5 | Hồ Bảo |
-| _(chưa dùng)_ | | Chương 4, Chương 6 | Thái Tuấn |
+| Claude (claude.ai) | Claude Sonnet 5.5 và Claude Opus 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
+| Claude Code | Claude Opus 5.5 | Gỡ xung đột mã Chương 2; hoàn thiện mục B.2, bìa và các bảng đầu báo cáo | Anh Hoàng |
+| ChatGPT | GPT-6 | Rà soát hồ sơ Chương 2 theo yêu cầu mới (01/12/2026) | Anh Hoàng |
+| Claude (claude.ai) | Claude Opus 5.5 | Khôi phục 5 file bị xoá sau lần merge 38c8cae; phản biện và sửa PR Chương 3; điền đầu báo cáo, cập nhật C.2 và reflection.md; viết B.3; sửa lỗi import, viết test, hồ sơ bài Chương 4, 6 và mục B.4, B.6; đối chiếu slide Chương 3 | Anh Hoàng |
+| Claude | Claude Sonnet 5.5 | Mã, test, hồ sơ bài Chương 3 | Quốc Trí |
+| Muse | Muse Spark | Chạy thử quy trình lần 2 với bài vận tải VD1; lập spec, hồ sơ từng bài, mã và kiểm thử Chương 5; phân tích lỗi AI và hoàn thiện báo cáo B.5. | Hồ Bảo |
+| Claude | Claude Sonnet 5.5 | Chương 4, Chương 6 | Thái Tuấn |
 
 Toàn bộ prompt nằm trong [PROMPT_LOG.md](PROMPT_LOG.md).
 
@@ -85,15 +88,15 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
 
 ## 6. Tiến độ
 
-Cập nhật ngày 09/12/2026. Toàn repo: 417 test qua trên `main`.
+Cập nhật ngày 10/12/2026. Toàn repo: 530 test qua trên nhánh `khang/chot-so` (gồm `main` sau khi gộp PR #26, #28, #29).
 
 | Tuần | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Phần A: flow, rules, template, pilot | xong (PR #1, #6, #20); còn gom góp ý để chốt bản cuối `flow/` |
 | 2 | Chương 1, 2 | Chương 1 xong (PR #8, #9, #11). Chương 2 xong (PR #2, #3, #12, #18, #19) |
-| 3 | Chương 3 | mã, 9 hồ sơ và 53 test trên `main` (PR #5). `analysis.md`, `prompts.md` còn là mẫu trống, `PROMPT_LOG.md` chưa có mục Ch3; nhánh `tri/ch3-test-spec` (bằng chứng AI) chưa có PR và đang xung đột với `main` |
-| 4 | Chương 4 (tự học + lập trình) | chưa có mã, hồ sơ, test; `selfstudy.md` có 3 câu hỏi tự đặt (Hồ Bảo, Anh Hoàng, Khang) |
-| 5 | Chương 5 | xong (PR #4, #14, #17); phản biện GATE 3 đang chờ trả lời |
-| 6 | Chương 6 | chưa có mã, hồ sơ, test |
-| 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6), tạm dùng khoảng tin cậy Wald chờ Chương 6. `docs/reflection.md` có phản tư Ch1, C1, Ch5. Báo cáo: xong Mở đầu, Phần A, B.1, B.2, C.1, Kết luận; còn B.3–B.6, các dòng Ch3, Ch4, Ch6 ở C.2, phụ lục 2–4, bìa và tỷ lệ tham gia |
+| 3 | Chương 3 | mã, 9 hồ sơ, 57 test, bằng chứng AI và đối chiếu slide trên `main` (PR #5, #26); Trí còn GATE 3 Chương 1, mục "Hiểu code" trong hồ sơ, video demo |
+| 4 | Chương 4 (tự học + lập trình) | mã của Tuấn (merge 38c8cae); 70 test, 10 hồ sơ bài do Anh Hoàng làm thay (PR #29); `selfstudy.md` có 5 câu hỏi tự đặt; Tuấn còn mục "Hiểu code", phản tư trong hồ sơ và nhật ký prompt Ch4 |
+| 5 | Chương 5 | xong (PR #4, #14, #17); câu hỏi phản biện GATE 3 của Khang chưa đăng |
+| 6 | Chương 6 | mã của Tuấn (merge 38c8cae); 38 test, 9 hồ sơ bài do Anh Hoàng làm thay (PR #29); Tuấn còn mục "Hiểu code", phản tư và nhật ký prompt Ch6; Hồ Bảo chưa phản biện |
+| 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6), phân vị z₀,₉₇₅ lấy từ `normal_ppf` Chương 4. Báo cáo đủ Mở đầu, Phần A, B.1–B.6, C.1, C.2, Kết luận (PR #24, #28); còn 12 ô Ch4, Ch6 ở Bảng 21, phụ lục 2–4, logo, số nhóm, họ của Tuấn trên bìa, link video, tỷ lệ tham gia |
 | 8 | Nộp bài, vấn đáp | chưa |

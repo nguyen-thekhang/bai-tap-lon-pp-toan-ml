@@ -1,6 +1,6 @@
 # B.5 — Chương 5: Tối ưu hoá
 
-- Người làm: Hồ Bảo (baoho545-debug) · Người phản biện: Khang · Công cụ AI: Muse
+- Người làm: Hồ Bảo (baoho545-debug) · Người phản biện: Khang · Công cụ AI: Muse (Muse Spark)
 
 ## 1. Phạm vi
 
@@ -38,7 +38,7 @@ Bộ test gồm 18 hàm test trong 3 file: `tests/test_ch5_functions.py` (9 test
 
 ## 7. Bằng chứng dùng AI
 
-Công cụ AI dùng cho Chương 5 là Muse, không ghi phiên bản vì Muse không có số phiên bản công khai. Các lần dùng AI được ghi trong `chapters/ch5_optimization/prompts.md` và `PROMPT_LOG.md`: [Pilot-02] (VD1 vận tải nhà xuất bản), [Ch5-02] (VD2 vận tải xi măng), [Ch5-03] (GD/Newton, kiểm tra lồi, Lagrange), [Ch5-04] (cắt thanh, QP thuyền tới đảo, hai bài tự đặt). Thống kê Chương 5: 4 prompt, 2 đúng ngay lần đầu, 2 lỗi AI đã ghi lại. Hai lỗi đáng nhớ: test biên S = R ở [Pilot-02] (AI giả định nghiệm LP duy nhất, trong khi bài có hai nghiệm tối ưu cùng giá trị; test được sửa thành chỉ kiểm giá trị tối ưu và ràng buộc) và cấu hình test decay = 0.99 ở [Ch5-03] (bước tắt quá nhanh nên GD không hội tụ; đổi sang 0.999 thì hội tụ). Chi tiết xem mục Gỡ lỗi (mục 8) trong từng hồ sơ bài và mục phản tư Chương 5 trong `docs/reflection.md`.
+Công cụ AI dùng cho Chương 5 là Muse, mô hình Muse Spark của Meta. Các lần dùng AI được ghi trong `chapters/ch5_optimization/prompts.md` và `PROMPT_LOG.md`: [Pilot-02] (VD1 vận tải nhà xuất bản), [Ch5-02] (VD2 vận tải xi măng), [Ch5-03] (GD/Newton, kiểm tra lồi, Lagrange), [Ch5-04] (cắt thanh, QP thuyền tới đảo, hai bài tự đặt). Thống kê Chương 5: 4 prompt, 2 đúng ngay lần đầu, 2 lỗi AI đã ghi lại. Hai lỗi đáng nhớ: test biên S = R ở [Pilot-02] (AI giả định nghiệm LP duy nhất, trong khi bài có hai nghiệm tối ưu cùng giá trị; test được sửa thành chỉ kiểm giá trị tối ưu và ràng buộc) và cấu hình test decay = 0.99 ở [Ch5-03] (bước tắt quá nhanh nên GD không hội tụ; đổi sang 0.999 thì hội tụ). Chi tiết xem mục Gỡ lỗi (mục 8) trong từng hồ sơ bài và mục phản tư Chương 5 trong `docs/reflection.md`.
 
 ## 8. Hạn chế và việc còn lại
 

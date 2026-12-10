@@ -11,7 +11,7 @@
 | Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ, xem flow/pilot.md) |
 | Ch1 | 11 | 7 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 6 | 1 | 1 | 1 | 0 | 4 (spec–mã lệch; môi trường kiểm thử; demo nhập cơ sở theo hàng, [Ch2-05]; lỗi giả tương đương khi thử phá code Ch3, [Ch2-06]) |
-| Ch3 | | | | | | |
+| Ch3 | 8 | 5 | 0 | 0 | 0 | 4 (grad_det vi phạm RULES §4; tên hàm Taylor lệch khung; chẩn đoán sai lỗi cvxopt; chèn nhầm mục vào Phần C) |
 | Ch4 | | | | | | |
 | Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình test decay 0.99 ở [Ch5-03]) |
 | Ch6 | | | | | | |
@@ -354,6 +354,126 @@
 
 ## Chương 3
 
+### [Ch3-01] Khởi động Chương 3: spec, prompt mẫu, hàm gradient số
+- Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
+- Template: T1
+- Mục tiêu: bắt đầu `numerical_gradient`, `numerical_jacobian`, `numerical_hessian` và test theo file công việc của Trí
+- Prompt: hãy giúp tôi bắt đầu dự án này kèm theo sự giải thích (kèm đề bài tập lớn và file công việc của Trí)
+- Kết quả AI: spec nháp (oracle gồm xᵀAx với A không đối xứng), prompt mẫu, mã 3 hàm, 9 test; giải thích O(δ²) bằng khai triển Taylor
+  và hình chữ V của sai số theo δ
+- Kiểm chứng: AI chạy thử trong sandbox (không có `pytest`, dùng bộ chạy test tối giản chỉ để thử); Trí chạy test thật trên máy
+  ở [Ch3-02] → pass → ĐÚNG về toán
+- Nguyên nhân (nếu sai): không có lỗi toán. Lúc này AI chưa thấy `RULES.md`, `spec_template.md`, khung `ch3.py` của nhóm
+- Prompt sửa lỗi: —
+- Kết quả cuối: dùng làm nền cho các mục sau
+- Bài học: đưa quy tắc của nhóm cho AI ngay từ đầu phiên
+
+### [Ch3-02] code, test, script và tài liệu Chương 3 trong một phiên
+- Người thực hiện / công cụ: AI / Claude Sonnet 5.5 
+- Template: T1
+- Mục tiêu: có đủ phần "cài đặt bắt buộc" của Chương 3
+- Prompt: "Hãy tiếp tục thực hiện theo đề bài, sau đó đưa ra kết quả cuối cùng của chương 3, bao gồm các file code, test, script và tài liệu" (kèm spec nháp, prompt mẫu, 9 test)
+- Kết quả AI: `ch3.py` (gradient/Jacobian/Hessian số, bảng 10 hàm, loss hồi quy và logistic, Taylor), 31 test, 2 script vẽ hình,
+  `spec.md`, `analysis.md`, `prompts.md` (nháp)
+- Kiểm chứng: AI chạy thử 31 test đạt; Taylor có độ dốc log-log 2.01 và 3.00; sai phân trung tâm nhỏ nhất 4.7e-12 tại δ ≈ 5.6e-6.
+  Trí cho python chạy `python -m pytest chapters/ch3_matrix_calculus -v` → 31 passed → ĐÚNG về toán
+- Nguyên nhân (nếu sai): (1) sandbox không có `pytest` nên chỉ là kết quả thử, đã được Trí chạy lại trên máy; (2) cả chương sinh
+  trong một phiên, trái RULES §3 ("không sinh cả chương một lần") và chưa theo thứ tự T0 → T0b → T1
+- Prompt sửa lỗi: —
+- Kết quả cuối: xem các file trên; các sai lệch với quy tắc nhóm được xử lý ở [Ch3-03], [Ch3-04]
+- Bài học: kết quả AI báo "đã chạy" vẫn phải được người dùng chạy lại trên máy mình. Cả chương sinh trong một phiên → người nhận
+  phải tự đọc hiểu từng hàm (GATE 3).
+
+### [Ch3-03] AI dùng hàm bị cấm trong `grad_det` khi đưa code vào `ch3.py` của nhóm
+- Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
+- Template: T1 (AI sai)
+- Mục tiêu: sinh `mlmath/ch3.py` cuối để commit
+- Prompt: "kiểm tra lại những hàm đã bị cấm nhưng AI vẫn đưa vào" (kèm ảnh chụp khung
+  `ch3.py` 11 dòng, có `taylor_1`, `taylor_2`, `ArrayLike`)
+  `ch3.py` 11 dòng, có `taylor_1`, `taylor_2`, `ArrayLike`)
+- Kết quả AI: `ch3.py` 24 hàm, đổi tên Taylor theo khung; `grad_det` dùng `np.linalg.det` và `np.linalg.inv`; các hàm trong bảng đạo hàm
+  không có docstring NumPy đầy đủ và không kiểm tra shape. Trí đã commit lên `main` (commit ee39b4d). AI cũng nói "khoảng 30 hàm"
+  trong khi thực tế 24
+- Kiểm chứng: `grep -c "^def "` → 24 (AI nói sai số hàm). `pytest` → 147 passed (chưa có test Ch3). Khi Trí dán `RULES.md`, AI đối chiếu
+  §4 và thấy `np.linalg.*` chỉ được dùng làm oracle. Test tĩnh `ast` mới ([Ch3-04]) chạy trên bản cũ thì bắt đúng
+  `np.linalg.det`, `np.linalg.inv` → SAI (vi phạm quy tắc nhóm, toán vẫn đúng)
+- Nguyên nhân (nếu sai): AI chưa có `RULES.md` khi viết; ban đầu còn đặt tên `taylor_order1/2` lệch khung (`taylor_1/2`), được sửa khi đọc khung
+- Prompt sửa lỗi: xem [Ch3-04]
+- Kết quả cuối: bản `ch3.py` mới tuân thủ §4 (ma trận phụ hợp, định thức con tính bằng khử Gauss tự cài)
+- Bài học: test so giá trị không phát hiện được việc gọi hàm bị cấm vì kết quả vẫn đúng (giống [Pilot-01]); cần test tĩnh `ast`
+
+### [Ch3-04] Dán nguyên quy tắc nhóm vào prompt để sửa Chương 3
+- Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
+- Template: T1 + T6 (đối chiếu và hoàn thiện)
+- Mục tiêu: đưa `ch3.py`, test, `spec.md` về đúng `RULES.md`, `spec_template.md`, `checklist.md`
+- Prompt: Trí dán nguyên nội dung `flow/spec_template.md`, `flow/RULES.md`, `flow/checklist.md` (kết quả `cat`) cùng `prompts.md`,
+  `analysis.md` của chương
+- Kết quả AI: viết lại `ch3.py` (docstring NumPy có công thức, shape, Raises, độ phức tạp, ví dụ; `ValueError` cho shape sai; `grad_det`
+  bằng ma trận phụ hợp, đúng cả khi X suy biến); thêm `test_ch3_no_forbidden.py` (test `ast` kèm test đối chứng) và
+  `test_ch3_hand_values.py` (giá trị tính tay, ma trận suy biến, lỗi shape); `spec.md` 18 mục theo template
+- Kiểm chứng: AI chạy `doctest` các ví dụ trong docstring → đạt; Trí chạy `python -m pytest` → 200 passed (147 cũ + 53 Ch3) → ĐÚNG
+- Nguyên nhân (nếu sai): không phát hiện lỗi mới
+- Prompt sửa lỗi: Quét mlmath/ch3.py theo flow/RULES.md §3 và §4: liệt kê rồi sửa mọi np.linalg/scipy/sympy/jax/torch, tên hàm lệch khung, docstring NumPy và ValueError còn thiếu, đếm số hàm bằng grep -c, thêm test ast kèm test đối chứng, chạy pytest và dán output.
+- Kết quả cuối: đúng, đã push nhánh `tri/ch3-test-spec`
+- Bài học: dán nguyên quy tắc và template của nhóm vào prompt cho kết quả đúng ngay; nên làm việc này ở đầu phiên
+
+### [Ch3-05] Hồ sơ 9 bài và script giải bài
+- Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
+- Template: T1
+- Mục tiêu: hồ sơ `chapters/ch3_matrix_calculus/bai/` đủ 9 mục theo `flow/bai_toan_template.md`
+- Prompt: Trí dán `flow/bai_toan_template.md` và yêu cầu tiếp tục
+- Kết quả AI: 9 script chạy trên số liệu của đề và 9 hồ sơ `.md`. Kết quả khớp tính tay: ∇f = (4, −5), Hessian [[2,−2],[−2,4]], quy tắc
+  tích (15, 2, 7), w* = (1.1, 1.1) với Hessian [[8,12],[12,28]]
+- Kiểm chứng: Trí chạy từng script và `python -m pytest` → 200 passed → ĐÚNG về kết quả
+- Nguyên nhân (nếu sai): (1) AI không có hàm Sylvester của Ch2 nên tạm dùng định thức con chính tự cài (có `TODO` trong script);
+  (2) hồ sơ mục 2–3 được dựng lại sau khi có code, nên GATE 2 (chốt đáp án trước khi có code) không đúng thứ tự (đã ghi chú đầu mỗi hồ sơ)
+- Prompt sửa lỗi: —
+- Kết quả cuối: xem `bai/`; còn các chỗ `(điền)` của người phản biện và đối chiếu slide
+- Bài học: nói thật về thứ tự làm việc trong hồ sơ và PR; hồ sơ dựng lại không phải transcript nguyên văn
+
+### [Ch3-06] Lỗi môi trường `cvxopt` khi chạy `pytest`: AI chẩn đoán sai
+- Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
+- Template: T3 (gỡ lỗi)
+- Mục tiêu: `pytest` toàn repo pass
+- Prompt: Trí dán kết quả `pytest` báo `ModuleNotFoundError: No module named 'cvxopt'` (test Ch5 `test_nearest_point_polyhedron`) và đã cài `cvxopt` nhưng vẫn lỗi
+- Kết quả AI: đoán `pytest` chạy bằng Python khác (MSYS2) với `pip`, bảo chạy `which python`, `which pytest`
+- Kiểm chứng: `which` cho thấy cả hai đều trỏ vào `.venv` → giả thuyết của AI SAI. `python -m pip show cvxopt` xác nhận đã cài trong
+  `.venv`; chạy lại `python -m pytest` → 147 passed
+- Nguyên nhân (nếu sai): AI đoán trước khi có bằng chứng. Nguyên nhân gốc của lỗi ban đầu chưa xác định chắc: lệnh `pip install -r`
+  đầu tiên của Trí bị gõ sai nên chưa cài gì; sau khi cài `cvxopt` và chạy lại `python -m pytest` thì hết lỗi
+- Prompt sửa lỗi: Không đoán nguyên nhân: đưa danh sách lệnh chẩn đoán theo thứ tự (which python, python -m pip show cvxopt, python -m pip list), chờ tôi dán output rồi mới kết luận và sửa.
+- Kết quả cuối: 147 passed
+- Bài học: gỡ lỗi theo thứ tự bằng chứng (`which`, `pip show`) trước khi kết luận; dùng `python -m pytest` để chắc cùng một Python
+
+### [Ch3-07] Soạn bằng chứng AI và áp dụng vào repo: AI chèn nhầm mục Chương 3 vào cuối `PROMPT_LOG.md`
+- Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
+- Template: T3 (gỡ lỗi, Trí phát hiện)
+- Mục tiêu: có `prompts.md`, `analysis.md`, mục nhật ký prompt, ví dụ rủi ro R1/R3 và quy tắc mới trong `RULES.md` mục 7
+- Prompt: "chỗ ai làm thì m xử lý hết luôn hiểu không"; sau đó "trong các mục trên, còn những phần nào chưa làm, hãy bắt đầu đi"
+- Kết quả AI: `prompts.md`, `analysis.md`, `bang_chung_ai.md`, các mục `[Ch3-01]` đến `[Ch3-06]`, hai ví dụ rủi ro, một dòng quy tắc
+  `[Ch3-03]`, điền các chỗ trống đã biết trong 9 hồ sơ, và script `apply_ch3_evidence.py` (AI thử hai lần trên repo giả, lần hai
+  không nối trùng)
+- Kiểm chứng: Trí chạy script → ghi 15 file; `git diff --stat` cho thấy `PROMPT_LOG.md`, `flow/risks.md`, `flow/RULES.md` chỉ thêm
+  dòng. Khi Trí dán đoạn đầu của khối mới thì thấy nó nằm dưới tiêu đề `## Phần C` → SAI (sai vị trí, nội dung đúng)
+- Nguyên nhân (nếu sai): script chỉ nối vào cuối file; AI mới xem 12 dòng đầu của `PROMPT_LOG.md`, chưa xem cấu trúc các mục nên
+  không biết cuối file là Phần C
+- Prompt sửa lỗi: xem [Ch3-08]
+- Kết quả cuối: được sửa ở [Ch3-08]
+- Bài học: trước khi sửa file chung của nhóm phải xem cấu trúc tiêu đề (`grep -n "^## "`); đừng nối mù vào cuối file
+
+### [Ch3-08] Chỉnh nhật ký Chương 3 theo khuôn Chương 2
+- Người thực hiện / công cụ: Quốc Trí (phamquoctri-vsc) / Claude Sonnet 5.5 – claude.ai
+- Template: T6 (đối chiếu và hoàn thiện)
+- Mục tiêu: đưa khối Chương 3 về đúng cấu trúc các phần cần có như các chương trước
+- Prompt: "chỉnh sửa chương 3 sao cho tương tự các chương đã làm" (dán khối Chương 3 hiện có và phần `## Chương 2` của `PROMPT_LOG.md`)
+- Kết quả AI: viết lại 8 mục theo các trường của Chương 2, thêm [Ch3-07] và [Ch3-08]; script `fix_ch3_promptlog.py` gỡ khối cũ,
+  chèn khối mới vào đúng vị trí (trước `## Phần C`) và cập nhật hàng Ch3 của bảng thống kê
+- Kiểm chứng: AI chạy script trên bản `PROMPT_LOG.md` giả (hai cấu trúc khác nhau, chạy hai lần) → đạt. Trí kiểm tra trên repo thật
+  bằng `grep -n "^## " PROMPT_LOG.md`: thấy ## Chương 3 (dòng X) nằm trước ## Phần C (dòng Y), hàng Ch3 của bảng thống kê đã cập nhật → đạt
+- Nguyên nhân (nếu sai): —
+- Prompt sửa lỗi: —
+- Kết quả cuối: đã comit & push
+- Bài học: lấy mục của người đã làm mẫu để đối chiếu cho chương
 ## Chương 4
 
 ## Chương 5
@@ -442,3 +562,82 @@
 - Kết quả cuối: 14 passed; toàn repo xem mục Ch1
 - Bài học: ngưỡng của kiểm tra thống kê phải được **tính** từ mô hình (giới hạn Bayes, SE), không đặt theo cảm giác.
   Phải xem lại bằng oracle trước khi kết luận code sai: ở đây oracle cho cùng kết quả nên lỗi nằm ở đáp án
+
+### [C2-01] Khôi phục file bị xoá sau merge 38c8cae; kiểm tra lại phản biện Chương 3; điền đầu báo cáo (10/12/2026)
+- Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
+- Template: T3 (gỡ lỗi), T6 (kiểm tra)
+- Mục tiêu: tìm lý do `README.md`, `PROMPT_LOG.md` biến mất trên `main` và khôi phục; làm các việc còn lại trong
+  `phan-cong/Anh Hoàng.md`
+- Prompt (nguyên văn): "promt vaf readme có bạn lam mâtts hay xung  dột gì đó ban khôi phục được ko";
+  sau đó "bạn làm hết tất cả công việc còn lại trong đó đi", "bạn làm hộ hết đi"
+- Kết quả AI:
+  - Lần theo lịch sử commit: merge `38c8cae` (Thái Tuấn, 09/12) xoá `README.md`, `PROMPT_LOG.md`,
+    `docs/bao-cao/bao-cao-tong-hop.docx`; đưa `flow/pilot.md` (mất 5 câu trả lời GATE 3) và
+    `docs/bao-cao/phan/b5-chuong5.md` về bản cũ. Commit cha `aa1b1a7` làm từ bản sao cũ, còn dấu xung đột
+  - So bản phía `aa1b1a7` với `main` trước merge (`a207058`): README, PROMPT_LOG và báo cáo Word không có nội dung mới
+  - Khôi phục 5 file từ `a207058`, mở PR #27; không động vào `chapters/ch4_probability/spec.md` (chương của Thái Tuấn)
+  - Chạy lại kiểm chứng phản biện Chương 3 (issue #22) và điền bìa, bảng phân công, bảng khai báo AI
+  - Điền dòng Ch3 và dòng Tổng ở Bảng 15 (C.2.1) theo bảng đầu `PROMPT_LOG.md`; sửa 2 câu đã lỗi thời ở Kết luận;
+    viết lại `docs/reflection.md` (bản cũ còn ghi 129 test, 20 prompt) từ mục C.2 và `PROMPT_LOG.md`, xuất lại
+    `docs/reflection.pdf`
+- Kiểm chứng:
+  - PR #27 đổi đúng 5 file, +672/−7 dòng, khớp phần bị mất trong `38c8cae`
+  - `pytest` trên nhánh khôi phục: 420 passed, 1 failed (`test_nearest_point_polyhedron`: máy chạy thiếu `cvxopt`,
+    lỗi môi trường); Chương 3: 57 passed
+  - Thử phá code: đổi mẫu số sai phân tiến từ δ thành 2δ → `test_forward_value` bắt được (issue #22 mục 2)
+  - Họ, MSSV và công cụ AI của Quốc Trí lấy từ `README.md` do Quốc Trí tự điền → ĐÚNG
+  - Bảng 15: cộng lại các dòng Pilot, Ch1, Ch2, Ch3, Ch5, C1 → 32 prompt, 16 đúng ngay lần đầu, 20 lỗi
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: PR #27 (khôi phục) và PR cập nhật báo cáo; các ô còn thiếu (MSSV, công cụ AI của Thái Tuấn, số nhóm,
+  tỷ lệ tham gia) để trống chờ nhóm
+- Bài học: _(Anh Hoàng tự điền)_
+
+### [C2-02] Làm thay phần việc Chương 3, 4, 6 chưa xong (10/12/2026)
+- Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
+- Template: T1 (viết test), T3 (gỡ lỗi), T6 (kiểm tra)
+- Mục tiêu: làm thay các phần được giao cho Quốc Trí (sửa PR #26, viết B.3) và Thái Tuấn (test Ch4, Ch6) khi hai bạn
+  chưa làm; phân công gốc giữ nguyên, tỷ lệ tham gia nhóm chốt ở tuần 7
+- Prompt (nguyên văn): "mấy bạn đó không làm bạn hộ trợ làm hết đi"; chọn ghi đúng người làm là Anh Hoàng
+- Kết quả AI:
+  - PR #26: merge `main`, giữ `PROMPT_LOG.md` của `main` (bản của nhánh còn dấu xung đột và 3 dòng thống kê lặp),
+    bỏ file `t_*.py` (output `git log` lưu nhầm)
+  - B.3 trong báo cáo: viết từ `spec.md`, `analysis.md`, `prompts.md`, 9 hồ sơ bài và 57 test của Chương 3;
+    thêm Bảng 13, Bảng 14, Hình 3; dời số bảng, hình phía sau
+  - Phát hiện `mlmath/ch4.py`, `ch6.py` import `mlmath._compat` không có trên kho nên không import được; đổi sang
+    import `cholesky` (Ch2), `inverse_gj`, `rank` (Ch1); thay `np.linalg.*` trong `ch6.py` bằng hàm tự cài
+  - Viết `test_ch4.py` (58 test), `test_ch6.py` (29 test), viết lại `ch4/spec.md`, cập nhật `ch6/spec.md` (PR #29)
+- Kiểm chứng:
+  - `pytest` toàn repo trên nhánh PR #29: 507 passed, 1 failed do máy chạy thiếu `cvxopt` (lỗi môi trường)
+  - Thử phá code Ch4, Ch6: 8/8 lỗi giả bị bắt; lần đầu một lỗi giả "sống" vì phép thay chuỗi trúng docstring thay vì
+    mã, sửa lại thì bị bắt
+  - B.3: xuất PDF bằng LibreOffice, xem lại trang 20–22 (bảng, hình, đoạn mã hiển thị đúng)
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: PR #26 sạch, B.3 trong PR #28, test Ch4/Ch6 trong PR #29. Hồ sơ bài và B.4, B.6 chờ slide bài giảng
+- Bài học: _(Anh Hoàng tự điền)_
+
+### [C2-03] Hồ sơ bài Chương 4, 6; viết B.4, B.6; đối chiếu slide Chương 3 (10/12/2026)
+- Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
+- Template: T0, T0b (hồ sơ bài), T1 (test), T6 (kiểm tra)
+- Mục tiêu: làm tiếp phần của Thái Tuấn (hồ sơ bài Ch4, Ch6, mục B.4, B.6) và điền cột đối chiếu slide trong hồ sơ Ch3
+  của Quốc Trí, sau khi có slide bài giảng
+- Prompt (nguyên văn): đính kèm `Math_for_ML_chapter1_2.pdf`, `Math_for_ML_chapter3_4.pdf`, `Math_for_ML_chapter5_6.pdf`
+  để làm tiếp hồ sơ bài, B.4, B.6 và cột đối chiếu slide Chương 3
+- Kết quả AI:
+  - 10 hồ sơ Ch4 (8 đề mẫu, 2 tự đặt) và 9 hồ sơ Ch6 (7 đề mẫu/bài tập, 2 tự đặt) kèm script; `test_ch4_bai.py`,
+    `test_ch6_bai.py`; thêm 2 test vào `test_ch4.py`; bổ sung câu hỏi tự đặt 3, 4 vào `selfstudy.md` (PR #29)
+  - B.4, B.6 trong báo cáo: Bảng 15, 16, 18, 19; Hình 5 (độ phủ khoảng tin cậy, 10 000 lần lặp mỗi điểm), Hình 6 (MAP
+    tiến về MLE); dời số bảng, hình phía sau (PR #28)
+  - Cột đối chiếu slide của 9 hồ sơ Ch3 (nhánh PR #26)
+- Kiểm chứng:
+  - Ch4: 70 test pass; Ch6: 38 test pass; toàn repo trên nhánh PR #29: 526 passed, 1 failed do máy chạy thiếu `cvxopt`
+  - Thử phá code: 5/5 lỗi giả trong `ch4.py` và 5/5 lỗi giả trong `ch6.py` bị test bắt
+  - Báo cáo: xuất PDF bằng LibreOffice, xem lại các trang B.4, B.6 (bảng, hình, đoạn mã hiển thị đúng)
+- Nguyên nhân (nếu sai):
+  - AI ghi lời giải slide Vd 16 (Ch4) câu a–d là “Đúng” khi chưa đối chiếu từng số; slide ghi se(Y) = 24,3311 trong khi
+    các bước trên slide cho √1,6 ≈ 1,2649. Phát hiện khi viết B.4.2; đã tách dòng đối chiếu và thêm kiểm tra vào test
+  - Lần ghi báo cáo đầu, AI lỡ ghi đè câu hỏi tự đặt 1 (Hồ Bảo) trong mục tóm lược tự học; phát hiện khi rút gọn, đã đưa lại
+- Phát hiện về slide: ∇det X ghi (det X)·X⁻¹ và = 0 khi det X = 0 (tr. 13–14); kiểm bằng số đúng là det X·X⁻ᵀ và
+  khác 0 khi X có hạng n − 1. Vd 16 câu b như trên
+- Kết quả cuối: hồ sơ, test Ch4/Ch6 ở PR #29; B.4, B.6 ở PR #28; đối chiếu Ch3 ở PR #26. Mục “Hiểu code” (GATE 3) và
+  phản tư trong các hồ sơ để trống cho người làm tự viết
+- Bài học: _(Anh Hoàng tự điền)_

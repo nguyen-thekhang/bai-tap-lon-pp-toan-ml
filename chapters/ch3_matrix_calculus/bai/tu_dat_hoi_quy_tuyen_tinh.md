@@ -1,7 +1,7 @@
 # Tự đặt (ứng dụng ML): gradient và Hessian của hồi quy tuyến tính
 
 **Chương:** 3 · **Loại:** tự đặt (ứng dụng ML)
-**Người làm:** Quốc Trí (phamquoctri-vsc) · **Người phản biện:** (điền) · **Công cụ AI:** Claude, phiên bản: (điền) · **Mã prompt:** [Ch3-xx] (điền từ PROMPT_LOG.md)
+**Người làm:** Quốc Trí (phamquoctri-vsc) · **Người phản biện:** (điền) · **Công cụ AI:** Claude Sonnet 5.5 (giao diện claude.ai, ghi theo thông tin phiên bản hiển thị trong cuộc trò chuyện; nếu bạn đã đổi model giữa chừng, sửa lại cho đúng) · **Mã prompt:** [Ch3-02], [Ch3-05]
 
 > **Lưu ý hồ sơ (bổ sung 04/12/2026):** hồ sơ này được dựng lại từ `spec.md`, mã, test và script hiện có; mục 2–3 **không phải transcript nguyên văn** của lúc làm. Mã `mlmath/ch3.py` được sinh bằng Claude trước khi viết test và spec, nên đáp án ở mục 3 được hệ thống hóa **sau** khi code đã tồn tại, không phải chốt trước code như GATE 2 yêu cầu. Người làm cần đối chiếu bài giảng gốc và xác nhận phần hiểu mã bằng lời của mình (mục 5).
 
@@ -9,7 +9,7 @@
 Dữ liệu (xᵢ, yᵢ) = (0,1), (1,3), (2,2), (3,5), mô hình y ≈ w₀ + w₁x. Tính gradient và Hessian của L(w) = ‖Xw − y‖² (có thể thêm chính quy hóa λ‖w‖²), tìm w* tại gradient bằng 0 và xác nhận Hessian xác định dương.
 
 ## 2. AI phân tích bài toán (template T0) · GATE 1
-**Prompt:** (điền mã [Ch3-xx] trong PROMPT_LOG.md)
+**Prompt:** xem [Ch3-02], [Ch3-05] trong PROMPT_LOG.md
 
 **AI trả lời (tóm tắt các ý chính):** *(dựng lại)*
 - Dạng toán / kiến thức: Hàm mất mát bình phương tối thiểu (hồi quy tuyến tính).
@@ -20,8 +20,10 @@ Dữ liệu (xᵢ, yᵢ) = (0,1), (1,3), (2,2), (3,5), mô hình y ≈ w₀ + w�
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| ∇L = 2Xᵀ(Xw − y) + 2λw | như trên | Đúng | 3.6.4, tr. 11 cho phần 2Xᵀ(Xw − y); phần 2λw từ ‖w‖² → 2w (bảng tr. 14) |
+| H = 2XᵀX + 2λI xác định dương khi X đủ hạng cột | như trên | Đúng | Hessian và điều kiện cực tiểu: tr. 5; tiêu chuẩn Sylvester: Math_for_ML_chapter1_2.pdf, tr. 46 |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 
@@ -48,7 +50,7 @@ Dữ liệu (xᵢ, yᵢ) = (0,1), (1,3), (2,2), (3,5), mô hình y ≈ w₀ + w�
 ## 4. Code (template T1)
 - Hàm: `mlmath/ch3.py::loss_linreg`, `grad_linreg`, `hess_linreg`
 - Script giải bài: `chapters/ch3_matrix_calculus/bai/tu_dat_hoi_quy_tuyen_tinh.py`
-- AI có sai lệch so với hướng giải không? (điền) 
+- AI có sai lệch so với hướng giải không? Không phát hiện sai lệch về công thức (đã kiểm bằng test và tính tay). 
 
 ## 5. Hiểu code · GATE 3
 Bản nháp: gradient bằng 0 chính là phương trình chuẩn của Ch1 (XᵀX)w = Xᵀy. Hessian 2XᵀX không phụ thuộc w và xác định dương nên L lồi chặt, chỉ có một cực tiểu và nó là toàn cục. Thêm λ cộng 2λ vào đường chéo, làm H xác định dương ngay cả khi X thiếu hạng.
@@ -81,7 +83,7 @@ với λ=0.5, Hessian = 2XᵀX + λ·2I:
 - `test_ch3_examples.py::test_custom_ml_linear_regression_hessian_pd`
 - `test_ch3_hand_values.py::test_hand_linreg`
 - Mỗi đáp án đối chiếu ở mục 3 ứng với một test ở trên.
-- Kết quả `pytest`: (điền: `... passed`)
+- Kết quả `pytest` (toàn repo, 04/12/2026): `200 passed`
 
 ## 8. Gỡ lỗi (nếu có)
 | Lỗi | Phát hiện ở bước | Nguyên nhân gốc | Quay về bước | Sửa |
@@ -89,7 +91,7 @@ với λ=0.5, Hessian = 2XᵀX + λ·2I:
 | (chưa ghi nhận) | | | | |
 
 ## 9. Phản tư · GATE 5
-- AI đúng/sai ở **bước nào** của quy trình (phân tích / hướng giải / code)? (điền)
-- Prompt nào hiệu quả, prompt nào không? (điền)
-- Nếu bảo AI “giải bài này” ngay từ đầu thì sẽ bỏ sót điều gì? (điền)
-- Cần thêm quy tắc vào RULES.md không? (điền)
+- AI đúng/sai ở **bước nào** của quy trình (phân tích / hướng giải / code)? Công thức toán đúng ngay lần đầu; chỗ sai nằm ở bước **code**, vì AI chưa biết quy tắc nhóm (RULES §4: `np.linalg.*` chỉ làm oracle) và tên hàm theo khung nhóm. Xem [Ch3-03].
+- Prompt nào hiệu quả, prompt nào không? Hiệu quả: dán nguyên `RULES.md`, `spec_template.md`, `checklist.md` của nhóm vào prompt rồi yêu cầu sửa theo ([Ch3-04]). Kém hiệu quả: yêu cầu "làm hết" khi chưa đưa quy tắc nhóm ([Ch3-02], [Ch3-03]).
+- Nếu bảo AI “giải bài này” ngay từ đầu thì sẽ bỏ sót điều gì? Đã xảy ra: bỏ sót quy tắc §4, quy ước tên hàm của nhóm, test tĩnh `ast`, và thứ tự phân tích → hướng giải → code (GATE 1, 2).
+- Cần thêm quy tắc vào RULES.md không? Có, đã thêm vào `flow/RULES.md` mục 7: luôn dán RULES vào đầu phiên và chạy test `ast` cho mọi hàm tự cài.

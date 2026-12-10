@@ -1,49 +1,96 @@
-# Reflection Report (C2) – Bản cập nhật
+# Báo cáo phản tư (C2) – Vibe coding cho Phương pháp toán trong Máy học
 
-> **Trạng thái: bản dự thảo cần nhóm hoàn thiện.** ZIP mới chỉ có prompt log của Pilot, Chương 2 và một mục Chương 5; các chương 1, 3, 4, 6 chưa có dữ liệu prompt. Vì vậy đây chưa phải thống kê cuối cùng của cả nhóm.
+Người viết: Anh Hoàng · Cập nhật: 10/12/2026 · Nguồn số liệu: `PROMPT_LOG.md`, các `prompts.md` của từng chương.
+Bản rút gọn của báo cáo này là mục C.2 trong báo cáo tổng hợp.
 
-## 1. Tổng hợp thống kê theo PROMPT_LOG hiện có
+## 1. Thống kê sử dụng AI
 
-Tính theo các mục đã ghi trong `PROMPT_LOG.md` sau cập nhật:
+| Phần | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
+|---|---:|---:|---:|---:|---:|---|
+| Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ) |
+| Ch1 | 10 | 6 | 2 | 0 | 1 | 2 (bảng đáp án thiếu; bộ kiểm tra tĩnh) |
+| Ch2 | 6 | 1 | 1 | 1 | 0 | 4 (spec và mã lệch; môi trường; demo nhập cơ sở theo hàng; lỗi giả tương đương) |
+| Ch3 | 8 | 5 | 0 | 0 | 0 | 4 (grad_det dùng hàm bị cấm; tên hàm Taylor lệch khung; chẩn đoán sai lỗi cvxopt; chèn nhầm mục nhật ký) |
+| Ch4 | – | – | – | – | – | chưa ghi nhật ký |
+| Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình decay 0,99) |
+| Ch6 | – | – | – | – | – | chưa ghi nhật ký |
+| C1 | 2 | 1 | 0 | 0 | 0 | 1 (ngưỡng thống kê) |
+| **Tổng** | **32** | **16** | **4** | **1** | **1** | **14** |
 
-| Phần | Số prompt được ghi | Ghi chú |
-|---|---:|---|
-| Pilot | 2 | Có một mục Pilot-01 |
-| Chương 2 | 4 | Ch2-01 đến Ch2-04 |
-| Chương 5 | 4 | Ch5-01 |
-| Chương 1, 3, 4, 6 | 10 | Chưa có mục trong ZIP |
-| **Tổng đã ghi** | **20** | Chưa đại diện đầy đủ cho hoạt động AI toàn nhóm |
+Tổng tính trên các dòng đã có số liệu (Pilot, Ch1, Ch2, Ch3, Ch5, C1); tỷ lệ đúng ngay lần đầu là 16/32 = 50%.
+Không tính mục [C2-01] (phiên khôi phục kho mã, không sinh nội dung toán). Chương 4 và Chương 6 cần ghi nhật ký
+prompt trước khi chốt.
 
-Theo phân loại hiện có, Pilot 1/1, Chương 2 có 1 prompt được đánh dấu đúng ngay lần đầu; Chương 5 1/1. Cách chấm “đúng ngay lần đầu” cần cả nhóm thống nhất lại khi bổ sung nhật ký của các chương. Chương 2 ghi nhận ít nhất một lỗi số học (expected value sai dấu) và một lỗi quy ước toán (ma trận chuyển cơ sở sai chiều theo quy ước repo); chưa ghi nhận lỗi API.
+Phần lớn lỗi nằm ở cột "lỗi khác" (14/20 lỗi): spec và mã lệch nhau, cấu hình môi trường, quy ước của nhóm, AI dùng
+hàm bị cấm. Đây là những lỗi không làm sai kết quả số nên test so giá trị không thấy được. Trong năm lỗi ở mục 2,
+ba lỗi ([Ch2-02], [Ch2-03], [C1-02]) được phát hiện nhờ đối chiếu với một nguồn độc lập với AI: đáp án tính lại
+bằng cách khác, quy ước đã chốt trong spec, kết quả của scikit-learn. Điều này ủng hộ việc chốt đáp án đối chiếu
+trước khi có code (mục A.8): nếu không có nguồn độc lập thì cả ba lỗi đều có thể bị bỏ qua.
 
-**Lưu ý kiểm chứng:** `python -m pytest` vừa chạy lại thành công: **129 passed**. `python notebooks/ch2_demo.py` cũng chạy thành công. Script mutation testing không hoàn tất trong lần rà soát này (timeout khi chạy mutant M11; lần chạy cũng báo bỏ qua M08), do đó báo cáo này không khẳng định đã tái xác nhận 32/32 mutant ở đợt hiện tại.
+## 2. Năm lỗi đáng nhớ nhất của AI
 
-## 2. Các lỗi / vấn đề AI đáng nhớ có bằng chứng
+| # | Lỗi | Nguyên nhân | Phát hiện ở bước | Cách sửa |
+|---|---|---|---|---|
+| 1 | Bảng đáp án của `rank` thiếu trường hợp "bỏ cột, giữ hàng" [Ch1-04] | Điểm đặc biệt nêu ở bước phân tích không được đưa vào bảng đáp án | Test (thử phá code) | Bổ sung đáp án và test |
+| 2 | Ma trận chuyển cơ sở theo chiều ngược với spec [Ch2-03] | Prompt không nêu quy ước, AI tự chọn | Đối chiếu với spec | Ghi quy ước vào prompt, thử ví dụ nhỏ |
+| 3 | Sai dấu khi tính tay đáp án `similar_matrix` [Ch2-02] | Tính tay sai | Kiểm tra lại đáp án | Thêm đáp án độc lập (vết, giải hệ) |
+| 4 | Phân tích sai shape trong (X − A)·Aᵀ = B [Ch1-07] | Suy shape từ vế phải, bỏ qua phép trừ ở vế trái | Viết code (hàm `add` không broadcasting) | Sửa phân tích và bảng đáp án, kiểm tra shape |
+| 5 | Ngưỡng độ chính xác đặt theo cảm tính [C1-02] | Không tính giới hạn Bayes và sai số chuẩn | Chạy ra kết quả, so với oracle | Ngưỡng = Bayes ± 3 sai số chuẩn |
 
-Hiện prompt log đủ căn cứ để phân loại **5 vấn đề** dưới đây; trong đó có lỗi AI trực tiếp và vấn đề do chất lượng đầu vào. Dòng 5 do Khang bổ sung từ Chương 1 (09/12/2026). Các thành viên phụ trách Chương 3, 4, 6 cần bổ sung case có prompt, câu trả lời, cách phát hiện và cách sửa.
+Bổ sung từ nhật ký Chương 3: ở [Ch3-03], AI viết `grad_det` đúng toán nhưng gọi `np.linalg.det` và `np.linalg.inv`,
+là hai hàm bị cấm theo `RULES.md` §4. Test so giá trị không phát hiện được vì kết quả vẫn đúng; chỉ test tĩnh bằng
+`ast` bắt được. Lỗi này củng cố quy tắc [Pilot-01]: mọi hàm tự cài cần một test tĩnh.
 
-| # | Vấn đề có bằng chứng | Nguyên nhân / nơi phát hiện | Cách xử lý và bài học |
-|---|---|---|---|
-| 1 | **Ch2-02: expected matrix của `similar_matrix` sai dấu**, AI đưa `[[2,1],[0,3]]` thay vì `[[2,-1],[0,3]]`. | AI tính tay nhầm dấu ở cột biến đổi; người làm kiểm tra lại trước lần chạy test. | Sửa expected value, không sửa hàm. Luôn kiểm đáp án tính tay bằng phép biến đổi độc lập hoặc oracle. |
-| 2 | **Ch2-03: ma trận chuyển cơ sở sai chiều theo quy ước dự án.** | Prompt không nêu định nghĩa P; AI trả `S⁻¹B`, trong khi `spec.md` quy định `P(B→S)=B⁻¹S`. Tọa độ `[u]B` AI tính riêng vẫn đúng. | Viết quan hệ `[u]B=P[u]S` trong spec và prompt; kiểm tra bằng một vector cụ thể. |
-| 3 | **Ch2-01: spec và code không khớp về bước Newton.** | Spec ban đầu mô tả “chỉnh Newton”, nhưng implementation dùng Durand–Kerner. | Sửa spec cho đúng thuật toán thật, đồng thời ghi rõ hạn chế hội tụ với nghiệm bội. |
-| 4 | **Ch5-01: AI không đọc chắc ký hiệu trên ảnh slide mờ và phải đoán nội dung.** | Nhật ký ghi lần đầu chỉ đọc được nội dung chung; ảnh rõ hơn mới phân biệt được ký hiệu. | Gửi ảnh rõ, yêu cầu AI tách phần đọc được khỏi phần suy đoán; chưa xác nhận cách hiểu “2 bài VD” với giảng viên thì không coi là yêu cầu đã chốt. |
-| 5 | **Ch1-07: phân tích bài (X − A)·Aᵀ = B ghi sai shape**, AI viết “B không cần vuông” và bảng đáp án có dòng A 4×4, B 3×4. | AI suy shape từ vế phải B·(Aᵀ)⁻¹ mà bỏ qua phép trừ X − A ở vế trái, phép trừ này buộc X cùng cỡ A nên B phải là n×n. Lỗi lộ ra ở bước viết code, khi hàm `add` tự cài (không broadcasting) từ chối hai ma trận khác cỡ. | Giữ dòng sai có gạch ngang trong hồ sơ, sửa bảng đáp án (B 4×4, thêm dòng B 3×2 phải báo lỗi), `solve_X` kiểm tra `B.shape == A.shape`. Bài học: kiểm tra shape cho mọi phép toán trong phương trình, kể cả vế trái. |
+Phân biệt lỗi AI với thử phá code: các lỗi giả M07, M09, M28–M30 trong `mutation_check.py` là lỗi được cố ý cấy
+vào để đánh giá độ mạnh của bộ test, không phải bằng chứng AI từng sinh các lỗi đó, nên không được tính ở bảng trên.
 
-### Phân biệt lỗi AI và mutation testing
+## 3. Những prompt hiệu quả nhất
 
-M07 (đảo chiều P), M28 (chia N thay N−1), M29 (không trừ trung bình), M30 (chọn trị riêng nhỏ nhất) là các **mutant** trong `mutation_check.py`. Chúng chứng minh bộ test có thể bắt một số lỗi giả, nhưng không chứng minh AI đã từng sinh đúng các lỗi đó. Tương tự, mutant Gram–Schmidt bỏ chuẩn hóa không phải là lỗi AI được ghi trong prompt log.
+**Prompt phân tích trước khi viết code (mẫu T0, [Ch1-01]).** Prompt yêu cầu AI chỉ phân tích bài toán: dạng bài,
+công thức, shape, giả định, tách phần đọc được từ đề với phần tự suy đoán, và không viết mã. Prompt này hiệu quả vì
+làm lộ ngay hai quyết định mà lệnh "viết hàm nghịch đảo" sẽ bỏ qua: đề mẫu bắt buộc phải đổi hàng (pivot ở cột thứ
+hai bằng 0 sau khi khử) và đề không nói ngưỡng nào coi là bằng 0 nên nhóm phải tự chốt.
 
-## 3. Prompt hiệu quả và điều cần thay đổi
+**Prompt viết code theo spec và test đã chốt trước (mẫu T1, [Pilot-01]).** Prompt đưa vào spec đã chốt cùng 19 test
+viết trước, bắt AI nhắc lại công thức và shape trước khi viết mã, rồi chỉ ra dòng nào ứng với bước nào. Hàm `matmul`
+qua test ngay lần đầu. Điểm cần nhớ là test so giá trị với `np.matmul` không bắt được một số lỗi giả (M3 đến M6), nên
+nhóm bổ sung bước thử phá code và test tĩnh bằng `ast`.
 
-- **Ch2-01:** prompt tổng thể có hiệu quả vì đi kèm repository, RULES và phân công, giúp AI triển khai được nhiều phần của Chương 2. Tuy nhiên nó quá rộng, sinh phần lớn chương trong một lượt và không lưu T0/T0b riêng cho từng bài; vì vậy không đáp ứng đầy đủ flow mới.
-- **Ch2-02:** yêu cầu viết test trước giúp lộ lỗi expected value, nhưng người làm vẫn phải tự kiểm đáp án trước khi chạy test.
-- **Ch2-03:** prompt cố ý không nêu quy ước giúp phát hiện rủi ro AI tự chọn hướng ma trận khác với quy ước nhóm. Bài học là phải nêu phương trình tọa độ, không chỉ tên P.
-- **Ch2-04:** dùng tài liệu phân công mới làm nguồn đối chiếu, phát hiện mâu thuẫn giữa hồ sơ cũ và yêu cầu 9 mục.
+**Prompt đối chiếu hồ sơ với slide (GATE 1, [Ch1-09]).** Prompt yêu cầu điền cột "Đối chiếu slide" kèm số trang cho
+mọi dòng của 11 hồ sơ. Kết quả là phát hiện hai đề nhóm tự chọn số liệu trong khi slide đã có số liệu riêng (bài tìm m
+ở tr. 12 và bài (X − A)·Aᵀ = B). Bài học là đề cương không có số liệu không có nghĩa là slide không có, phải mở slide
+trước khi chốt đề.
 
-Flow mới yêu cầu đơn vị làm việc là **một bài toán**, mỗi bài có hồ sơ đủ 9 mục: đề; AI phân tích; hướng giải và đáp án đối chiếu; code; hiểu code; kết quả; test; gỡ lỗi; phản tư. Các hồ sơ Chương 2 mới được thêm trong `chapters/ch2_vector_spaces/bai/`. Transcript T0/T0b lịch sử không có trong ZIP nên bản cập nhật ghi rõ đây là nội dung bổ sung, không giả làm hội thoại cũ.
+**Dán nguyên quy tắc nhóm vào prompt ([Ch3-04]).** Sau lỗi [Ch3-03], Chương 3 dán nguyên `RULES.md`,
+`spec_template.md` và `checklist.md` vào prompt; kết quả không còn vi phạm hàm bị cấm.
 
-## 4. Ranh giới: việc nên tự làm và việc có thể giao AI
+## 4. Thay đổi của quy trình sau khi thực hành
+
+Thay đổi lớn nhất đã trình bày ở mục A.8: đơn vị làm việc chuyển từ một hàm sang một bài toán, thêm hai bước AI phân
+tích bài toán và phân tích hướng giải có cổng kiểm tra riêng, và chốt đáp án đối chiếu trước khi có code thay cho
+việc viết test trước.
+
+Trong lúc làm, bộ quy tắc cho AI (`RULES.md`, mục 7) được bổ sung quy tắc [Pilot-01]: mỗi hàm tự cài có một test tĩnh
+bằng `ast` để cấm các hàm và toán tử bị cấm, vì test so giá trị không phát hiện được lệnh `return A @ B` khi kết quả
+vẫn đúng. Sau lần chạy thử đầu tiên, nhóm cũng thêm bước thử phá code bằng lỗi giả cho các hàm nền tảng, và rút ra hai
+bài học về công cụ: script kiểm chứng cũng phải được kiểm chứng (lỗi đổi kiểu xuống dòng khi khôi phục file ở pilot),
+và phải đối chiếu slide trước khi chốt đề ([Ch1-09]).
+
+Phản biện chéo cũng có tác dụng thật: khi phản biện Chương 3 (issue #22), thử phá code cho thấy đổi mẫu số sai phân
+tiến từ δ thành 2δ mà 53 test vẫn qua. Chương 3 đã bổ sung test giá trị cho sai phân tiến, test biên và test đối chiếu
+`sympy`; kiểm tra lại ngày 10/12/2026 thì lỗi giả này bị bắt và Chương 3 có 57 test.
+
+## 5. Ranh giới giữa việc tự làm và việc giao cho AI
+
+Theo kinh nghiệm của nhóm, những việc phải tự làm là đối chiếu bài giảng, chốt quy ước và đáp án, hiểu code và trả
+lời phản biện. Ví dụ ở Chương 2, AI tính tay sai dấu ma trận kỳ vọng của `similar_matrix` ([Ch2-02]) và trả ma trận
+chuyển cơ sở theo chiều ngược với quy ước của nhóm ([Ch2-03]); cả hai lỗi chỉ lộ ra khi người làm tự kiểm bằng nguồn
+độc lập. Ở mini-pipeline, ngưỡng độ chính xác 0,75 do AI đề xuất không có căn cứ ([C1-02]), nhóm phải tự tính giới hạn
+Bayes mới sửa được.
+
+Những việc giao cho AI có hiệu quả là soạn code theo hướng giải đã chốt, gợi ý trường hợp biên và giải thích đoạn
+code. Điều kiện đi kèm là người làm đã có đáp án đối chiếu từ trước và đọc hiểu được mã AI sinh ra, vì chính họ là
+người trả lời phản biện và vấn đáp.
 
 | Hoạt động | Người học cần chịu trách nhiệm | AI có thể hỗ trợ |
 |---|---|---|
@@ -53,17 +100,12 @@ Flow mới yêu cầu đơn vị làm việc là **một bài toán**, mỗi bà
 | Kiểm chứng | Chạy pytest, xem kết quả, kiểm tra độ ổn định | Gợi ý test, đọc log lỗi, đề xuất nguyên nhân |
 | Phản tư và vấn đáp | Viết bằng trải nghiệm thật, tự giải thích được | Gợi ý cấu trúc và phát hiện chỗ thiếu |
 
-## 5. Việc cần hoàn tất để chốt C2
+## 6. Việc còn lại trước khi chốt C2
 
-1. Các thành viên bổ sung prompt log của Chương 1, 3, 4, 6 và các vấn đề AI đáng nhớ; điền lại thống kê chung.
-2. ~~Bổ sung ít nhất một lỗi AI có bằng chứng để thay dòng số 5 đang chờ.~~ Đã có: [Ch1-07], Khang bổ sung ngày 09/12/2026.
-3. Anh Hoàng đối chiếu 9 hồ sơ Chương 2 với slide gốc; điền số trang/slide và viết lại phần GATE 3, GATE 5 bằng lời của mình.
-4. Xác nhận số liệu mutation testing trên môi trường nhóm; không dùng kết quả 32/32 cũ khi chưa tái chạy thành công trong đợt này.
-5. Sau khi đủ dữ liệu, cập nhật báo cáo PDF tổng hợp và xuất `docs/reflection.pdf`.
+1. Thái Tuấn ghi nhật ký prompt Chương 4 và Chương 6 vào `PROMPT_LOG.md`, điền hai dòng còn trống ở mục 1.
+2. Chạy lại `pytest` và thử phá code sau lần merge mã cuối, cập nhật số liệu ở mục 1 và mục 4.
 
-**Kết luận tạm thời:** code Chương 2 hiện vượt qua 129 test của repository và demo chạy được. Hồ sơ Chương 2 đã được mở rộng theo flow 9 mục, đồng thời sửa các kết luận phản tư sai trước đây. Tuy vậy, C2 chưa thể coi là bản cuối của cả nhóm cho đến khi có số liệu các chương còn lại và xác nhận cá nhân của Anh Hoàng.
-
-## 6. Phản tư Chương 5
+## 7. Phản tư Chương 5 (Hồ Bảo)
 Chương 5 để lại hai lỗi đáng nhớ, cả hai đều lộ ra nhờ có đáp án đối chiếu chốt trước khi viết code.
 
 Lỗi thứ nhất nằm ở test biên S = R trong [Pilot-02]: AI giả định nghiệm LP là duy nhất nên test chốt một nghiệm cụ thể, trong khi bài toán có hai nghiệm tối ưu cùng giá trị. Test biên được sửa lại để chỉ kiểm giá trị tối ưu và các ràng buộc, không chốt một nghiệm cụ thể nào. Bài học rút ra là phải phân biệt giá trị tối ưu duy nhất với nghiệm tối ưu duy nhất khi viết test: chốt đáp án là chốt giá trị, không phải chốt nghiệm.
@@ -72,7 +114,7 @@ Lỗi thứ hai là cấu hình test decay ở [Ch5-03]: decay = 0.99 tắt bư�
 
 Bài học chung xuyên suốt chương là chốt đáp án tính tay trước khi viết code. Đáp án f* = 64 000 (VD1) và f* = 700 (VD2) đều được chốt trước khi có code, nhờ đó test có chuẩn độc lập để đối chiếu thay vì biến đầu ra của thư viện thành đáp án.
 
-## 7. Phản tư Chương 1 và Phần C1 (Khang)
+## 8. Phản tư Chương 1 và Phần C1 (Khang)
 Chương 1 là chương đầu tiên chạy hết flow chín bước, nên phần lớn lỗi ở đây là lỗi của quy trình chứ chưa phải lỗi toán khó. Nhật ký có 10 prompt cho Chương 1, trong đó 6 prompt cho kết quả dùng được ngay. Bốn lần còn lại đều có ghi cách phát hiện.
 
 Lỗi em nhớ nhất là lỗi shape ở bài (X − A)·Aᵀ = B ([Ch1-07]). Ở bước phân tích, AI ghi B không cần vuông, bảng đáp án còn có dòng A 4×4, B 3×4. AI chỉ nhìn vế phải B·(Aᵀ)⁻¹ mà quên phép trừ X − A ở vế trái, trong khi phép trừ này buộc X cùng cỡ với A. Lỗi không lộ ra ở bước phân tích hay bước chốt đáp án mà lộ ra lúc ghép code, vì hàm `add` tự cài không cho broadcasting. Nếu dùng `A + B` của NumPy thì rất có thể nhóm em đã không thấy. Từ đó em kiểm tra shape cho mọi phép toán trong phương trình, kể cả vế trái.
