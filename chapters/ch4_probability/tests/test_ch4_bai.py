@@ -75,6 +75,8 @@ def test_vector_ngau_nhien_dau_tu():
     EXY = float(np.sum(J.P * np.outer(J.x, J.y)))
     assert (EX, EY, EXY) == pytest.approx((9.0, 8.0, 64.0))
     assert math.sqrt(VX) == pytest.approx(9.434, abs=1e-3)
+    assert VY == pytest.approx(65.6 - 64)            # slide tr. 47 ghi se(Y) = 24,3311, tính lại được √1,6 ≈ 1,2649
+    assert math.sqrt(VY) == pytest.approx(1.2649, abs=1e-4)
     cov = EXY - EX * EY
     a, b = VX + VY - 2 * cov, 2 * cov - 2 * VY
     assert (a, b) == pytest.approx((106.6, -19.2))

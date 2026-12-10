@@ -203,3 +203,18 @@ def test_no_forbidden_in_ch4_source():
 def test_static_checker_catches_forbidden():
     assert _forbidden_uses("import math\nx = math.comb(5, 2)") != []
     assert _forbidden_uses("from scipy.stats import binom") != []
+
+
+def test_bayes_not_confused_with_likelihood():
+    # Bệnh hiếm: P(bệnh) = 0,01, P(+|bệnh) = 0,99, P(+|không bệnh) = 0,05.
+    post = ch4.bayes_posterior([0.01, 0.99], [0.99, 0.05])
+    assert post[0] == pytest.approx(0.0099 / 0.0594)      # = 1/6, khác xa P(+|bệnh) = 0,99
+    assert post[0] < 0.2
+
+
+def test_zero_covariance_does_not_imply_independence():
+    # X đều trên {−1, 0, 1}, Y = X²: Cov = 0 nhưng P(X=0, Y=0) ≠ P(X=0)P(Y=0).
+    J = ch4.JointDiscrete([-1, 0, 1], [0, 1], [[0, 1 / 3], [1 / 3, 0], [0, 1 / 3]])
+    exy = float(np.sum(J.P * np.outer(J.x, J.y)))
+    assert exy - J.EX() * J.EY() == pytest.approx(0.0, abs=1e-15)
+    assert J.P[1, 0] != pytest.approx(J.marginal_x()[1] * J.marginal_y()[0])

@@ -17,7 +17,8 @@ Lãi suất X (%) của cổ phiếu và Y (%) của trái phiếu có bảng ph
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide) |
 |---|---|---|---|
-| Lời giải câu a–d | như trên | Đúng | tr. 46–47 |
+| Lời giải câu a, c, d | như trên | Đúng | tr. 46–47 |
+| Câu b: se(Y) | slide ghi se(Y) = 24,3311 | Sai | tr. 47: slide tính đúng EY² = 65,6 nên DY = 65,6 − 64 = 1,6, se(Y) = √1,6 ≈ 1,2649; con số 24,3311 không khớp với chính các bước trên slide |
 
 ## 3. Hướng giải (template T0b) · GATE 2
 1. Lấy phân phối biên của X, Y.
@@ -33,6 +34,7 @@ Lãi suất X (%) của cổ phiếu và Y (%) của trái phiếu có bảng ph
 |---|---|---|---|---|
 | 1 | Lời giải slide | bảng | EX = 9, se(X) = 9,434 | 1e-3 |
 | 2 | Lời giải slide | bảng | EY = 8; E(XY) = 64 | 1e-12 |
+| 2b | Tính tay | EY² = 65,6 | DY = 65,6 − 8² = 1,6 → se(Y) ≈ 1,2649 (slide ghi 24,3311) | 1e-4 |
 | 3 | Lời giải slide | Var = 106,6s² − 19,2s + 1,6 | s* = 48/533 | 1e-9 |
 
 ## 4. Code (template T1)
@@ -65,7 +67,7 @@ d) Var = 106.6s² + (-19.2)s + 1.6; E(XY) = 64.0; nhỏ nhất tại s = 0.09005
 ## 8. Gỡ lỗi (nếu có)
 | Lỗi | Phát hiện ở bước | Nguyên nhân gốc | Quay về bước | Sửa |
 |---|---|---|---|---|
-| (chưa ghi nhận) | | | | |
+| Lời giải slide câu b ghi se(Y) = 24,3311 | GATE 2 (lập đáp án đối chiếu) | Lỗi tính trên slide, không phải lỗi code | — | Dùng đáp án tính tay √1,6 ≈ 1,2649, ghi lại ở bảng đối chiếu |
 
 ## 9. Phản tư · GATE 5
 - AI đúng/sai ở **bước nào**? Đúng ngay.

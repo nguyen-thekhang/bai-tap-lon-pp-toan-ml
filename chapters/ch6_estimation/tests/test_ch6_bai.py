@@ -24,6 +24,7 @@ def test_ols_duong_thang():
     assert b == pytest.approx(1.5)
     r = stats.linregress([1, 2, 3], [2, 4, 5])
     assert (a, b) == pytest.approx((r.intercept, r.slope))
+    assert (b, a) == pytest.approx(tuple(np.polyfit([1, 2, 3], [2, 4, 5], 1)))
 
 
 def test_mle_chuan():
@@ -58,6 +59,7 @@ def test_mle_phan_loai():
 def test_mle_nhi_thuc_poisson_mu():
     assert ch6.mle_binomial_p(np.array([3, 5, 4]), 10) == pytest.approx(0.4)
     assert ch6.mle_poisson(np.array([1, 2, 3, 6])) == pytest.approx(3.0)
+    assert ch6.mle_exponential(np.array([0.5, 1.5, 1.0])) == pytest.approx(1.0)
     xe = np.random.default_rng(5).exponential(1 / 2.5, 500)
     _, scale = stats.expon.fit(xe, floc=0)
     assert ch6.mle_exponential(xe) == pytest.approx(1 / scale)
