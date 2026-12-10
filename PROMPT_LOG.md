@@ -571,3 +571,26 @@
 - Kết quả cuối: PR #27 (khôi phục) và PR cập nhật báo cáo; các ô còn thiếu (MSSV, công cụ AI của Thái Tuấn, số nhóm,
   tỷ lệ tham gia) để trống chờ nhóm
 - Bài học: _(Anh Hoàng tự điền)_
+
+### [C2-02] Làm thay phần việc Chương 3, 4, 6 chưa xong (10/12/2026)
+- Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
+- Template: T1 (viết test), T3 (gỡ lỗi), T6 (kiểm tra)
+- Mục tiêu: làm thay các phần được giao cho Quốc Trí (sửa PR #26, viết B.3) và Thái Tuấn (test Ch4, Ch6) khi hai bạn
+  chưa làm; phân công gốc giữ nguyên, tỷ lệ tham gia nhóm chốt ở tuần 7
+- Prompt (nguyên văn): "mấy bạn đó không làm bạn hộ trợ làm hết đi"; chọn ghi đúng người làm là Anh Hoàng
+- Kết quả AI:
+  - PR #26: merge `main`, giữ `PROMPT_LOG.md` của `main` (bản của nhánh còn dấu xung đột và 3 dòng thống kê lặp),
+    bỏ file `t_*.py` (output `git log` lưu nhầm)
+  - B.3 trong báo cáo: viết từ `spec.md`, `analysis.md`, `prompts.md`, 9 hồ sơ bài và 57 test của Chương 3;
+    thêm Bảng 13, Bảng 14, Hình 3; dời số bảng, hình phía sau
+  - Phát hiện `mlmath/ch4.py`, `ch6.py` import `mlmath._compat` không có trên kho nên không import được; đổi sang
+    import `cholesky` (Ch2), `inverse_gj`, `rank` (Ch1); thay `np.linalg.*` trong `ch6.py` bằng hàm tự cài
+  - Viết `test_ch4.py` (58 test), `test_ch6.py` (29 test), viết lại `ch4/spec.md`, cập nhật `ch6/spec.md` (PR #29)
+- Kiểm chứng:
+  - `pytest` toàn repo trên nhánh PR #29: 507 passed, 1 failed do máy chạy thiếu `cvxopt` (lỗi môi trường)
+  - Thử phá code Ch4, Ch6: 8/8 lỗi giả bị bắt; lần đầu một lỗi giả "sống" vì phép thay chuỗi trúng docstring thay vì
+    mã, sửa lại thì bị bắt
+  - B.3: xuất PDF bằng LibreOffice, xem lại trang 20–22 (bảng, hình, đoạn mã hiển thị đúng)
+- Nguyên nhân (nếu sai): —
+- Kết quả cuối: PR #26 sạch, B.3 trong PR #28, test Ch4/Ch6 trong PR #29. Hồ sơ bài và B.4, B.6 chờ slide bài giảng
+- Bài học: _(Anh Hoàng tự điền)_
