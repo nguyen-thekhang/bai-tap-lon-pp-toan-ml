@@ -9,7 +9,7 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 | NGUYỄN THẾ KHANG|068207001032 | `nguyen-thekhang` | Phần A, Chương 1, Phần C1 | |
 | Đào Phúc Anh Hoàng |056207001229 | `anhhoang1212` | Chương 2, Phần C2, báo cáo PDF | |
 | Phạm Quốc Trí |075207020369 | `phamquoctri-vsc` | Chương 3, hỗ trợ C1, video | |
-| Thái Tuấn |051206003850| `tuantt3850-cell` | Chương 4, Chương 6 | |
+|  Từ Thái Tuấn |051206003850| `tuantt3850-cell` | Chương 4, Chương 6 | |
 | Hồ Gia Bảo |079206027143 | `baoho545-debug` | Chương 5, pilot lần 2 | |
 | **Tổng** | | | | **100%** |
 
