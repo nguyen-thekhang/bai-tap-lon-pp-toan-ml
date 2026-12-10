@@ -75,7 +75,7 @@ Với mỗi PR được gán:
 - [x] Chạy `pytest`, đọc spec và test: có oracle độc lập không? có trường hợp biên không?
       · Chương 5 (09/12, [Ch1-11]): 18 passed; vận tải có oracle độc lập (tính tay + thế vị); thiếu test biên.
       Chương 4 chưa có gì để phản biện
-- [ ] Nghe người làm giải thích, hỏi ít nhất 1 câu, ghi câu hỏi vào PR · 3 câu hỏi cho Chương 5 đã soạn, chờ đăng vào PR #14
+- [ ] Nghe người làm giải thích, hỏi ít nhất 1 câu, ghi câu hỏi vào PR · 3 câu hỏi cho Chương 5 đã soạn, chờ đăng vào PR #14 (đã gộp 07/12, vẫn bình luận được)
 - [ ] Tự giải thích lại được ít nhất 1 hàm chính của chương (chuẩn bị vấn đáp)
 - [x] Đối chiếu [flow/checklist.md](../flow/checklist.md), chỉ approve khi đủ · Chương 5 chưa approve: phần tự cài gọi
       `np.linalg.solve`, `np.linalg.eigvalsh`, `np.linalg.norm` (RULES §4), mỗi hàm chỉ 1–2 test (RULES §5)
@@ -84,17 +84,17 @@ Với mỗi PR được gán:
 Thư mục: `integration/`
 - [x] Chọn dữ liệu (nhỏ, có nhãn 2 lớp), **chia train/test trước** mọi bước fit (rủi ro R6)
 - [x] Chuẩn hóa (fit trên train) → PCA bằng `mlmath.ch2` → hồi quy logistic bằng `mlmath.ch5.gradient_descent`
-      → ước lượng tham số / khoảng tin cậy bằng `mlmath.ch6` · **tạm** dùng Wald CI (Hessian Ch3 + `inverse_gj`);
-      thay bằng hàm Ch6 khi Thái Tuấn merge
-- [x] Test tích hợp `integration/test_pipeline.py` (14 test); đối chiếu với `sklearn` (chỉ làm oracle)
+      → ước lượng tham số / khoảng tin cậy · Wald CI (Hessian Ch3 + `inverse_gj`), phân vị z₀,₉₇₅ lấy từ
+      `normal_ppf` Ch4 (10/12/2026); Ch6 không có khoảng tin cậy cho hệ số hồi quy nên giữ `wald_ci`
+- [x] Test tích hợp `integration/test_pipeline.py` (15 test); đối chiếu với `sklearn` (chỉ làm oracle)
 - [x] Viết `integration/README.md`: sơ đồ luồng, kết quả, hàm của chương nào được dùng ở đâu
 
 ## Tuần 7–8
-- [x] Viết phần phản tư Ch1 và C1 gửi Anh Hoàng (C2) · `docs/reflection.md` mục 7
+- [x] Viết phần phản tư Ch1 và C1 gửi Anh Hoàng (C2) · `docs/reflection.md` mục 8
 - [x] Báo cáo: viết Mở đầu, Phần A, C.1; rà lại B.1 (Chương 1) khi các hàm còn lại xong, điền phần đối chiếu slide
       và câu trả lời phản biện · viết thẳng vào `docs/bao-cao/bao-cao-tong-hop.docx` (PR #10) thay vì gửi file riêng
-- [x] Góp ≥ 1 “lỗi đáng nhớ của AI” và 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md` · lỗi [Ch1-07] ở dòng 5
-      bảng lỗi AI của `docs/reflection.md`; câu hỏi 3 của selfstudy (độ chính xác C1 so với giới hạn Bayes)
+- [x] Góp ≥ 1 “lỗi đáng nhớ của AI” và 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md` · lỗi [Ch1-07] ở dòng 4
+      bảng lỗi AI của `docs/reflection.md`; câu hỏi 5 của selfstudy (độ chính xác C1 so với giới hạn Bayes)
 - [ ] Rà `README.md` lần cuối, nộp link Git, ôn vấn đáp (giải thích được mọi hàm Ch1 + ít nhất 1 hàm Ch4, Ch5)
 - [ ] Xoá thư mục `huong-dan/` theo checklist trong `huong-dan/07-truoc-khi-nop.md` (mục 3), mời giảng viên vào repo
       · để đến lúc nộp, vì Thái Tuấn còn cần hướng dẫn; mời giảng viên cần username GitHub của thầy

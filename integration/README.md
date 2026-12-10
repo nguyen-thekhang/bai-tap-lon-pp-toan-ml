@@ -31,8 +31,9 @@ có ý nghĩa.
   1. Vector riêng có **dấu tùy ý**, nên so với scikit-learn phải so **xác suất dự đoán** hoặc so hệ số sau khi chỉnh dấu,
      không so trực tiếp hệ số.
   2. scikit-learn mặc định có chính quy hóa L2 (C = 1); muốn so với MLE không chính quy hóa phải đặt C rất lớn.
-  3. Chương 6 (Thái Tuấn) chưa có hàm `ci_*`. Bước khoảng tin cậy **tạm** tính bằng Hessian (Chương 3) và `inverse_gj`
-     (Chương 1); thay bằng hàm Chương 6 khi chương này merge.
+  3. Chương 6 chỉ có khoảng tin cậy cho trung bình, tỷ lệ và phương sai (`ci_*`), không có khoảng cho hệ số hồi quy.
+     Ma trận hiệp phương sai của ŵ tính bằng Hessian (Chương 3) và `inverse_gj` (Chương 1); phân vị z₀,₉₇₅ lấy từ
+     `normal_ppf` của Chương 4 (cập nhật 10/12/2026, trước đó ghi tay hằng số).
   4. Logistic trên dữ liệu tách được hoàn toàn thì MLE không tồn tại (‖w‖ → ∞). Dữ liệu có nhiễu nhãn (Bernoulli)
      nên không tách được hoàn toàn.
 
@@ -42,7 +43,7 @@ có ý nghĩa.
 |---|---|---|---|
 | ∇L, ∇²L của logistic | Có | `mlmath.ch3.numerical_gradient/hessian` (test) | ⏳ |
 | PCA qua chéo hóa ma trận hiệp phương sai | Có | `sklearn.decomposition.PCA` (test) | ⏳ |
-| Wald CI từ ma trận thông tin Fisher | Có | Mô phỏng độ phủ (test) | ⏳ (bài giảng Chương 6) |
+| Wald CI từ ma trận thông tin Fisher | Có | Mô phỏng độ phủ (test) | `Math_for_ML_chapter5,6.pdf` tr. 20 (mục 5.2.2a): KTC đối xứng X̄ ± u·S/√n, cùng dạng ước lượng ± phân vị chuẩn × sai số chuẩn. Slide không có phần thông tin Fisher. Khang cần xác nhận |
 
 ## 3. Hướng giải (template T0b) · GATE 2
 
@@ -89,7 +90,7 @@ có ý nghĩa.
 | 3. Chuẩn hóa (fit trên train) | `mu, s = standardize_fit(X_fit)` với `X_fit = X_tr` (mặc định) |
 | 4. PCA | `P = pca(standardize_apply(X_fit, mu, s), k)`; `project(A) = matmul(standardize_apply(A) − mean, components)` |
 | 5. Logistic | `gradient_descent(loss_logistic, grad_logistic, 0, method="backtracking")` |
-| 6. Khoảng tin cậy | `cov = inverse_gj(n * hess_logistic(w, Phi, y))`; `se = sqrt(diag(cov))`; `w ± Z_975·se` |
+| 6. Khoảng tin cậy | `cov = inverse_gj(n * hess_logistic(w, Phi, y))`; `se = sqrt(diag(cov))`; `w ± Z_975·se`, `Z_975 = normal_ppf(0.975)` (Ch4) |
 | 7. Dự đoán | `sigmoid(matmul(Phi, w))`; `accuracy` với ngưỡng 0,5 |
 | 8. Minh họa R6 | `run_pipeline(..., fit_on_all=True)` |
 
@@ -137,8 +138,9 @@ Ro ri (fit chuan hoa + PCA tren toan bo du lieu): test 0.7333
 | Hệ số w (GD so với Newton) | 162 vòng / 6 vòng | — | 8,9·10⁻⁸ |
 
 ## 7. Test kết quả · GATE 4
-- File: [test_pipeline.py](test_pipeline.py), 14 test ứng với đáp án 1–9 (2 test mô phỏng đánh dấu `slow`).
-- `pytest integration`: 14 passed (khoảng 7 giây).
+- File: [test_pipeline.py](test_pipeline.py), 15 test ứng với đáp án 1–9 (2 test mô phỏng đánh dấu `slow`).
+  Test thứ 15 (`test_z975_from_ch4_matches_scipy`) thêm ngày 10/12/2026 khi đổi sang `normal_ppf` của Chương 4.
+- `pytest integration`: 15 passed (khoảng 7 giây).
 
 ## 8. Gỡ lỗi
 
@@ -153,9 +155,10 @@ Dòng đáp án 9 ở mục 3 giữ nguyên để thấy lỗi; đáp án đã s
 - Mọi kiểm tra **tất định** (khớp scikit-learn, khớp Newton, khớp `np.linalg.inv`, khớp Hessian số) đạt ngay. Chỗ
   duy nhất sai là một kỳ vọng **thống kê** đặt theo cảm tính. Bài học: ngưỡng thống kê phải tính từ mô hình (giới hạn
   Bayes, sai số chuẩn theo cỡ mẫu), không đặt một con số “nghe hợp lý”.
-- Chương 6 chưa có, nên khoảng tin cậy đang dùng hằng số z₀,₉₇₅ và Hessian. **Việc còn lại:** khi Thái Tuấn merge
-  `mlmath.ch6`, thay `Z_975` và `wald_ci` bằng hàm Chương 6 rồi chạy lại test (test độ phủ vẫn phải đạt).
+- Bản đầu ghi tay hằng số z₀,₉₇₅ vì lúc đó chưa có Chương 4, 6. Ngày 10/12/2026 đã thay bằng `normal_ppf(0.975)` của
+  Chương 4 (lệch hằng số cũ 4,4·10⁻¹⁶) và thêm test đối chiếu `scipy.stats.norm.ppf`; test độ phủ vẫn đạt. `wald_ci`
+  giữ nguyên vì Chương 6 không có khoảng tin cậy cho hệ số hồi quy.
 - Pipeline là bằng chứng các chương ghép được với nhau: Ch1 (`matmul`, `inverse_gj`) → Ch2 (`pca`, dùng lại
   `orthogonal_diagonalize`) → Ch3 (`loss/grad/hess_logistic`) → Ch5 (`gradient_descent`, `newton`).
-- **Còn chờ người:** GATE 1 (Khang đối chiếu công thức Wald CI với bài giảng Chương 6), GATE 3 (Khang tự giải thích,
+- **Còn chờ người:** GATE 1 (Khang xác nhận phần đối chiếu Wald CI với slide Chương 6 tr. 20 ở mục 2), GATE 3 (Khang tự giải thích,
   Quốc Trí hỗ trợ phần logistic).

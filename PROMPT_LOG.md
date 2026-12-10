@@ -15,6 +15,7 @@
 | Ch4 | | | | | | |
 | Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình test decay 0.99 ở [Ch5-03]) |
 | Ch6 | | | | | | |
+| C1 | 3 | 2 | 0 | 0 | 0 | 1 (ngưỡng thống kê, [C1-02]) |
 
 ---
 
@@ -562,6 +563,27 @@
 - Kết quả cuối: 14 passed; toàn repo xem mục Ch1
 - Bài học: ngưỡng của kiểm tra thống kê phải được **tính** từ mô hình (giới hạn Bayes, SE), không đặt theo cảm giác.
   Phải xem lại bằng oracle trước khi kết luận code sai: ở đây oracle cho cùng kết quả nên lỗi nằm ở đáp án
+
+### [C1-03] Duyệt PR #26, #28, #29; thay hằng số z₀,₉₇₅ của C1 bằng `normal_ppf` Chương 4 (10/12/2026)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T6 (rà soát) + T1
+- Mục tiêu: duyệt các PR đang mở trước khi chốt; nối C1 với Chương 4 sau khi Chương 4, 6 lên `main`
+- Prompt (tóm tắt): "duyệt mấy cái này r check lại xem còn phần nào chưa làm" → "Làm và đẩy lên"
+- Kết quả AI:
+  - Gộp thử #26, #28, #29 vào `main`: 529 passed, không còn dấu xung đột; B.3, B.4, B.6 không có cụm từ cấm.
+    Khang duyệt và gộp 3 PR, đóng #25 vì dòng Muse đã nằm trong #28.
+  - `integration/pipeline.py`: `Z_975 = normal_ppf(0.975)` thay cho hằng số ghi tay; thêm test
+    `test_z975_from_ch4_matches_scipy`. `wald_ci` giữ nguyên vì Chương 6 không có khoảng tin cậy cho hệ số hồi quy.
+  - Đối chiếu slide `Math_for_ML_chapter5,6.pdf` tr. 20: KTC đối xứng X̄ ± u·S/√n cùng dạng ước lượng ± phân vị chuẩn
+    × sai số chuẩn; slide không có phần thông tin Fisher. Khang còn phải tự xác nhận (GATE 1).
+  - Gộp `main` vào nhánh `khang/chot-so`: giữ cả 5 câu hỏi tự đặt Chương 4 (câu của Khang thành câu 5), lấy bản
+    `docs/reflection.md` mới của Anh Hoàng và giữ phần phản tư Ch1, C1 thành mục 8.
+- Kiểm chứng: `normal_ppf(0.975)` lệch `scipy.stats.norm.ppf(0.975)` 4,4·10⁻¹⁶; `pytest integration` 15 passed;
+  toàn repo 530 passed.
+- Nguyên nhân (nếu sai): không có lỗi ở phần mã. Khi soát, AI ghi nhận Chương 3, 4, 6 chưa đủ 5 test mỗi hàm theo
+  RULES §5; Khang vẫn duyệt để kịp chốt, ghi lại ở đây để phản tư.
+- Kết quả cuối: C1 dùng hàm Chương 4; thống kê Ch1 (11/7) và C1 (3/2) cập nhật ở `docs/reflection.md` và Bảng 21.
+- Bài học: hằng số tạm chờ chương khác phải có dòng "việc còn lại" trong hồ sơ; nhờ dòng đó lúc soát mới nhớ để thay.
 
 ### [C2-01] Khôi phục file bị xoá sau merge 38c8cae; kiểm tra lại phản biện Chương 3; điền đầu báo cáo (10/12/2026)
 - Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub

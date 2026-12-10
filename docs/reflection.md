@@ -8,16 +8,16 @@ Bản rút gọn của báo cáo này là mục C.2 trong báo cáo tổng hợp
 | Phần | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---:|---:|---:|---:|---:|---|
 | Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ) |
-| Ch1 | 10 | 6 | 2 | 0 | 1 | 2 (bảng đáp án thiếu; bộ kiểm tra tĩnh) |
+| Ch1 | 11 | 7 | 2 | 0 | 1 | 2 (bảng đáp án thiếu; bộ kiểm tra tĩnh) |
 | Ch2 | 6 | 1 | 1 | 1 | 0 | 4 (spec và mã lệch; môi trường; demo nhập cơ sở theo hàng; lỗi giả tương đương) |
 | Ch3 | 8 | 5 | 0 | 0 | 0 | 4 (grad_det dùng hàm bị cấm; tên hàm Taylor lệch khung; chẩn đoán sai lỗi cvxopt; chèn nhầm mục nhật ký) |
 | Ch4 | – | – | – | – | – | chưa ghi nhật ký |
 | Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình decay 0,99) |
 | Ch6 | – | – | – | – | – | chưa ghi nhật ký |
-| C1 | 2 | 1 | 0 | 0 | 0 | 1 (ngưỡng thống kê) |
-| **Tổng** | **32** | **16** | **4** | **1** | **1** | **14** |
+| C1 | 3 | 2 | 0 | 0 | 0 | 1 (ngưỡng thống kê) |
+| **Tổng** | **34** | **18** | **4** | **1** | **1** | **14** |
 
-Tổng tính trên các dòng đã có số liệu (Pilot, Ch1, Ch2, Ch3, Ch5, C1); tỷ lệ đúng ngay lần đầu là 16/32 = 50%.
+Tổng tính trên các dòng đã có số liệu (Pilot, Ch1, Ch2, Ch3, Ch5, C1); tỷ lệ đúng ngay lần đầu là 18/34 ≈ 53%.
 Không tính mục [C2-01] (phiên khôi phục kho mã, không sinh nội dung toán). Chương 4 và Chương 6 cần ghi nhật ký
 prompt trước khi chốt.
 
@@ -115,7 +115,7 @@ Lỗi thứ hai là cấu hình test decay ở [Ch5-03]: decay = 0.99 tắt bư�
 Bài học chung xuyên suốt chương là chốt đáp án tính tay trước khi viết code. Đáp án f* = 64 000 (VD1) và f* = 700 (VD2) đều được chốt trước khi có code, nhờ đó test có chuẩn độc lập để đối chiếu thay vì biến đầu ra của thư viện thành đáp án.
 
 ## 8. Phản tư Chương 1 và Phần C1 (Khang)
-Chương 1 là chương đầu tiên chạy hết flow chín bước, nên phần lớn lỗi ở đây là lỗi của quy trình chứ chưa phải lỗi toán khó. Nhật ký có 10 prompt cho Chương 1, trong đó 6 prompt cho kết quả dùng được ngay. Bốn lần còn lại đều có ghi cách phát hiện.
+Chương 1 là chương đầu tiên chạy hết flow chín bước, nên phần lớn lỗi ở đây là lỗi của quy trình chứ chưa phải lỗi toán khó. Nhật ký có 11 mục cho Chương 1, trong đó 7 mục cho kết quả dùng được ngay; mục cuối [Ch1-11] là phiên viết phần phản tư này. Bốn lần còn lại đều có ghi cách phát hiện.
 
 Lỗi em nhớ nhất là lỗi shape ở bài (X − A)·Aᵀ = B ([Ch1-07]). Ở bước phân tích, AI ghi B không cần vuông, bảng đáp án còn có dòng A 4×4, B 3×4. AI chỉ nhìn vế phải B·(Aᵀ)⁻¹ mà quên phép trừ X − A ở vế trái, trong khi phép trừ này buộc X cùng cỡ với A. Lỗi không lộ ra ở bước phân tích hay bước chốt đáp án mà lộ ra lúc ghép code, vì hàm `add` tự cài không cho broadcasting. Nếu dùng `A + B` của NumPy thì rất có thể nhóm em đã không thấy. Từ đó em kiểm tra shape cho mọi phép toán trong phương trình, kể cả vế trái.
 
