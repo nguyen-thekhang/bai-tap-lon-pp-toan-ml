@@ -594,3 +594,30 @@
 - Nguyên nhân (nếu sai): —
 - Kết quả cuối: PR #26 sạch, B.3 trong PR #28, test Ch4/Ch6 trong PR #29. Hồ sơ bài và B.4, B.6 chờ slide bài giảng
 - Bài học: _(Anh Hoàng tự điền)_
+
+### [C2-03] Hồ sơ bài Chương 4, 6; viết B.4, B.6; đối chiếu slide Chương 3 (10/12/2026)
+- Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
+- Template: T0, T0b (hồ sơ bài), T1 (test), T6 (kiểm tra)
+- Mục tiêu: làm tiếp phần của Thái Tuấn (hồ sơ bài Ch4, Ch6, mục B.4, B.6) và điền cột đối chiếu slide trong hồ sơ Ch3
+  của Quốc Trí, sau khi có slide bài giảng
+- Prompt (nguyên văn): đính kèm `Math_for_ML_chapter1_2.pdf`, `Math_for_ML_chapter3_4.pdf`, `Math_for_ML_chapter5_6.pdf`
+  để làm tiếp hồ sơ bài, B.4, B.6 và cột đối chiếu slide Chương 3
+- Kết quả AI:
+  - 10 hồ sơ Ch4 (8 đề mẫu, 2 tự đặt) và 9 hồ sơ Ch6 (7 đề mẫu/bài tập, 2 tự đặt) kèm script; `test_ch4_bai.py`,
+    `test_ch6_bai.py`; thêm 2 test vào `test_ch4.py`; bổ sung câu hỏi tự đặt 3, 4 vào `selfstudy.md` (PR #29)
+  - B.4, B.6 trong báo cáo: Bảng 15, 16, 18, 19; Hình 5 (độ phủ khoảng tin cậy, 10 000 lần lặp mỗi điểm), Hình 6 (MAP
+    tiến về MLE); dời số bảng, hình phía sau (PR #28)
+  - Cột đối chiếu slide của 9 hồ sơ Ch3 (nhánh PR #26)
+- Kiểm chứng:
+  - Ch4: 70 test pass; Ch6: 38 test pass; toàn repo trên nhánh PR #29: 526 passed, 1 failed do máy chạy thiếu `cvxopt`
+  - Thử phá code: 5/5 lỗi giả trong `ch4.py` và 5/5 lỗi giả trong `ch6.py` bị test bắt
+  - Báo cáo: xuất PDF bằng LibreOffice, xem lại các trang B.4, B.6 (bảng, hình, đoạn mã hiển thị đúng)
+- Nguyên nhân (nếu sai):
+  - AI ghi lời giải slide Vd 16 (Ch4) câu a–d là “Đúng” khi chưa đối chiếu từng số; slide ghi se(Y) = 24,3311 trong khi
+    các bước trên slide cho √1,6 ≈ 1,2649. Phát hiện khi viết B.4.2; đã tách dòng đối chiếu và thêm kiểm tra vào test
+  - Lần ghi báo cáo đầu, AI lỡ ghi đè câu hỏi tự đặt 1 (Hồ Bảo) trong mục tóm lược tự học; phát hiện khi rút gọn, đã đưa lại
+- Phát hiện về slide: ∇det X ghi (det X)·X⁻¹ và = 0 khi det X = 0 (tr. 13–14); kiểm bằng số đúng là det X·X⁻ᵀ và
+  khác 0 khi X có hạng n − 1. Vd 16 câu b như trên
+- Kết quả cuối: hồ sơ, test Ch4/Ch6 ở PR #29; B.4, B.6 ở PR #28; đối chiếu Ch3 ở PR #26. Mục “Hiểu code” (GATE 3) và
+  phản tư trong các hồ sơ để trống cho người làm tự viết
+- Bài học: _(Anh Hoàng tự điền)_
