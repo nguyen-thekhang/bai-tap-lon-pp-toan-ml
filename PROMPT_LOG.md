@@ -12,10 +12,10 @@
 | Ch1 | 11 | 7 | 2 (shape B trong [Ch1-05]; gọi định lý là định nghĩa hạng, phát hiện ở [Ch1-09]) | 0 | 1 (so sánh cấu trúc biểu thức SymPy, [Ch1-09]) | 2 (bảng đáp án thiếu 1 trường hợp; bộ kiểm tra tĩnh báo nhầm) |
 | Ch2 | 6 | 1 | 1 | 1 | 0 | 4 (spec–mã lệch; môi trường kiểm thử; demo nhập cơ sở theo hàng, [Ch2-05]; lỗi giả tương đương khi thử phá code Ch3, [Ch2-06]) |
 | Ch3 | 8 | 5 | 0 | 0 | 0 | 4 (grad_det vi phạm RULES §4; tên hàm Taylor lệch khung; chẩn đoán sai lỗi cvxopt; chèn nhầm mục vào Phần C) |
-| Ch4 | | | | | | |
+| Ch4 | 2 | 0 | 0 | 0 | 1 ([Ch4-03]) | 1 (đáp án test chọn khi chưa tính trước, [Ch4-02]); chép từ `prompts.md`, chỉ có 2 mục |
 | Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình test decay 0.99 ở [Ch5-03]) |
-| Ch6 | | | | | | |
-| C1 | 3 | 2 | 0 | 0 | 0 | 1 (ngưỡng thống kê, [C1-02]) |
+| Ch6 | 2 | 1 | 1 (miền tham số MAP, [Ch6-01]) | 0 | 0 | 0; chép từ `prompts.md`, chỉ có 2 mục |
+| C1 | 4 | 2 | 0 | 1 (tràn số và Armijo gần nghiệm trong test MLE, [C1-04]) | 0 | 2 (ngưỡng thống kê, [C1-02]; test bắt nhầm underflow, [C1-04]) |
 
 ---
 
@@ -477,6 +477,36 @@
 - Bài học: lấy mục của người đã làm mẫu để đối chiếu cho chương
 ## Chương 4
 
+> Hai mục dưới đây Khang chép lại ngày 11/12/2026 từ `chapters/ch4_probability/prompts.md`, là phần Thái Tuấn tự ghi
+> (commit `aa1b1a7`, 09/12/2026). Thái Tuấn không lưu nguyên văn prompt và không có mục [Ch4-01], nên các ô đó ghi
+> "không ghi". Công cụ lấy theo bảng khai báo AI trong `README.md`. Test nói tới ở [Ch4-02] nằm trên máy Thái Tuấn,
+> không có trên repo; test Chương 4 hiện có do Anh Hoàng viết thay ([C2-02], PR #29).
+
+### [Ch4-02] AI viết khẳng định sai trong test Bayes ba phân xưởng
+- Người thực hiện / công cụ: Thái Tuấn / Claude – Claude Sonnet 5.5
+- Template: không ghi
+- Mục tiêu: test bài ba phân xưởng với tỷ lệ phế phẩm 1%, 2%, 3%
+- Prompt: không ghi
+- Kết quả AI: assert `argmax(post) == 0` kèm chú thích tự mâu thuẫn; hậu nghiệm thật là [0,294; 0,353; 0,353], hai
+  phân xưởng hòa nhau
+- Kiểm chứng: tính tay 0,005/0,017; 0,006/0,017; 0,006/0,017 trước khi chạy → phát hiện hòa → SAI
+- Nguyên nhân (nếu sai): AI chọn số liệu "cho nhanh" mà không tính trước đáp án (bỏ bước chốt đáp án trước mã)
+- Prompt sửa lỗi: không ghi
+- Kết quả cuối: đổi tỷ lệ phế thành 1%, 2%, 4%, hậu nghiệm [5/19, 6/19, 8/19], phân xưởng thứ ba cao nhất, không hòa
+- Bài học: tính tay đáp án trước khi viết assert; dữ liệu test phải có đáp án duy nhất
+
+### [Ch4-03] AI gọi sai API `scipy.stats.kstest`
+- Người thực hiện / công cụ: Thái Tuấn / Claude – Claude Sonnet 5.5
+- Template: không ghi
+- Mục tiêu: kiểm định bộ sinh mẫu chuẩn bằng Kolmogorov–Smirnov
+- Prompt: không ghi
+- Kết quả AI: `stats.kstest(g, "norm", args=(1, 2))` báo TypeError trên máy Thái Tuấn
+- Kiểm chứng: chạy thử → SAI
+- Nguyên nhân (nếu sai): AI dùng cách truyền tham số "nghe có vẻ đúng" mà không chạy thử
+- Prompt sửa lỗi: không ghi
+- Kết quả cuối: truyền hàm phân phối đã cố định tham số, `stats.norm(1, 2).cdf`
+- Bài học: lỗi thuộc loại bịa hoặc nhầm API; API phải chạy thử trước khi tin
+
 ## Chương 5
 
 ### [Ch5-01] Soạn 2 ví dụ vận tải cho bài tập lớn (từ slide 16)
@@ -526,6 +556,36 @@
 - Điểm chờ xác nhận: số liệu cắt thanh và bài thuyền tới đảo là tự chọn/tự đặt, cần Khang xác nhận trước khi chốt báo cáo.
 
 ## Chương 6
+
+> Hai mục dưới đây Khang chép lại ngày 11/12/2026 từ `chapters/ch6_estimation/prompts.md`, là phần Thái Tuấn tự ghi
+> (commit `aa1b1a7`). Trong `prompts.md` hai mục chưa có số; số [Ch6-01], [Ch6-02] do Khang đánh khi chép.
+
+### [Ch6-01] AI đặt điều kiện chặn lỗi quá chặt trong `map_bernoulli`
+- Người thực hiện / công cụ: Thái Tuấn / Claude – Claude Sonnet 5.5
+- Template: không ghi
+- Mục tiêu: cài MAP cho xác suất thành công Bernoulli với tiên nghiệm Beta, kèm trường hợp biên
+- Prompt: "Cài đặt hàm `map_bernoulli` ước lượng MAP cho tham số xác suất thành công của phân phối Bernoulli với
+  phân phối tiên nghiệm Beta, kèm kiểm chứng trường hợp biên."
+- Kết quả AI: chặn lỗi khi `m + α <= 1`, nên ca m = 0 thành công trên 7 lần thử với Beta(1, 1) bị từ chối, trong khi
+  đáp án đúng là MAP = MLE = 0
+- Kiểm chứng: đối chiếu trường hợp biên α = β = 1 (MAP phải trùng MLE) → SAI
+- Nguyên nhân (nếu sai): nhầm mode nội điểm với giá trị tại biên khi biện luận miền tham số
+- Prompt sửa lỗi: không ghi
+- Kết quả cuối: chỉ chặn khi `m + α < 1` hoặc `n − m + β < 1` (đúng như `mlmath/ch6.py` hiện tại); thêm test m = 0,
+  α = β = 1
+- Bài học: biện luận miền hợp lệ của công thức trước khi đặt điều kiện kiểm tra đầu vào
+
+### [Ch6-02] Prompt OLS bằng phương trình chuẩn
+- Người thực hiện / công cụ: Thái Tuấn / Claude – Claude Sonnet 5.5
+- Template: T1
+- Mục tiêu: cài OLS bằng phương trình chuẩn
+- Prompt: "Vai trò: trợ giảng ML. Hãy cài đặt OLS bằng phương trình chuẩn: w = (X^T X)^(-1) X^T y. Chỉ dùng NumPy,
+  có type hint, docstring và đề xuất 5 test case."
+- Kết quả AI: hàm `ols_normal_equations`
+- Kiểm chứng: theo `analysis.md` của Thái Tuấn, khớp `np.linalg.lstsq` và `np.polyfit` tới 1e-8 → ĐÚNG
+- Kết quả cuối: đúng ngay lần đầu. Khi đẩy lên, hàm còn gọi `np.linalg.matrix_rank` (cấm theo RULES §4); Anh Hoàng
+  thay bằng `rank` của Chương 1 ở PR #29
+- Bài học: prompt nêu rõ công thức, giới hạn thư viện và yêu cầu test thì kết quả đúng ngay
 
 ## Phần C
 
@@ -584,6 +644,39 @@
   RULES §5; Khang vẫn duyệt để kịp chốt, ghi lại ở đây để phản tư.
 - Kết quả cuối: C1 dùng hàm Chương 4; thống kê Ch1 (11/7) và C1 (3/2) cập nhật ở `docs/reflection.md` và Bảng 21.
 - Bài học: hằng số tạm chờ chương khác phải có dòng "việc còn lại" trong hồ sơ; nhờ dòng đó lúc soát mới nhớ để thay.
+
+### [C1-04] Chốt sổ: bổ sung test Ch3–Ch6 theo RULES §5, chép nhật ký Ch4, Ch6, câu hỏi phản biện Ch4, Ch5 (11/12/2026)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T1 (viết test), T3 (gỡ lỗi), T6 (rà soát)
+- Mục tiêu: trước khi nộp, bổ sung những phần còn thiếu mà không phải lời riêng của từng người; phần của Anh Hoàng để
+  nguyên theo phân công
+- Prompt (tóm tắt): "những ai còn thiếu thì bạn làm hết luôn … ngoại trừ Hoàng Anh"; sau đó "nếu mà Thái Tuấn thiếu
+  phần nào thì bạn làm bổ sung … phần nào của tôi còn thiếu thì bạn làm cho nốt". AI từ chối viết các mục "Hiểu code",
+  phản tư, câu hỏi phản biện dưới tên người khác; các mục đó để chính người làm tự viết.
+- Kết quả AI:
+  - 4 file `test_ch*_bo_sung.py` (Ch3 47, Ch4 121, Ch5 60, Ch6 142, tổng 370 test), để mọi hàm công khai có ≥ 5 test. Đáp án từ nguồn độc
+    lập: tính tay, sai phân trung tâm viết riêng, `scipy.stats`, `scipy.optimize`, numpy, scikit-learn, duyệt hết
+    khả năng (cắt thanh). Ch6 có thêm kiểm tra MLE bằng cực đại hóa log-hợp lý với `gradient_descent` của Ch5 như
+    yêu cầu trong `phan-cong/Thái Tuấn.md`. Không sửa dòng nào trong `mlmath/`.
+  - Chép [Ch4-02], [Ch4-03], [Ch6-01], [Ch6-02] từ `prompts.md` của Thái Tuấn, ghi rõ nguồn; điền hai dòng thống kê.
+  - `chapters/ch4_probability/figures/`: histogram bộ sinh mẫu so với mật độ, luật số lớn (sai số giảm theo 1/√n,
+    khớp σ·√(2/π)/√n) và xấp xỉ chuẩn của trung bình mẫu; hai việc này có trong danh sách của Thái Tuấn nhưng chưa làm.
+  - Đánh dấu lại `phan-cong/Thái Tuấn.md` theo lịch sử commit, ghi rõ ai làm từng việc.
+  - `tu_dat_hoi_quy_tuyen_tinh` (Ch3): thay `ch3._det` bằng `sylvester_positive_definite` của Ch2, bỏ dòng TODO.
+  - Câu hỏi phản biện của Khang: Ch5 vào PR #14 (3 câu), Ch4 vào PR #29 (3 câu); ghi vào hồ sơ bài liên quan.
+- Kiểm chứng: toàn repo 900 passed. Thử phá code bằng 10 lỗi giả trong `mlmath/` (Ch3, Ch4, Ch5, Ch6): bắt được 10/10
+  sau khi thêm 1 test.
+- Nguyên nhân (nếu sai):
+  - Test MLE bằng gradient descent: lần đầu tràn số `exp` khi bước backtracking quá lớn, sau đó không hội tụ vì gần
+    nghiệm mức giảm Armijo nhỏ hơn sai số làm tròn của f. Sửa bằng cách chia hàm mục tiêu cho n và đặt `tol = 1e-7`.
+  - Test sigmoid đặt `np.errstate(all="raise")` nên bắt cả underflow vô hại của `exp(−1000)`; chỉ cần bắt overflow.
+  - Lỗi giả "bước Frank–Wolfe 1/(k + 2)" lọt lần đầu vì thuật toán vẫn hội tụ; thêm test tính tay bước đầu tiên.
+- Phát hiện về mã: `nearest_point_polyhedron` (Ch5) với điểm nằm đúng ở góc miền cho khoảng cách 6,9e-4 thay vì 0,
+  vì CVXOPT dừng theo sai số hàm mục tiêu cỡ 1e-7. Test ghi rõ ngưỡng 1e-3 và lý do.
+- Kết quả cuối: mọi hàm Ch3–Ch6 đủ ≥ 5 test. Bảng 21 trong báo cáo và `docs/reflection.md` cần Anh Hoàng cập nhật
+  theo bảng thống kê mới ở đầu file (thêm dòng Ch4, Ch6, sửa dòng C1).
+- Bài học: test dùng thuật toán số làm oracle phải tính tới sai số làm tròn của chính hàm mục tiêu; lỗi giả phải đổi
+  hành vi đủ để test có ngưỡng phát hiện được.
 
 ### [C2-01] Khôi phục file bị xoá sau merge 38c8cae; kiểm tra lại phản biện Chương 3; điền đầu báo cáo (10/12/2026)
 - Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub

@@ -24,7 +24,7 @@ Sáu hàm và đáp án chốt: x²+y² lồi chặt; x² lồi không chặt; e
 ## 5. Hiểu code — GATE 3
 
 Lấy mẫu dùng seed cố định để tái lập; Hessian đối xứng hoá (H+Hᵀ)/2 trước khi lấy trị riêng để tránh sai số số học làm lệch kết luận.
-- Câu hỏi của người phản biện: (chờ Khang hỏi trong PR)
+- Câu hỏi của người phản biện (Khang, PR #14, 11/12/2026): `is_convex_hessian` gọi `np.linalg.eigvalsh`, trong khi RULES §4 chỉ cho dùng `np.linalg` trong test; có thay bằng `eigenvalues` của Ch2 được không? Chờ Hồ Bảo trả lời trong PR #14.
 
 ## 6. Kết quả và diễn giải
 

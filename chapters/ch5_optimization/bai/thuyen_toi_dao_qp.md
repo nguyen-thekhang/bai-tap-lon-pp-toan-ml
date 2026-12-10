@@ -22,7 +22,7 @@ Giải bằng CVXOPT theo spec. Đáp án tính tay: điểm (2, 1) trên cạnh
 ## 5. Hiểu code — GATE 3
 
 Cực tiểu ½||x−p||² tương đương cực tiểu khoảng cách; CVXOPT trả trạng thái optimal kèm nghiệm, code kiểm tra trạng thái trước khi dùng.
-- Câu hỏi của người phản biện: (chờ Khang hỏi trong PR)
+- Câu hỏi của người phản biện: Khang không hỏi riêng bài này trong PR #14. Ghi chú khi bổ sung test (11/12/2026): điểm nằm đúng ở góc miền cho khoảng cách 6,9e-4 thay vì 0, vì CVXOPT dừng theo sai số hàm mục tiêu cỡ 1e-7 (`test_ch5_bo_sung.py`).
 
 ## 6. Kết quả và diễn giải
 

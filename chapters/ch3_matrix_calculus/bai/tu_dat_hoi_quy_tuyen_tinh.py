@@ -3,6 +3,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # gốc repo, để import mlmath
 import numpy as np
 from mlmath import ch3
+from mlmath.ch2 import leading_principal_minors, sylvester_positive_definite
 
 def rel_err(a, b):
     """Sai số tương đối ‖a−b‖/‖b‖ (chỉ dùng np.sqrt, np.sum)."""
@@ -19,10 +20,9 @@ print("gradient giải tích tại w* =", g, "(mong đợi 0)")
 print("gradient số tại w*       =", ch3.numerical_gradient(L, w_star).round(6))
 H = ch3.hess_linreg(w_star, X, y)
 print("Hessian giải tích 2XᵀX =\n", H, "\nHessian số:\n", ch3.numerical_hessian(L, w_star).round(4))
-# Sylvester: mọi định thức con chính > 0.
-# TODO: thay bằng sylvester_positive_definite của mlmath.ch2 (Anh Hoàng) sau khi xác nhận chữ ký hàm.
-minors = [ch3._det(H[:k, :k]) for k in (1, 2)]
-print("định thức con chính:", minors, "→ xác định dương:", all(m > 0 for m in minors))
+# Sylvester: mọi định thức con chính > 0, dùng hàm Chương 2: sylvester_positive_definite(A, tol=1e-12) -> bool.
+minors = leading_principal_minors(H)
+print("định thức con chính:", minors.round(6).tolist(), "→ xác định dương:", sylvester_positive_definite(H))
 print("L(w*) =", L(w_star), "; L(w*+(0.1, 0)) =", round(L(w_star + np.array([0.1, 0.0])), 4), "(lớn hơn: w* là cực tiểu)")
 lam = 0.5
 print("với λ=0.5, Hessian = 2XᵀX + λ·2I:\n", ch3.hess_linreg(w_star, X, y, lam))

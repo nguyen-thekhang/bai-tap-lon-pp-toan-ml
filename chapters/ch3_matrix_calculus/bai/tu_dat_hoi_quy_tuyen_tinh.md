@@ -34,7 +34,7 @@ Dữ liệu (xᵢ, yᵢ) = (0,1), (1,3), (2,2), (3,5), mô hình y ≈ w₀ + w�
 3. Sylvester: 8 > 0 và det = 80 > 0 ⇒ xác định dương.
 4. Thêm λ = 0.5.
 
-**Hàm cần tự cài:** `loss_linreg`, `grad_linreg`, `hess_linreg`; dùng `ch3._det` cho Sylvester (**TODO: thay bằng `sylvester_positive_definite` của Ch2 theo yêu cầu đề, sau khi xác nhận chữ ký hàm**).
+**Hàm cần tự cài:** `loss_linreg`, `grad_linreg`, `hess_linreg`; kiểm tra Sylvester bằng `leading_principal_minors` và `sylvester_positive_definite(A, tol=1e-12) -> bool` của Ch2 (Khang thay cho `ch3._det` ngày 11/12/2026).
 **Thư viện:** được dùng `numpy` (phép toán phần tử, `np.sum`, `np.sqrt`…) · bị cấm `sympy.diff`, `jax.grad`, `torch.autograd`, `np.linalg.*` trong phần cài đặt (RULES §4).
 
 **Spec chốt:** xem `chapters/ch3_matrix_calculus/spec.md`.
@@ -69,7 +69,7 @@ Hessian giải tích 2XᵀX =
 Hessian số:
  [[ 8. 12.]
  [12. 28.]]
-định thức con chính: [8.0, 79.99999999999997] → xác định dương: True
+định thức con chính: [8.0, 80.0] → xác định dương: True
 L(w*) = 2.6999999999999997 ; L(w*+(0.1, 0)) = 2.74 (lớn hơn: w* là cực tiểu)
 với λ=0.5, Hessian = 2XᵀX + λ·2I:
  [[ 9. 12.]
