@@ -317,3 +317,57 @@ def test_frank_wolfe_first_step_jumps_to_vertex():
     res = frank_wolfe(lambda x: np.sum((x - target) ** 2), lambda x: 2 * (x - target), [1.0, 0.0, 0.0],
                       _simplex_oracle, max_iter=1)
     assert np.allclose(res["x"], [0.0, 0.0, 1.0])
+
+
+# ---------------------------------------------------------------- test tĩnh: không dùng np.linalg trong phần tự cài
+def _linalg_uses(src: str) -> list[str]:
+    """Liệt kê mọi chỗ gọi np.linalg / numpy.linalg (thuộc tính hoặc import) trong mã nguồn."""
+    import ast
+
+    bad = []
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, ast.Attribute) and node.attr == "linalg":
+            bad.append(ast.unparse(node))
+        if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("numpy.linalg"):
+            bad.append("from " + node.module)
+        if isinstance(node, ast.Import) and any(a.name.startswith("numpy.linalg") for a in node.names):
+            bad.append("import numpy.linalg")
+    return bad
+
+
+def test_no_numpy_linalg_in_ch5_source():
+    """RULES §4: np.linalg chỉ là oracle trong test. Ch5 giải hệ bằng inverse_gj (Ch1), trị riêng bằng
+    orthogonal_diagonalize và chuẩn bằng norm_2 (Ch2); thay đổi ngày 11/12/2026, [C1-05]."""
+    from pathlib import Path
+
+    src = (Path(__file__).resolve().parents[3] / "mlmath" / "ch5.py").read_text(encoding="utf-8")
+    assert _linalg_uses(src) == []
+
+
+def test_linalg_checker_catches_forbidden():
+    assert _linalg_uses("import numpy as np\nx = np.linalg.solve(A, b)") != []
+    assert _linalg_uses("from numpy.linalg import eigvalsh") != []
+    assert _linalg_uses("y = norm_2(g)") == []
+
+
+def test_newton_and_lagrange_still_match_numpy_after_replacing_linalg():
+    rng = np.random.default_rng(21)
+    M = rng.normal(size=(4, 4))
+    Qr, c = M @ M.T + np.eye(4), rng.normal(size=4)
+    res = newton(lambda x: 0.5 * x @ Qr @ x + c @ x, lambda x: Qr @ x + c, lambda x: Qr, np.zeros(4))
+    assert np.allclose(res["x"], np.linalg.solve(Qr, -c), atol=1e-10)   # một bước Newton cho hàm bậc hai
+    A, b = rng.normal(size=(2, 4)), rng.normal(size=2)
+    K = np.block([[Qr, A.T], [A, np.zeros((2, 2))]])
+    ref = np.linalg.solve(K, np.concatenate([-c, b]))
+    out = lagrange_equality(Qr, c, A, b)
+    assert np.allclose(out["x"], ref[:4], atol=1e-10) and np.allclose(out["lambda"], ref[4:], atol=1e-10)
+
+
+def test_is_convex_hessian_eigenvalues_vs_numpy():
+    """Jacobi (Ch2) phải cho cùng kết luận với np.linalg.eigvalsh trên ma trận đối xứng ngẫu nhiên."""
+    rng = np.random.default_rng(22)
+    for _ in range(20):
+        S = rng.normal(size=(3, 3))
+        S = (S + S.T) / 2
+        expected = np.linalg.eigvalsh(S).min() >= -1e-9
+        assert is_convex_hessian(lambda p, S=S: S, np.zeros((1, 3))) is bool(expected)
