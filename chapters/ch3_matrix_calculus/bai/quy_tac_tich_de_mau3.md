@@ -20,8 +20,11 @@ Quy tắc tích cho f(x)ᵀ·g(x) với f, g là hàm vector. (Bài chọn: f(x)
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| ∇(fᵀg) = Jfᵀg + Jgᵀf | như trên | Đúng | (3.11), tr. 9 viết ∇f·g + ∇g·f, trong đó ∇f của slide chính là Jfᵀ; slide lưu ý không giao hoán được thừa số |
+| Đề | f = Mx, g = x∘x | Khác slide | VD 10, tr. 9 dùng f = (x, x + y, y), g = (x, x − y, y), đáp án (4x, 0). Chạy thử với hàm của slide tại (1,3; −0,7): công thức tích ra (5,2; 0), gradient số trực tiếp ra (5,2; 0) = (4x, 0) |
+| Shape / quy ước | gradient shape (n,), Jacobian shape (m, n) | Khác quy ước | Slide định nghĩa ∇f của f: Rᵐ → Rⁿ là ma trận m×n với phần tử ∂fⱼ/∂xᵢ (3.9, tr. 8), tức là Jacobian của nhóm chuyển vị. Hai cách cho cùng nội dung; khi so với slide phải chuyển vị |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 

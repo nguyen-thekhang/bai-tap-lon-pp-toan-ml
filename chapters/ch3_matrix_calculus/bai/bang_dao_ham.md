@@ -20,8 +20,14 @@ Cài đặt công thức giải tích cho ≥ 8 hàm (aᵀx, Ax, xᵀAx, ‖Ax�
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| aᵀx → a; xᵀAx → (A + Aᵀ)x; ‖Ax − b‖² → 2Aᵀ(Ax − b) | như trên | Đúng | 3.6.1, 3.6.3, 3.6.4 (tr. 10–11); bảng tr. 14 |
+| Ax → A (Jacobian) | như trên | Đúng, khác quy ước | 3.6.2 (tr. 10) ghi ∇(Ax) = Aᵀ theo quy ước gradient của slide |
+| tr(AX) → Aᵀ; tr(XᵀAX) → (A + Aᵀ)X; aᵀXb → abᵀ; ‖X‖²_F → 2X | như trên | Đúng | 3.6.6–3.6.9 (tr. 11–13); bảng tr. 14 |
+| det X → ma trận phụ hợp (= det X·X⁻ᵀ khi khả nghịch) | như trên | Đúng; slide sai | 3.6.10 (tr. 13) và bảng tr. 14 ghi (det X)·X⁻¹ và ghi ∇det X = 0 khi det X = 0. Kiểm bằng số: với X = [[2,1,0],[0,3,1],[1,0,1]] gradient số khớp det X·X⁻ᵀ (sai số 1e-10) nhưng lệch det X·X⁻¹ tới 4; với X = [[1,2,3],[4,5,6],[7,8,9]] (det = 0) gradient số có phần tử lớn tới 12, không bằng 0 |
+| ‖AXB − C‖²_F → 2Aᵀ(AXB − C)Bᵀ | như trên | Đúng | slide chỉ có ‖AX − B‖²_F → 2Aᵀ(AX − B) (3.6.11, tr. 13); dạng AXB − C suy từ quy tắc chuỗi (3.13, tr. 9) |
+| Shape / quy ước | gradient shape (n,), Jacobian shape (m, n) | Khác quy ước | Slide định nghĩa ∇f của f: Rᵐ → Rⁿ là ma trận m×n với phần tử ∂fⱼ/∂xᵢ (3.9, tr. 8), tức là Jacobian của nhóm chuyển vị. Hai cách cho cùng nội dung; khi so với slide phải chuyển vị |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 

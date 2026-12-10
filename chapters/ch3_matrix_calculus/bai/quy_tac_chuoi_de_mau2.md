@@ -20,8 +20,11 @@ Cho f(x, y, z) = (y, z, x)ᵀ và g(x, y, z) = (x + z, y − z)ᵀ: tính ∇ₓ
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| J(g∘f)(x) = Jg(f(x))·Jf(x) | như trên | Đúng, khác quy ước | (3.13), tr. 9 viết ∇u = ∇f·∇g theo quy ước gradient (chuyển vị) |
+| Đề và đáp án | f = (y, z, x), g = (x + z, y − z); [[1, 1, 0], [−1, 0, 1]] | Đúng | VD 11, tr. 9–10; slide ra [[1, −1], [1, 0], [0, 1]], là chuyển vị. Chạy numerical_jacobian cho g∘f ra đúng [[1, 1, 0], [−1, 0, 1]] |
+| Shape / quy ước | gradient shape (n,), Jacobian shape (m, n) | Khác quy ước | Slide định nghĩa ∇f của f: Rᵐ → Rⁿ là ma trận m×n với phần tử ∂fⱼ/∂xᵢ (3.9, tr. 8), tức là Jacobian của nhóm chuyển vị. Hai cách cho cùng nội dung; khi so với slide phải chuyển vị |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 

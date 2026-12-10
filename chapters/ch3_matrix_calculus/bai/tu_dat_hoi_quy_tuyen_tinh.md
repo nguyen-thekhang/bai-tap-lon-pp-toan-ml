@@ -20,8 +20,10 @@ Dữ liệu (xᵢ, yᵢ) = (0,1), (1,3), (2,2), (3,5), mô hình y ≈ w₀ + w�
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| ∇L = 2Xᵀ(Xw − y) + 2λw | như trên | Đúng | 3.6.4, tr. 11 cho phần 2Xᵀ(Xw − y); phần 2λw từ ‖w‖² → 2w (bảng tr. 14) |
+| H = 2XᵀX + 2λI xác định dương khi X đủ hạng cột | như trên | Đúng | Hessian và điều kiện cực tiểu: tr. 5; tiêu chuẩn Sylvester: Math_for_ML_chapter1_2.pdf, tr. 46 |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 

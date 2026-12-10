@@ -20,8 +20,9 @@ Cho A = diag(1,2,3), B = I₃, C = 0, X = ma trận toàn số 1 (3×3). Tính �
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| ∇f = 2Aᵀ(AXB − C)Bᵀ | như trên | Đúng | slide có ‖AX − B‖²_F → 2Aᵀ(AX − B) (3.6.11, tr. 13); dạng có B bên phải suy từ quy tắc chuỗi (3.13, tr. 9) |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 

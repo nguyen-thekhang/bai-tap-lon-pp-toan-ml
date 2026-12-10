@@ -20,8 +20,13 @@ Cài `numerical_gradient` bằng sai phân tiến và sai phân trung tâm; vẽ
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| Sai phân tiến [f(x + δeᵢ) − f(x)]/δ, sai số bậc δ | như trên | Đúng | (3.16), tr. 15 |
+| Sai phân trung tâm [f(x + δeᵢ) − f(x − δeᵢ)]/(2δ), sai số bậc δ² | như trên | Đúng | (3.18), tr. 15; slide giải thích bằng hình cát tuyến PN, tr. 16 |
+| Áp dụng cho từng biến của hàm nhiều biến | như trên | Đúng | 3.7.2b, tr. 16 |
+| δ quá nhỏ làm sai số tăng lại | nêu ở mục 6 | Thiếu trên slide | slide chỉ nói “δ đủ bé”; hiện tượng sai số làm tròn do nhóm đo (Hình 3 trong báo cáo) |
+| Shape / quy ước | gradient shape (n,), Jacobian shape (m, n) | Khác quy ước | Slide định nghĩa ∇f của f: Rᵐ → Rⁿ là ma trận m×n với phần tử ∂fⱼ/∂xᵢ (3.9, tr. 8), tức là Jacobian của nhóm chuyển vị. Hai cách cho cùng nội dung; khi so với slide phải chuyển vị |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 

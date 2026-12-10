@@ -20,8 +20,9 @@ Dữ liệu 1 chiều x = (−2,−1,0,1,2,3), nhãn y = (0,0,1,0,1,1), thêm h�
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| ∇L = (1/n)Xᵀ(σ(Xw) − y); H = (1/n)Xᵀdiag(σ(1 − σ))X | như trên | Không có trên slide | slide không có hồi quy logistic; công thức suy từ quy tắc chuỗi (3.13, tr. 9) và 3.6.2 (tr. 10), kiểm bằng đạo hàm số trong test |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 

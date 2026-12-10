@@ -20,8 +20,10 @@ Khai triển Taylor bậc 1 và bậc 2 của hàm 2 biến; vẽ sai số xấp
 **Nhóm đối chiếu với bài giảng:**
 | Ý | AI nói | Đúng / Sai / Thiếu | Ghi chú (nguồn: slide số mấy) |
 |---|---|---|---|
-| Công thức | như trên | (điền sau khi đối chiếu slide) | (điền) |
-| Shape / quy ước | như trên | (điền) | (điền) |
+| Bậc 1: f(x₀) + ∇fᵀd; bậc 2: thêm ½dᵀHd | như trên | Đúng | (3.19), (3.20), tr. 16 |
+| Sai số O(‖d‖²) và O(‖d‖³) | như trên | Đúng, chặt hơn slide | slide ghi o(δ) và o(δ²) (tr. 16); bậc O(‖d‖²), O(‖d‖³) cần f thuộc C³ như giả định ở trên |
+
+*Cột đối chiếu do Anh Hoàng điền thay ngày 10/12/2026 theo slide `Math_for_ML_chapter3_4.pdf` (số trang của file PDF), PROMPT_LOG [C2-03]; Quốc Trí kiểm lại khi qua GATE 1.*
 
 **Phân tích đã chốt:** như mục "AI trả lời" ở trên, sau khi người làm đối chiếu bài giảng.
 
