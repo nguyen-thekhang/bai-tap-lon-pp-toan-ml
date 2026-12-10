@@ -84,11 +84,10 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
   - `ch1: add tests for inverse_gj (oracle np.linalg.inv)`
   - `ch1: fix sign error when swapping rows (see PROMPT_LOG Ch1-04)`
 - Mỗi lần dùng AI → ghi một mục vào `PROMPT_LOG.md` theo mẫu có sẵn.
-- Hướng dẫn thao tác chi tiết (nội bộ nhóm, xoá dòng này cùng thư mục khi nộp): [huong-dan/](huong-dan/README.md)
 
 ## 6. Tiến độ
 
-Cập nhật ngày 11/12/2026. Toàn repo: 904 test qua (nhánh `khang/ch5-bo-linalg`).
+Cập nhật ngày 11/12/2026. Toàn repo: 904 test qua (`main` sau PR #32; dọn repo trước khi nộp ở nhánh `khang/don-truoc-nop`).
 
 | Tuần | Nội dung | Trạng thái |
 |---|---|---|
@@ -99,4 +98,4 @@ Cập nhật ngày 11/12/2026. Toàn repo: 904 test qua (nhánh `khang/ch5-bo-li
 | 5 | Chương 5 | xong (PR #4, #14, #17); 82 test sau khi Khang bổ sung; phần tự cài không còn `np.linalg` (11/12); Hồ Bảo còn trả lời 3 câu phản biện ở PR #14 |
 | 6 | Chương 6 | mã của Tuấn; 9 hồ sơ bài do Anh Hoàng làm thay (PR #29); 180 test, có kiểm tra MLE bằng `gradient_descent` Ch5. Tuấn còn mục "Hiểu code", phản tư; Hồ Bảo chưa phản biện |
 | 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6, #30). Báo cáo đủ Mở đầu, Phần A, B.1–B.6, C.1, C.2, Kết luận; còn Bảng 21 (dòng Ch4, Ch6, C1 theo `PROMPT_LOG.md`), phụ lục 2–4, logo, số nhóm, họ của Tuấn trên bìa, link video, tỷ lệ tham gia |
-| 8 | Nộp bài, vấn đáp | chưa |
+| 8 | Nộp bài, vấn đáp | đã dọn repo (xoá hướng dẫn nội bộ và bản nháp báo cáo, 11/12); còn báo cáo PDF, số nhóm, tỷ lệ tham gia, mời giảng viên vào repo, ôn vấn đáp |

@@ -22,10 +22,10 @@
 
 ## Việc ngay
 - [ ] Chấp nhận lời mời vào repo (email GitHub, hạn 7 ngày) → `git clone`, chạy được `pytest`
-      (xem `huong-dan/01-cai-dat-lan-dau.md`)
+      (xem hướng dẫn nội bộ số 01, đã xoá trước khi nộp)
 - [ ] Gửi tên thật cho Khang để cập nhật README và bảng phân công
 - [ ] Đọc `flow/flow.md` (flow đã sửa: phân tích → hướng giải → code → kết quả → test), `flow/RULES.md`,
-      `flow/bai_toan_template.md`, `huong-dan/03-giai-mot-bai-toan-tu-a-den-z.md`
+      `flow/bai_toan_template.md`, hướng dẫn nội bộ số 03 (đã xoá trước khi nộp)
 
 ## Tuần 1–2 – Pilot lần 2 trên VD1 vận tải (Phần A, cùng Khang)
 Đây là lần đầu nhóm chạy **flow đã sửa** trọn một bài, và cũng là bài đầu tiên của Chương 5.
@@ -90,6 +90,6 @@ Vận tải mở khác cân bằng ở điểm nào, AI có xử lý đúng khô
 ## Tuần 6–8
 - [x] Viết phản tư Ch5 gửi Anh Hoàng; góp ≥ 1 “lỗi đáng nhớ của AI”
 - [ ] Báo cáo: viết B.5 (Chương 5, khoảng 3 trang) theo khung của B.1; bài tiêu biểu nên chọn VD1 hoặc VD2 vận tải.
-      Gửi Anh Hoàng file `docs/bao-cao/phan/bao.docx` (xem [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md))
+      Gửi Anh Hoàng file `docs/bao-cao/phan/bao.docx` (xem hướng dẫn nội bộ số 08, đã xoá trước khi nộp)
 - [x] Góp 1 câu hỏi tự đặt cho `ch4_probability/selfstudy.md`
 - [ ] Ôn vấn đáp: mọi hàm Ch5, ít nhất 1 hàm Ch6, và `numerical_gradient` của Ch3 (vì mình dùng nó)

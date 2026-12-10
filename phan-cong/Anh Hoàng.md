@@ -77,7 +77,7 @@ thực luôn chéo hóa trực giao được? AI có nhầm P(B→S) với P(S�
 - [x] Ranh giới: việc gì nên tự làm, việc gì nên giao AI khi học toán cho ML
 
 **Báo cáo bài tập lớn (≤ 30 trang, không tính bìa, mục lục, phụ lục)**: thay phần tự luận. Mẫu Word đã có:
-[docs/bao-cao/bao-cao-tong-hop.docx](../docs/bao-cao/bao-cao-tong-hop.docx), cách làm trong [huong-dan/08-viet-bao-cao.md](../huong-dan/08-viet-bao-cao.md)
+[docs/bao-cao/bao-cao-tong-hop.docx](../docs/bao-cao/bao-cao-tong-hop.docx), cách làm trong hướng dẫn nội bộ số 08 (đã xoá trước khi nộp)
 - [x] Viết B.2 (Chương 2) theo khung của B.1; rà lại số liệu đã điền sẵn (số test, thử phá code, quy ước P(B→S)) — PR #18
 - [x] Viết C.2 trong báo cáo (khoảng 2,5 trang, rút gọn từ `docs/reflection.md`), Kết luận, Tài liệu tham khảo
 - [ ] Điền bìa, bảng phân công, bảng khai báo công cụ AI (khớp `README.md` và `PROMPT_LOG.md`)

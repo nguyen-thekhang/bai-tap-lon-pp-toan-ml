@@ -690,7 +690,7 @@
     `orthogonal_diagonalize` (Jacobi, Ch2); mọi `np.linalg.norm` thay bằng `norm_2` (Ch2). Lỗi suy biến vẫn báo
     `ValueError` như cũ.
   - Thêm test tĩnh `ast` cấm `np.linalg` trong `ch5.py` kèm test đối chứng, và 2 test so với `np.linalg` (oracle).
-  - `docs/bao-cao/phan/a9-to-chuc-nhom.md`: mục A.9 cho Phần A, một bảng 6 khía cạnh kèm bằng chứng trong kho mã và
+  - `docs/bao-cao/phan/a9-to-chuc-nhom.md` (thư mục bản nháp, đã xoá trước khi nộp; bản đầy đủ ở commit `d43e835`): mục A.9 cho Phần A, một bảng 6 khía cạnh kèm bằng chứng trong kho mã và
     2 sự cố có thật (merge 38c8cae, Chương 4, 6 trễ). Anh Hoàng dán vào báo cáo.
   - Cập nhật bảng hàm bàn giao trong `phan-cong/README.md` (mọi hàm đã có trên `main`).
 - Kiểm chứng: Chương 5 82 passed; toàn repo 904 passed; test tĩnh mới báo lỗi khi chạy trên bản `ch5.py` cũ (đúng như
