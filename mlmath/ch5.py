@@ -12,6 +12,10 @@ from collections import deque
 import numpy as np
 from scipy.optimize import linprog
 
+# Hàm tự cài của chương trước (RULES §4: np.linalg chỉ dùng làm oracle trong test).
+from mlmath.ch1 import inverse_gj            # giải hệ tuyến tính: Newton, KKT
+from mlmath.ch2 import norm_2, orthogonal_diagonalize   # chuẩn 2; trị riêng ma trận đối xứng (Jacobi)
+
 __all__ = [
     "solve_transportation", "transportation_potentials", "basis_from_solution",
     "is_convex_sampling", "is_convex_hessian", "gradient_descent", "newton",
@@ -197,7 +201,8 @@ def is_convex_hessian(hessian, points, *, tol=1e-9):
         h = np.asarray(hessian(p), dtype=float)
         if h.shape != (len(p), len(p)):
             raise ValueError("hessian must return a (d, d) matrix")
-        if np.min(np.linalg.eigvalsh((h + h.T) / 2)) < -tol:
+        eigvals, _ = orthogonal_diagonalize((h + h.T) / 2)   # Jacobi tự cài (Ch2)
+        if np.min(eigvals) < -tol:
             return False
     return True
 
@@ -219,7 +224,7 @@ def gradient_descent(f, grad, x0, *, step=0.1, max_iter=1000, tol=1e-8,
     history = [x.copy()]
     for k in range(max_iter):
         g = np.asarray(grad(x), dtype=float)
-        if np.linalg.norm(g) < tol:
+        if norm_2(g) < tol:
             break
         if method == "backtracking":
             alpha = step
@@ -236,9 +241,9 @@ def gradient_descent(f, grad, x0, *, step=0.1, max_iter=1000, tol=1e-8,
         x = x + velocity
         history.append(x.copy())
     g = np.asarray(grad(x), dtype=float)
-    return {"x": x, "fun": float(f(x)), "grad_norm": float(np.linalg.norm(g)),
+    return {"x": x, "fun": float(f(x)), "grad_norm": float(norm_2(g)),
             "n_iter": len(history) - 1,
-            "converged": bool(np.linalg.norm(g) < tol), "history": history}
+            "converged": bool(norm_2(g) < tol), "history": history}
 
 
 def newton(f, grad, hess, x0, *, max_iter=100, tol=1e-10):
@@ -251,19 +256,19 @@ def newton(f, grad, hess, x0, *, max_iter=100, tol=1e-10):
     history = [x.copy()]
     for _ in range(max_iter):
         g = np.asarray(grad(x), dtype=float)
-        if np.linalg.norm(g) < tol:
+        if norm_2(g) < tol:
             break
         h = np.asarray(hess(x), dtype=float)
         try:
-            step_vec = np.linalg.solve(h, -g)
-        except np.linalg.LinAlgError as exc:
+            step_vec = inverse_gj(h) @ (-g)                  # H p = −g, Gauss–Jordan tự cài (Ch1)
+        except ValueError as exc:
             raise ValueError("singular Hessian in Newton step") from exc
         x = x + step_vec
         history.append(x.copy())
     g = np.asarray(grad(x), dtype=float)
-    return {"x": x, "fun": float(f(x)), "grad_norm": float(np.linalg.norm(g)),
+    return {"x": x, "fun": float(f(x)), "grad_norm": float(norm_2(g)),
             "n_iter": len(history) - 1,
-            "converged": bool(np.linalg.norm(g) < tol), "history": history}
+            "converged": bool(norm_2(g) < tol), "history": history}
 
 
 def lagrange_equality(Q, c, A, b):
@@ -287,8 +292,8 @@ def lagrange_equality(Q, c, A, b):
     kkt[n:, :n] = A
     rhs = np.concatenate([-c, b])
     try:
-        sol = np.linalg.solve(kkt, rhs)
-    except np.linalg.LinAlgError as exc:
+        sol = inverse_gj(kkt) @ rhs                          # Gauss–Jordan tự cài (Ch1)
+    except ValueError as exc:
         raise ValueError("singular KKT system") from exc
     x, lam = sol[:n], sol[n:]
     return {"x": x, "lambda": lam,
@@ -316,7 +321,7 @@ def nearest_point_polyhedron(point, G, h):
     if result["status"] != "optimal":
         raise RuntimeError(f"cvxopt qp status: {result['status']}")
     x = np.array(result["x"]).ravel()
-    return {"x": x, "distance": float(np.linalg.norm(x - point)),
+    return {"x": x, "distance": float(norm_2(x - point)),
             "objective": float(0.5 * np.sum((x - point) ** 2))}
 
 
@@ -379,12 +384,12 @@ def projected_gradient(f, grad, x0, lower, upper, *, step=0.1,
         g = np.asarray(grad(x), dtype=float)
         x_new = np.clip(x - step * g, lower, upper)
         history.append(x_new.copy())
-        if np.linalg.norm(x_new - x) < tol:
+        if norm_2(x_new - x) < tol:
             x = x_new
             break
         x = x_new
     g = np.asarray(grad(x), dtype=float)
-    return {"x": x, "fun": float(f(x)), "grad_norm": float(np.linalg.norm(g)),
+    return {"x": x, "fun": float(f(x)), "grad_norm": float(norm_2(g)),
             "n_iter": len(history) - 1, "history": history}
 
 

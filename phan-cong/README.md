@@ -27,15 +27,15 @@ người nhận tạm dùng hàm NumPy *trong test* để làm tiếp, sau đó 
 | Hàm | Người làm | Hạn (cuối tuần) | Người dùng lại | Dùng vào việc |
 |---|---|---|---|---|
 | `mlmath.ch1.matmul` | Khang | ✅ đã xong (pilot) | mọi người | phép nhân ma trận |
-| `mlmath.ch1.transpose` | Khang | Tuần 2 · đã cài, chờ review (`khang/ch1-gauss`) | mọi người | Aᵀ trong OLS, Gram, chuyển vị gradient |
-| `mlmath.ch1.inverse_gj` | Khang | Tuần 2 · đã cài, chờ review (`khang/ch1-gauss`) | Anh Hoàng (Ch2), Thái Tuấn (Ch6) | đổi cơ sở `P⁻¹AP`; OLS `(XᵀX)⁻¹Xᵀy` |
-| `mlmath.ch1.det_triangular`, `rank` | Khang | Tuần 2 · đã cài, chờ review (`khang/ch1-gauss`) | Anh Hoàng (Ch2) | độc lập tuyến tính, Sylvester |
-| `mlmath.ch2.cholesky` | Anh Hoàng | Tuần 3 | Thái Tuấn (Ch4) | sinh mẫu chuẩn nhiều chiều |
-| `mlmath.ch2.sylvester_positive_definite`, `orthogonal_diagonalize` | Anh Hoàng | Tuần 3 | `baoho545-debug` (Ch5), Quốc Trí (Ch3), Khang (C1 – PCA) | kiểm tra lồi bằng Hessian; PCA |
-| `mlmath.ch3.numerical_gradient`, `numerical_hessian` | Quốc Trí | Tuần 3 | `baoho545-debug` (Ch5), Thái Tuấn (Ch6) | GD/Newton; kiểm tra MLE |
-| `mlmath.ch4.normal_pdf`, các hàm phân phối | Thái Tuấn | Tuần 4 | Thái Tuấn (Ch6) | MLE, khoảng tin cậy |
-| `mlmath.ch5.gradient_descent` | `baoho545-debug` | Tuần 5 | Thái Tuấn (Ch6), Khang (C1) | MLE bằng gradient ascent; logistic |
-| `mlmath.ch6.mle_*`, `ci_*` | Thái Tuấn | Tuần 6 | Khang (C1) | bước cuối pipeline |
+| `mlmath.ch1.transpose` | Khang | ✅ đã có trên `main` (PR #8) | mọi người | Aᵀ trong OLS, Gram, chuyển vị gradient |
+| `mlmath.ch1.inverse_gj` | Khang | ✅ đã có trên `main` (PR #8); dùng ở Ch5, Ch6, C1 | Anh Hoàng (Ch2), Thái Tuấn (Ch6) | đổi cơ sở `P⁻¹AP`; OLS `(XᵀX)⁻¹Xᵀy` |
+| `mlmath.ch1.det_triangular`, `rank` | Khang | ✅ đã có trên `main` (PR #8) | Anh Hoàng (Ch2) | độc lập tuyến tính, Sylvester |
+| `mlmath.ch2.cholesky` | Anh Hoàng | ✅ đã có trên `main`; dùng ở Ch4, Ch6 | Thái Tuấn (Ch4) | sinh mẫu chuẩn nhiều chiều |
+| `mlmath.ch2.sylvester_positive_definite`, `orthogonal_diagonalize` | Anh Hoàng | ✅ đã có trên `main`; dùng ở Ch3, Ch5, C1 | `baoho545-debug` (Ch5), Quốc Trí (Ch3), Khang (C1 – PCA) | kiểm tra lồi bằng Hessian; PCA |
+| `mlmath.ch3.numerical_gradient`, `numerical_hessian` | Quốc Trí | ✅ đã có trên `main` (PR #5) | `baoho545-debug` (Ch5), Thái Tuấn (Ch6) | GD/Newton; kiểm tra MLE |
+| `mlmath.ch4.normal_pdf`, các hàm phân phối | Thái Tuấn | ✅ đã có trên `main` (09/12, sửa import ở PR #29); `normal_ppf` dùng ở Ch6, C1 | Thái Tuấn (Ch6) | MLE, khoảng tin cậy |
+| `mlmath.ch5.gradient_descent` | `baoho545-debug` | ✅ đã có trên `main` (PR #4); dùng ở C1, test Ch6 | Thái Tuấn (Ch6), Khang (C1) | MLE bằng gradient ascent; logistic |
+| `mlmath.ch6.mle_*`, `ci_*` | Thái Tuấn | ✅ đã có trên `main`; C1 lấy phân vị từ `normal_ppf` (Ch4) vì Ch6 không có khoảng tin cậy cho hệ số hồi quy | Khang (C1) | bước cuối pipeline |
 
 ## 3. Lịch tổng
 

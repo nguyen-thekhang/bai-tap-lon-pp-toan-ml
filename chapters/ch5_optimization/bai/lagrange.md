@@ -17,12 +17,12 @@ Bài kiểm tra: cực tiểu x² + y² với x + y = 1. Đáp án giải tích 
 
 ## 4. Code (T1)
 
-`lagrange_equality(Q, c, A, b)` dựng ma trận KKT và giải bằng `numpy.linalg.solve`; script `bai/lagrange.py`.
+`lagrange_equality(Q, c, A, b)` dựng ma trận KKT và giải bằng `inverse_gj` của Chương 1 (bản đầu dùng `numpy.linalg.solve`, Khang thay ngày 11/12/2026 theo RULES §4); script `bai/lagrange.py`.
 
 ## 5. Hiểu code — GATE 3
 
 Hàng trên của hệ là điều kiện dừng ∇f + Aᵀλ = 0, hàng dưới ép ràng buộc Ax = b; λ đo độ nhạy của giá trị tối ưu theo b.
-- Câu hỏi của người phản biện (Khang, PR #14, 11/12/2026): `lagrange_equality` gọi `np.linalg.solve` cho hệ KKT, trong khi RULES §4 chỉ cho dùng `np.linalg` trong test; có thay bằng `inverse_gj` của Ch1 được không? Chờ Hồ Bảo trả lời trong PR #14.
+- Câu hỏi của người phản biện (Khang, PR #14, 11/12/2026): `lagrange_equality` gọi `np.linalg.solve` cho hệ KKT, trong khi RULES §4 chỉ cho dùng `np.linalg` trong test; có thay bằng `inverse_gj` của Ch1 được không? Chờ Hồ Bảo trả lời trong PR #14. Cập nhật 11/12/2026 ([C1-05], Khang cùng Claude Code): đã thay bằng hàm tự cài, kết quả không đổi; câu hỏi vẫn chờ Hồ Bảo giải thích vì sao lúc đầu dùng `np.linalg`.
 
 ## 6. Kết quả và diễn giải
 

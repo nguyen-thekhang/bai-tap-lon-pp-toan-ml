@@ -15,7 +15,7 @@
 | Ch4 | 2 | 0 | 0 | 0 | 1 ([Ch4-03]) | 1 (đáp án test chọn khi chưa tính trước, [Ch4-02]); chép từ `prompts.md`, chỉ có 2 mục |
 | Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình test decay 0.99 ở [Ch5-03]) |
 | Ch6 | 2 | 1 | 1 (miền tham số MAP, [Ch6-01]) | 0 | 0 | 0; chép từ `prompts.md`, chỉ có 2 mục |
-| C1 | 4 | 2 | 0 | 1 (tràn số và Armijo gần nghiệm trong test MLE, [C1-04]) | 0 | 2 (ngưỡng thống kê, [C1-02]; test bắt nhầm underflow, [C1-04]) |
+| C1 | 5 | 3 | 0 | 1 (tràn số và Armijo gần nghiệm trong test MLE, [C1-04]) | 0 | 2 (ngưỡng thống kê, [C1-02]; test bắt nhầm underflow, [C1-04]) |
 
 ---
 
@@ -677,6 +677,27 @@
   theo bảng thống kê mới ở đầu file (thêm dòng Ch4, Ch6, sửa dòng C1).
 - Bài học: test dùng thuật toán số làm oracle phải tính tới sai số làm tròn của chính hàm mục tiêu; lỗi giả phải đổi
   hành vi đủ để test có ngưỡng phát hiện được.
+
+### [C1-05] Bỏ `np.linalg` khỏi `mlmath/ch5.py`; soạn mục A.9 (tổ chức nhóm) cho báo cáo (11/12/2026)
+- Người thực hiện / công cụ: Khang / Claude Code – Claude Opus 5.5
+- Template: T1 (sửa mã), T6 (rà soát theo rubric)
+- Mục tiêu: hai việc nâng điểm rút ra khi đối chiếu bài với Rubric A5.3 của đề cương: (1) phần tự cài Chương 5 còn gọi
+  `np.linalg.solve`, `np.linalg.eigvalsh`, `np.linalg.norm`, trái RULES §4; (2) tiêu chí "chất lượng quy trình" mức 5 đòi
+  mô tả phân công, kiểm soát, ra quyết định, xử lý thông tin, phối hợp và giải quyết xung đột, báo cáo chưa có mục này
+- Prompt (tóm tắt): "review điểm đi" → AI đối chiếu rubric, đề xuất 5 việc → "Làm cả hai"
+- Kết quả AI:
+  - `newton`, `lagrange_equality`: giải hệ bằng `inverse_gj` (Ch1); `is_convex_hessian`: trị riêng bằng
+    `orthogonal_diagonalize` (Jacobi, Ch2); mọi `np.linalg.norm` thay bằng `norm_2` (Ch2). Lỗi suy biến vẫn báo
+    `ValueError` như cũ.
+  - Thêm test tĩnh `ast` cấm `np.linalg` trong `ch5.py` kèm test đối chứng, và 2 test so với `np.linalg` (oracle).
+  - `docs/bao-cao/phan/a9-to-chuc-nhom.md`: mục A.9 cho Phần A, một bảng 6 khía cạnh kèm bằng chứng trong kho mã và
+    2 sự cố có thật (merge 38c8cae, Chương 4, 6 trễ). Anh Hoàng dán vào báo cáo.
+  - Cập nhật bảng hàm bàn giao trong `phan-cong/README.md` (mọi hàm đã có trên `main`).
+- Kiểm chứng: Chương 5 82 passed; toàn repo 904 passed; test tĩnh mới báo lỗi khi chạy trên bản `ch5.py` cũ (đúng như
+  mong đợi) và qua trên bản mới; 9 script trong `chapters/ch5_optimization/bai/` chạy ra kết quả như trước → ĐÚNG
+- Kết quả cuối: đúng ngay lần đầu. Câu hỏi phản biện (3) gửi Hồ Bảo ở PR #14 vẫn chờ Hồ Bảo giải thích vì sao lúc đầu
+  dùng `np.linalg`
+- Bài học: test so giá trị không phát hiện được việc dùng hàm bị cấm; mỗi chương cần test tĩnh như quy tắc [Pilot-01]
 
 ### [C2-01] Khôi phục file bị xoá sau merge 38c8cae; kiểm tra lại phản biện Chương 3; điền đầu báo cáo (10/12/2026)
 - Người thực hiện / công cụ: Anh Hoàng / Claude (claude.ai) – Claude Opus 5.5, đọc và ghi repo qua kết nối GitHub
