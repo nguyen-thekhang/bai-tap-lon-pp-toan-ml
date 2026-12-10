@@ -21,9 +21,12 @@ Học phần: Phương pháp toán cho Máy học · Nhóm: **__** · Link Git: 
 |---|---|---|---|
 | Claude Code | Claude Opus 5.5 | Dựng khung repo Phần A, pilot `matmul`, Chương 1, Phần C.1, mẫu báo cáo | Khang |
 | Claude (claude.ai) | Claude Sonnet 5.5 và Claude Opus 5.5 | Spec, test, mã, kiểm tra lỗi giả Chương 2 | Anh Hoàng |
+| Claude Code | Claude Opus 5.5 | Gỡ xung đột mã Chương 2; hoàn thiện mục B.2, bìa và các bảng đầu báo cáo | Anh Hoàng |
+| ChatGPT | GPT-6 | Rà soát hồ sơ Chương 2 theo yêu cầu mới (01/12/2026) | Anh Hoàng |
+| Claude (claude.ai) | Claude Opus 5.5 | Khôi phục 5 file bị xoá sau lần merge 38c8cae; phản biện và sửa PR Chương 3; điền đầu báo cáo, cập nhật C.2 và reflection.md; viết B.3; sửa lỗi import, viết test, hồ sơ bài Chương 4, 6 và mục B.4, B.6; đối chiếu slide Chương 3 | Anh Hoàng |
 | Claude | Claude Sonnet 5.5 | Mã, test, hồ sơ bài Chương 3 | Quốc Trí |
-| Muse |  | Pilot lần 2, Chương 5 | Hồ Bảo |
-| _(chưa dùng)_ | | Chương 4, Chương 6 | Thái Tuấn |
+| Muse | Muse Spark | Chạy thử quy trình lần 2 với bài vận tải VD1; lập spec, hồ sơ từng bài, mã và kiểm thử Chương 5; phân tích lỗi AI và hoàn thiện báo cáo B.5. | Hồ Bảo |
+| Claude | Claude Sonnet 5.5 | Chương 4, Chương 6 | Thái Tuấn |
 
 Toàn bộ prompt nằm trong [PROMPT_LOG.md](PROMPT_LOG.md).
 
@@ -85,15 +88,15 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
 
 ## 6. Tiến độ
 
-Cập nhật ngày 07/12/2026.
+Cập nhật ngày 10/12/2026.
 
 | Tuần | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Phần A: flow, rules, template, pilot | xong (PR #1, #6); còn gom góp ý để chốt bản cuối `flow/` |
 | 2 | Chương 1, 2 | Chương 1 xong (PR #8, #9, #11). Chương 2 có mã và hồ sơ trên `main` (PR #2, #3, #12) |
-| 3 | Chương 3 | mã và hồ sơ trên `main` (PR #5); 2 commit bằng chứng AI trên nhánh `tri/ch3-test-spec` chưa merge |
-| 4 | Chương 4 (tự học + lập trình) | chưa có mã, mới có khung `spec.md`, `analysis.md`, `prompts.md`, `selfstudy.md` |
+| 3 | Chương 3 | mã và hồ sơ trên `main` (PR #5); PR #26 (test, spec, bằng chứng AI, đối chiếu slide trong 9 hồ sơ) đã approve, chờ merge; Trí còn viết mục "Hiểu code" (GATE 3) trong hồ sơ |
+| 4 | Chương 4 (tự học + lập trình) | mã trên `main` (PR của Tuấn, merge 38c8cae); PR #29: sửa lỗi import, 70 test, 10 hồ sơ bài, bổ sung `selfstudy.md`, chờ review |
 | 5 | Chương 5 | xong (PR #4, #14) |
-| 6 | Chương 6 | chưa có mã, mới có khung `spec.md`, `analysis.md`, `prompts.md` |
-| 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6), tạm dùng khoảng tin cậy Wald chờ Chương 6. Báo cáo: xong Mở đầu, Phần A, B.1, B.2, C.1; còn B.3–B.6, C.2, phụ lục |
+| 6 | Chương 6 | mã trên `main` (merge 38c8cae); PR #29: thay `np.linalg` bằng hàm tự cài, 38 test, 9 hồ sơ bài, chờ review |
+| 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6), tạm dùng khoảng tin cậy Wald chờ Chương 6. Báo cáo: xong Mở đầu, Phần A, B.1, B.2, B.5, C.1; PR #28 có B.3, B.4, B.6, C.2 và `docs/reflection.md`, chờ review; còn phụ lục, họ của Tuấn, số nhóm, tỷ lệ tham gia |
 | 8 | Nộp bài, vấn đáp | chưa |
