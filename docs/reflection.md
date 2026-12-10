@@ -8,16 +8,16 @@ Bản rút gọn của báo cáo này là mục C.2 trong báo cáo tổng hợp
 | Phần | Số prompt | Đúng ngay lần đầu | Lỗi toán | Lỗi số học | Lỗi API | Lỗi khác |
 |---|---:|---:|---:|---:|---:|---|
 | Pilot | 2 | 1 | 0 | 0 | 0 | 2 (công cụ) |
-| Ch1 | 10 | 6 | 2 | 0 | 1 | 2 (bảng đáp án thiếu; bộ kiểm tra tĩnh) |
+| Ch1 | 11 | 7 | 2 | 0 | 1 | 2 (bảng đáp án thiếu; bộ kiểm tra tĩnh) |
 | Ch2 | 6 | 1 | 1 | 1 | 0 | 4 (spec và mã lệch; môi trường; demo nhập cơ sở theo hàng; lỗi giả tương đương) |
 | Ch3 | 8 | 5 | 0 | 0 | 0 | 4 (grad_det dùng hàm bị cấm; tên hàm Taylor lệch khung; chẩn đoán sai lỗi cvxopt; chèn nhầm mục nhật ký) |
 | Ch4 | – | – | – | – | – | chưa ghi nhật ký |
 | Ch5 | 4 | 2 | 1 | 0 | 0 | 1 (cấu hình decay 0,99) |
 | Ch6 | – | – | – | – | – | chưa ghi nhật ký |
-| C1 | 2 | 1 | 0 | 0 | 0 | 1 (ngưỡng thống kê) |
-| **Tổng** | **32** | **16** | **4** | **1** | **1** | **14** |
+| C1 | 3 | 2 | 0 | 0 | 0 | 1 (ngưỡng thống kê) |
+| **Tổng** | **34** | **18** | **4** | **1** | **1** | **14** |
 
-Tổng tính trên các dòng đã có số liệu (Pilot, Ch1, Ch2, Ch3, Ch5, C1); tỷ lệ đúng ngay lần đầu là 16/32 = 50%.
+Tổng tính trên các dòng đã có số liệu (Pilot, Ch1, Ch2, Ch3, Ch5, C1); tỷ lệ đúng ngay lần đầu là 18/34 ≈ 53%.
 Không tính mục [C2-01] (phiên khôi phục kho mã, không sinh nội dung toán). Chương 4 và Chương 6 cần ghi nhật ký
 prompt trước khi chốt.
 
@@ -113,3 +113,16 @@ Lỗi thứ nhất nằm ở test biên S = R trong [Pilot-02]: AI giả định
 Lỗi thứ hai là cấu hình test decay ở [Ch5-03]: decay = 0.99 tắt bước quá nhanh nên gradient descent không hội tụ; đổi sang decay = 0.999 thì hội tụ. Bài học là bước giảm dần phải giảm đủ chậm để tổng quãng đường không bị chặn trước khi tới đích, và tiêu chí hội tụ phải kiểm bằng chuẩn gradient chứ không chỉ đếm số vòng lặp.
 
 Bài học chung xuyên suốt chương là chốt đáp án tính tay trước khi viết code. Đáp án f* = 64 000 (VD1) và f* = 700 (VD2) đều được chốt trước khi có code, nhờ đó test có chuẩn độc lập để đối chiếu thay vì biến đầu ra của thư viện thành đáp án.
+
+## 8. Phản tư Chương 1 và Phần C1 (Khang)
+Chương 1 là chương đầu tiên chạy hết flow chín bước, nên phần lớn lỗi ở đây là lỗi của quy trình chứ chưa phải lỗi toán khó. Nhật ký có 11 mục cho Chương 1, trong đó 7 mục cho kết quả dùng được ngay; mục cuối [Ch1-11] là phiên viết phần phản tư này. Bốn lần còn lại đều có ghi cách phát hiện.
+
+Lỗi em nhớ nhất là lỗi shape ở bài (X − A)·Aᵀ = B ([Ch1-07]). Ở bước phân tích, AI ghi B không cần vuông, bảng đáp án còn có dòng A 4×4, B 3×4. AI chỉ nhìn vế phải B·(Aᵀ)⁻¹ mà quên phép trừ X − A ở vế trái, trong khi phép trừ này buộc X cùng cỡ với A. Lỗi không lộ ra ở bước phân tích hay bước chốt đáp án mà lộ ra lúc ghép code, vì hàm `add` tự cài không cho broadcasting. Nếu dùng `A + B` của NumPy thì rất có thể nhóm em đã không thấy. Từ đó em kiểm tra shape cho mọi phép toán trong phương trình, kể cả vế trái.
+
+Lỗi thứ hai cho em thấy test xanh chưa đủ. Lần đầu thử phá code với 10 lỗi giả ([Ch1-04]), có 1 lỗi sống sót: `rank` tìm pivot từ hàng c thay vì hàng r. Không test nào có ma trận phải bỏ qua một cột, dù chính bước phân tích đã nêu “bỏ cột, giữ hàng” là điểm đặc biệt. Thêm ma trận [[1, 1, 0], [0, 0, 1], [0, 0, 0]] (hạng 2) thì lỗi bị bắt. Về sau nhóm em mở rộng lên 25 lỗi giả và không lỗi nào sống sót.
+
+Lỗi thứ ba đến muộn nhất. Khi đối chiếu với slide ở GATE 1 ([Ch1-09]), em thấy phân tích của AI gọi “hạng là số hàng khác 0 của dạng bậc thang” là định nghĩa, trong khi slide tr. 10 định nghĩa hạng qua định thức con. Code không sai, nhưng nói như vậy khi vấn đáp là sai khái niệm. Lần đối chiếu này cũng cho thấy hai đề mẫu đang dùng số liệu nhóm tự chọn trong khi slide có số liệu cụ thể. Lỗi lọt qua lâu như vậy vì GATE 1 được làm sau khi đã có code, ngược với thứ tự của flow.
+
+Phần C1 có một lỗi khác loại ([C1-02]). Ở bước hướng giải, AI đặt đáp án “độ chính xác trên tập test > 0,75” mà không tính gì. Pipeline chạy ra 0,7333 và scikit-learn cũng ra đúng 0,7333, nên code không sai mà đáp án sai. Giới hạn Bayes của dữ liệu tính bằng Monte Carlo là 0,832, sai số chuẩn với 90 mẫu test là 0,039, nên 0,7333 vẫn nằm trong khoảng ba sai số chuẩn quanh giới hạn Bayes. Bài học là ngưỡng của một kiểm tra thống kê phải được tính từ mô hình, và khi kết quả lệch đáp án thì phải xem oracle trước khi sửa code.
+
+Em cho rằng chốt đáp án trước khi viết code là bước đáng giữ nhất trong flow. Cả bốn lỗi trên đều được phát hiện nhờ có một nguồn độc lập để so: tính tay, slide, thử phá code hoặc thư viện oracle. Hạn chế lớn nhất của cách nhóm em làm Chương 1 là T0, T0b và T1 chạy trong cùng một phiên AI, nên AI dễ tự xác nhận lại phân tích của chính nó; tách phiên hoặc để một bạn khác đọc phân tích trước sẽ khách quan hơn. Hạn chế thứ hai là GATE 3 chưa có câu hỏi của người phản biện trong PR, nên phần hiểu code của Chương 1 hiện chỉ có lời tự giải thích ở mục 5 của 11 hồ sơ.

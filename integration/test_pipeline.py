@@ -1,15 +1,16 @@
 """Test tích hợp cho Phần C1 (integration/pipeline.py).
 
 Mỗi test ứng với một dòng trong bảng đáp án đối chiếu (mục 3 của integration/README.md).
-scikit-learn và np.linalg chỉ dùng ở đây để làm oracle.
+scikit-learn, scipy.stats và np.linalg chỉ dùng ở đây để làm oracle.
 """
 import numpy as np
 import pytest
+from scipy.stats import norm
 from sklearn.decomposition import PCA
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-from integration.pipeline import (accuracy, add_bias, fit_logistic, fit_logistic_newton, make_dataset,
+from integration.pipeline import (Z_975, accuracy, add_bias, fit_logistic, fit_logistic_newton, make_dataset,
                                   run_pipeline, standardize_apply, standardize_fit, train_test_split, wald_ci)
 from mlmath.ch3 import hess_logistic, loss_logistic, numerical_hessian, sigmoid
 
@@ -104,6 +105,13 @@ def test_standard_errors_match_numpy_inverse(res):
     cov_ref = np.linalg.inv(Phi.shape[0] * hess_logistic(w, Phi, y))
     assert np.allclose(res["ci"]["cov"], cov_ref, atol=1e-10)
     assert np.allclose(res["ci"]["se"], np.sqrt(np.diag(cov_ref)), atol=1e-10)
+
+
+def test_z975_from_ch4_matches_scipy(res):
+    """Z_975 lấy từ normal_ppf (Ch4), đối chiếu scipy.stats.norm.ppf; nửa độ rộng CI phải bằng z·se."""
+    assert Z_975 == pytest.approx(norm.ppf(0.975), abs=1e-12)
+    ci = res["ci"]
+    assert np.allclose((ci["upper"] - ci["lower"]) / 2, norm.ppf(0.975) * ci["se"], atol=1e-10)
 
 
 def test_analytic_hessian_matches_numerical(res):

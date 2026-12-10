@@ -16,10 +16,13 @@ from numpy.typing import ArrayLike
 from mlmath.ch1 import inverse_gj, matmul
 from mlmath.ch2 import pca
 from mlmath.ch3 import grad_logistic, hess_logistic, loss_logistic, sigmoid
+from mlmath.ch4 import normal_ppf
 from mlmath.ch5 import gradient_descent, newton
 
-# Phân vị 0,975 của N(0, 1). Tạm ghi hằng số; thay bằng hàm của Chương 6 (Thái Tuấn) khi chương này merge.
-Z_975 = 1.959963984540054
+# Phân vị 0,975 của N(0, 1), tính bằng normal_ppf tự cài ở Chương 4 (chia đôi trên hàm phân phối Φ).
+# Trước đây ghi tay hằng số 1.959963984540054; Chương 6 chỉ có khoảng tin cậy cho trung bình, tỷ lệ, phương sai
+# nên ma trận hiệp phương sai của ŵ vẫn tính từ ma trận thông tin Fisher trong wald_ci.
+Z_975 = normal_ppf(0.975)
 OUT = pathlib.Path(__file__).with_name("pipeline_pca.png")
 
 

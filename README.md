@@ -88,15 +88,15 @@ Gom vào một package giúp `from mlmath.ch3 import numerical_gradient` dùng �
 
 ## 6. Tiến độ
 
-Cập nhật ngày 10/12/2026.
+Cập nhật ngày 10/12/2026. Toàn repo: 530 test qua trên nhánh `khang/chot-so` (gồm `main` sau khi gộp PR #26, #28, #29).
 
 | Tuần | Nội dung | Trạng thái |
 |---|---|---|
-| 1 | Phần A: flow, rules, template, pilot | xong (PR #1, #6); còn gom góp ý để chốt bản cuối `flow/` |
-| 2 | Chương 1, 2 | Chương 1 xong (PR #8, #9, #11). Chương 2 có mã và hồ sơ trên `main` (PR #2, #3, #12) |
-| 3 | Chương 3 | mã và hồ sơ trên `main` (PR #5); PR #26 (test, spec, bằng chứng AI, đối chiếu slide trong 9 hồ sơ) đã approve, chờ merge; Trí còn viết mục "Hiểu code" (GATE 3) trong hồ sơ |
-| 4 | Chương 4 (tự học + lập trình) | mã trên `main` (PR của Tuấn, merge 38c8cae); PR #29: sửa lỗi import, 70 test, 10 hồ sơ bài, bổ sung `selfstudy.md`, chờ review |
-| 5 | Chương 5 | xong (PR #4, #14) |
-| 6 | Chương 6 | mã trên `main` (merge 38c8cae); PR #29: thay `np.linalg` bằng hàm tự cài, 38 test, 9 hồ sơ bài, chờ review |
-| 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6), tạm dùng khoảng tin cậy Wald chờ Chương 6. Báo cáo: xong Mở đầu, Phần A, B.1, B.2, B.5, C.1; PR #28 có B.3, B.4, B.6, C.2 và `docs/reflection.md`, chờ review; còn phụ lục, họ của Tuấn, số nhóm, tỷ lệ tham gia |
+| 1 | Phần A: flow, rules, template, pilot | xong (PR #1, #6, #20); còn gom góp ý để chốt bản cuối `flow/` |
+| 2 | Chương 1, 2 | Chương 1 xong (PR #8, #9, #11). Chương 2 xong (PR #2, #3, #12, #18, #19) |
+| 3 | Chương 3 | mã, 9 hồ sơ, 57 test, bằng chứng AI và đối chiếu slide trên `main` (PR #5, #26); Trí còn GATE 3 Chương 1, mục "Hiểu code" trong hồ sơ, video demo |
+| 4 | Chương 4 (tự học + lập trình) | mã của Tuấn (merge 38c8cae); 70 test, 10 hồ sơ bài do Anh Hoàng làm thay (PR #29); `selfstudy.md` có 5 câu hỏi tự đặt; Tuấn còn mục "Hiểu code", phản tư trong hồ sơ và nhật ký prompt Ch4 |
+| 5 | Chương 5 | xong (PR #4, #14, #17); câu hỏi phản biện GATE 3 của Khang chưa đăng |
+| 6 | Chương 6 | mã của Tuấn (merge 38c8cae); 38 test, 9 hồ sơ bài do Anh Hoàng làm thay (PR #29); Tuấn còn mục "Hiểu code", phản tư và nhật ký prompt Ch6; Hồ Bảo chưa phản biện |
+| 7 | Phần C: tích hợp, phản tư, báo cáo | C1 xong (PR #6), phân vị z₀,₉₇₅ lấy từ `normal_ppf` Chương 4. Báo cáo đủ Mở đầu, Phần A, B.1–B.6, C.1, C.2, Kết luận (PR #24, #28); còn 12 ô Ch4, Ch6 ở Bảng 21, phụ lục 2–4, logo, số nhóm, họ của Tuấn trên bìa, link video, tỷ lệ tham gia |
 | 8 | Nộp bài, vấn đáp | chưa |
